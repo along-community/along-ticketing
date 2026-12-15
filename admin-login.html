@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Along | Core Team Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin-login.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">along<span>.</span></a>
+        <a href="index.html" class="admin-link">Back to Events</a>
+    </nav>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <div class="eyebrow">RESTRICTED ACCESS</div>
+
+            <h1>Welcome<br><span>Core Team.</span></h1>
+
+            <p class="login-description">
+                Sign in to manage Along Events.
+            </p>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" id="toggle-password">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="login-button">
+                    Sign In ↗
+                </button>
+
+                <p id="login-message" role="status"></p>
+
+            </form>
+
+            <div class="security-note">
+                Authorised Along core members only.
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin-login.js"></script>
+
+</body>
+</html>
