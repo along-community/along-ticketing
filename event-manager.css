@@ -1,0 +1,184 @@
+
+[hidden] {
+    display: none !important;
+}
+
+.access-message {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--accent);
+}
+
+.event-container {
+    max-width: 950px;
+    margin: auto;
+    padding: 60px 25px;
+}
+
+.event-container h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 7vw, 75px);
+    letter-spacing: -3px;
+    line-height: 1.1;
+}
+
+.event-container h1 span {
+    color: var(--accent);
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 15px 0 40px;
+}
+
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.form-card h2 {
+    color: var(--accent);
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.form-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select {
+    width: 100%;
+    background: #070914;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    color-scheme: dark;
+}
+
+.form-card input:focus,
+.form-card textarea:focus,
+.form-card select:focus {
+    border-color: var(--accent);
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-card .upload-area {
+    border: 1px dashed var(--accent);
+    border-radius: 15px;
+    padding: 40px 20px;
+    background: #070914;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-area:hover {
+    background: rgba(59, 250, 254, 0.05);
+}
+
+.upload-area span,
+.upload-area strong,
+.upload-area small {
+    display: block;
+}
+
+.upload-icon {
+    font-size: 45px;
+    color: var(--accent);
+}
+
+.upload-area small {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.upload-area input {
+    margin-top: 20px;
+}
+
+#poster-preview {
+    display: block;
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    background: #070914;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+.form-actions button {
+    padding: 16px 28px;
+    border-radius: 50px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.draft-button {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.publish-button {
+    background: var(--accent);
+    color: #070914;
+    border: 1px solid var(--accent);
+}
+
+.form-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#form-message {
+    margin-top: 20px;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 650px) {
+    .event-container {
+        padding: 35px 18px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}
