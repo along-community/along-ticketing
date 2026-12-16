@@ -4,34 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+
     <title>Along | Event Registration</title>
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="register.css">
 </head>
+
 <body>
 
 <nav class="navbar">
-    <a href="index.html" class="logo">along<span>.</span></a>
-    <a href="index.html" class="admin-link">Back to Events</a>
+    <a href="index.html" class="logo">
+        along<span>.</span>
+    </a>
+
+    <a href="index.html" class="admin-link">
+        Back to Events
+    </a>
 </nav>
 
 <main class="registration-container">
 
     <div class="eyebrow">YOUR NEXT EXPERIENCE</div>
+
     <h1>You're <span>invited.</span></h1>
+
     <p class="registration-subtitle">
         Good people. Great experiences.
     </p>
 
-    <p id="loading-message">Loading event details...</p>
+    <p id="loading-message">
+        Loading event details...
+    </p>
 
     <div id="registration-content" hidden>
 
+        <!-- EVENT DETAILS -->
+
         <section class="registration-card">
 
-            <img id="event-poster" alt="Event poster" hidden>
+            <img id="event-poster"
+                alt="Event poster" hidden>
 
             <h2 id="event-title"></h2>
+
             <p id="event-description"></p>
             <p id="event-venue"></p>
             <p id="event-date"></p>
@@ -41,85 +58,423 @@
 
         </section>
 
+
+        <!-- REGISTRATION FORM -->
+
         <form id="registration-form">
+
+
+            <!-- GROUP BOOKING SELECTOR -->
+
+            <section class="registration-card"
+                id="group-booking-section" hidden>
+
+                <h2>01. Booking Details</h2>
+
+                <p class="section-description">
+                    Coming alone or with your group?
+                    Select the total number of people
+                    attending, including yourself.
+                </p>
+
+                <div class="attendee-selector">
+
+                    <div class="attendee-selector-info">
+
+                        <strong>Number of Attendees</strong>
+
+                        <small id="group-limit-message">
+                            Maximum 1 attendee per booking
+                        </small>
+
+                    </div>
+
+                    <div class="quantity-control">
+
+                        <button
+                            type="button"
+                            id="decrease-attendees"
+                            class="quantity-button"
+                            aria-label="Decrease attendees"
+                            disabled>
+                            −
+                        </button>
+
+                        <span
+                            id="attendee-count"
+                            aria-live="polite">
+                            1
+                        </span>
+
+                        <button
+                            type="button"
+                            id="increase-attendees"
+                            class="quantity-button"
+                            aria-label="Increase attendees"
+                            disabled>
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="group-booking-message"
+                    role="status">
+                </div>
+
+            </section>
+
+
+            <!-- PRIMARY ATTENDEE -->
 
             <section class="registration-card">
 
-                <h2>01. Attendee Details</h2>
+                <h2>02. Primary Attendee</h2>
 
-                <label for="full-name">Full Name *</label>
-                <input id="full-name" type="text"
+                <p class="section-description">
+                    Enter the details of the person
+                    responsible for this booking.
+                </p>
+
+                <label for="full-name">
+                    Full Name *
+                </label>
+
+                <input id="full-name"
+                    type="text"
                     placeholder="Enter your full name"
-                    maxlength="150" required>
+                    minlength="2"
+                    maxlength="150"
+                    autocomplete="name"
+                    required>
 
-                <label for="email">Email Address *</label>
-                <input id="email" type="email"
+
+                <label for="email">
+                    Email Address *
+                </label>
+
+                <input id="email"
+                    type="email"
                     placeholder="Enter your email address"
-                    maxlength="254" required>
+                    maxlength="254"
+                    autocomplete="email"
+                    required>
 
                 <small>
-                    Your event ticket will be sent to this email.
+                    All confirmed tickets for this booking
+                    will be sent to this email once ticket
+                    delivery is available.
                 </small>
 
-                <label for="phone">WhatsApp Number *</label>
-                <input id="phone" type="tel"
+
+                <label for="phone">
+                    WhatsApp Number *
+                </label>
+
+                <input id="phone"
+                    type="tel"
                     placeholder="+919876543210"
-                    pattern="[+]?[0-9]{10,15}" required>
+                    pattern="[+]?[0-9]{10,15}"
+                    autocomplete="tel"
+                    required>
 
-                <label for="age">Age *</label>
-<input id="age" type="number"
-    min="1" max="120"
-    placeholder="Enter your age" required>
 
-                <label for="gender">Gender *</label>
-<select id="gender" required>
-                    <option value="">Select an option</option>
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                    <option value="other">Other</option>
-                    <option value="prefer_not_to_say">
-                        Prefer not to say
-                    </option>
-                </select>
+                <div class="attendee-field-grid">
+
+                    <div>
+
+                        <label for="age">Age *</label>
+
+                        <input id="age"
+                            type="number"
+                            min="1"
+                            max="120"
+                            step="1"
+                            placeholder="Enter your age"
+                            required>
+
+                    </div>
+
+                    <div>
+
+                        <label for="gender">
+                            Gender *
+                        </label>
+
+                        <select id="gender" required>
+
+                            <option value="">
+                                Select an option
+                            </option>
+
+                            <option value="male">
+                                Male
+                            </option>
+
+                            <option value="female">
+                                Female
+                            </option>
+
+                            <option value="other">
+                                Other
+                            </option>
+
+                            <option value="prefer_not_to_say">
+                                Prefer not to say
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
 
                 <label for="community-member">
                     Are you an Along Community member?
                 </label>
 
                 <select id="community-member" required>
-                    <option value="">Select an option</option>
+
+                    <option value="">
+                        Select an option
+                    </option>
+
                     <option value="yes">Yes</option>
+
                     <option value="no">No</option>
+
                 </select>
 
             </section>
 
+
+            <!-- ADDITIONAL ATTENDEES -->
+
+            <div id="additional-attendees-section" hidden>
+
+                <div class="additional-attendees-heading">
+
+                    <h2>03. Group Members</h2>
+
+                    <p class="section-description">
+                        Enter the details of everyone
+                        attending with you.
+                    </p>
+
+                </div>
+
+                <div id="additional-attendees"></div>
+
+            </div>
+
+
+            <!-- DYNAMIC ATTENDEE TEMPLATE -->
+
+            <template id="attendee-template">
+
+                <section class="registration-card
+                    additional-attendee-card">
+
+                    <div class="attendee-card-heading">
+
+                        <span class="attendee-badge">
+                            GROUP MEMBER
+                        </span>
+
+                        <h3 class="attendee-heading">
+                            Attendee
+                        </h3>
+
+                    </div>
+
+                    <label class="attendee-name-label">
+                        Full Name *
+                    </label>
+
+                    <input
+                        class="additional-name"
+                        type="text"
+                        placeholder="Enter attendee name"
+                        minlength="2"
+                        maxlength="150"
+                        required>
+
+
+                    <div class="attendee-field-grid">
+
+                        <div>
+
+                            <label class="attendee-age-label">
+                                Age *
+                            </label>
+
+                            <input
+                                class="additional-age"
+                                type="number"
+                                min="1"
+                                max="120"
+                                step="1"
+                                placeholder="Age"
+                                required>
+
+                        </div>
+
+                        <div>
+
+                            <label class="attendee-gender-label">
+                                Gender *
+                            </label>
+
+                            <select
+                                class="additional-gender"
+                                required>
+
+                                <option value="">
+                                    Select an option
+                                </option>
+
+                                <option value="male">
+                                    Male
+                                </option>
+
+                                <option value="female">
+                                    Female
+                                </option>
+
+                                <option value="other">
+                                    Other
+                                </option>
+
+                                <option value="prefer_not_to_say">
+                                    Prefer not to say
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </template>
+
+
+            <!-- BOOKING SUMMARY -->
+
+            <section class="registration-card
+                booking-summary-card"
+                id="booking-summary" hidden>
+
+                <h2>Booking Summary</h2>
+
+                <div class="booking-summary-row">
+
+                    <span>Price per person</span>
+
+                    <strong id="summary-unit-price">
+                        ₹0
+                    </strong>
+
+                </div>
+
+                <div class="booking-summary-row">
+
+                    <span>Total attendees</span>
+
+                    <strong id="summary-attendee-count">
+                        1
+                    </strong>
+
+                </div>
+
+                <div class="booking-summary-divider"></div>
+
+                <div class="booking-total-row">
+
+                    <div>
+
+                        <span>Total Payable</span>
+
+                        <small>
+                            For all attendees
+                        </small>
+
+                    </div>
+
+                    <strong id="summary-total-amount">
+                        ₹0
+                    </strong>
+
+                </div>
+
+                <div id="group-payment-note" hidden>
+
+                    One combined payment is required
+                    for the entire booking.
+
+                </div>
+
+            </section>
+
+
+            <!-- REGISTRATION CONDITIONS -->
+
             <section class="registration-card">
 
-                <h2>02. Registration Conditions</h2>
+                <h2>Registration Conditions</h2>
 
                 <p>
-                    Your details will be used to manage your
-                    registration, ticket and event attendance.
-                    Each confirmed ticket permits one entry.
-                    Paid registrations require payment verification.
+                    Your details and the details of your
+                    group members will be used to manage
+                    registration, tickets and event attendance.
+                </p>
+
+                <p>
+                    Each confirmed individual ticket permits
+                    one entry. A group ticket does not provide
+                    additional entries beyond the confirmed
+                    number of attendees.
+                </p>
+
+                <p>
+                    Paid registrations require payment
+                    verification. Unpaid reservations expire
+                    after 30 minutes.
                 </p>
 
                 <label class="terms-label">
-                    <input type="checkbox" id="terms" required>
+
+                    <input type="checkbox"
+                        id="terms" required>
+
                     <span>
                         I agree to the registration conditions
-                        stated above.
+                        and confirm that I have permission
+                        to provide the details of all
+                        additional attendees.
                     </span>
+
                 </label>
 
             </section>
 
-            <button type="submit" id="submit-registration">
+
+            <!-- SUBMIT REGISTRATION -->
+
+            <button type="submit"
+                id="submit-registration">
+
                 Complete Registration ↗
+
             </button>
 
-            <p id="registration-message" role="status"></p>
+            <p id="registration-message"
+                role="status"
+                aria-live="polite">
+            </p>
 
         </form>
 
@@ -127,8 +482,11 @@
 
 </main>
 
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="supabase-config.js"></script>
+
 <script src="register.js"></script>
 
 </body>
