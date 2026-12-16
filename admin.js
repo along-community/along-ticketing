@@ -1,9 +1,19 @@
-
-// ALONG ADMIN DASHBOARD
+// ALONG - ADMIN DASHBOARD
+// INDIVIDUAL & GROUP BOOKING SUPPORT
 
 const dashboard = document.getElementById("dashboard");
-const loadingScreen = document.getElementById("loading-screen");
-const dashboardMessage = document.getElementById("dashboard-message");
+
+const loadingScreen =
+    document.getElementById("loading-screen");
+
+const dashboardMessage =
+    document.getElementById("dashboard-message");
+
+const refreshButton =
+    document.getElementById("refresh-button");
+
+const logoutButton =
+    document.getElementById("logout-button");
 
 const currency = new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -11,9 +21,23 @@ const currency = new Intl.NumberFormat("en-IN", {
     maximumFractionDigits: 2
 });
 
+let dashboardLoading = false;
+
+
+// DISPLAY VALUES
+
 function setValue(id, value) {
-    document.getElementById(id).textContent = value;
+
+    const element = document.getElementById(id);
+
+    if (!element) {
+        throw new Error("Missing dashboard element: " + id);
+    }
+
+    element.textContent = value;
+
 }
+
 
 // VERIFY ADMIN ACCESS
 
@@ -25,22 +49,27 @@ async function initializeDashboard() {
             await supabaseClient.auth.getUser();
 
         if (error || !data.user) {
+
             window.location.replace("admin-login.html");
+
             return;
+
         }
 
         const { data: role, error: roleError } =
             await supabaseClient.rpc("get_admin_role");
 
-        if (roleError || ![
-            "super_admin",
-            "admin"
-        ].includes(role)) {
+        if (
+            roleError ||
+            !["super_admin", "admin"].includes(role)
+        ) {
 
             await supabaseClient.auth.signOut();
 
             window.location.replace("admin-login.html");
+
             return;
+
         }
 
         const { data: profile, error: profileError } =
@@ -50,9 +79,7 @@ async function initializeDashboard() {
                 .eq("user_id", data.user.id)
                 .single();
 
-        if (profileError) {
-            throw profileError;
-        }
+        if (profileError) throw profileError;
 
         setValue("admin-name", profile.full_name);
 
@@ -62,59 +89,273 @@ async function initializeDashboard() {
         );
 
         loadingScreen.hidden = true;
+
         dashboard.hidden = false;
 
         await loadDashboard();
 
     } catch (error) {
 
-        console.error(error);
+        console.error("Access error:", error);
 
         loadingScreen.textContent =
             "Unable to verify access. Please refresh or sign in again.";
 
     }
+
 }
 
-// FETCH ALL VERIFIED PAYMENT AMOUNTS
 
-async function getVerifiedRevenue() {
+// FETCH ALL REGISTRATIONS
 
-    let total = 0;
-    let offset = 0;
+async function fetchAllRegistrations() {
+
+    const registrations = [];
+
     const pageSize = 500;
+
+    let offset = 0;
 
     while (true) {
 
         const { data, error } =
             await supabaseClient
-                .from("payments")
-                .select("amount")
-                .eq("status", "verified")
+                .from("registrations")
+                .select(
+                    "id,status,attendee_count," +
+                    "payment_status,total_amount"
+                )
                 .order("id")
                 .range(offset, offset + pageSize - 1);
 
         if (error) throw error;
 
-        total += data.reduce(
-            (sum, payment) => sum + Number(payment.amount),
-            0
-        );
+        registrations.push(...data);
 
         if (data.length < pageSize) break;
 
         offset += pageSize;
+
     }
 
-    return total;
+    return registrations;
+
 }
 
-// FETCH DASHBOARD STATISTICS
+
+// VALIDATE BOOKING QUANTITY
+
+function getAttendeeCount(registration) {
+
+    const count = Number(registration.attendee_count);
+
+    if (
+        !Number.isSafeInteger(count) ||
+        count < 1
+    ) {
+
+        throw new Error(
+            "Invalid attendee count in a booking."
+        );
+
+    }
+
+    return count;
+
+}
+
+
+// VALIDATE PAYMENT AMOUNT
+
+function getAmountInPaise(registration) {
+
+    if (
+        registration.total_amount === null ||
+        registration.total_amount === undefined ||
+        registration.total_amount === ""
+    ) {
+
+        return null;
+
+    }
+
+    const amount = Number(registration.total_amount);
+
+    const paise = Math.round(amount * 100);
+
+    if (
+        !Number.isFinite(amount) ||
+        amount <= 0 ||
+        !Number.isSafeInteger(paise)
+    ) {
+
+        return null;
+
+    }
+
+    return paise;
+
+}
+
+
+// FORMAT PAYMENT TOTALS
+
+function formatPaymentTotal(paise, unknownCount) {
+
+    if (unknownCount > 0) {
+
+        return paise > 0
+            ? currency.format(paise / 100) + " + ?"
+            : "Unknown";
+
+    }
+
+    return currency.format(paise / 100);
+
+}
+
+
+// CALCULATE GROUP BOOKING STATISTICS
+
+function calculateStatistics(registrations) {
+
+    const stats = {
+
+        totalBookings: registrations.length,
+
+        totalAttendees: 0,
+
+        confirmedAttendees: 0,
+
+        pendingAttendees: 0,
+
+        rejectedAttendees: 0,
+
+        individualBookings: 0,
+
+        groupBookings: 0,
+
+        verifiedRevenuePaise: 0,
+
+        pendingPaymentPaise: 0,
+
+        unknownVerifiedAmounts: 0,
+
+        unknownPendingAmounts: 0
+
+    };
+
+    registrations.forEach(registration => {
+
+        const quantity = getAttendeeCount(registration);
+
+
+        // BOOKING BREAKDOWN
+
+        if (quantity === 1) {
+
+            stats.individualBookings++;
+
+        } else {
+
+            stats.groupBookings++;
+
+        }
+
+
+        // ACTIVE ATTENDEES
+
+        if (
+            registration.status === "pending" ||
+            registration.status === "confirmed"
+        ) {
+
+            stats.totalAttendees += quantity;
+
+        }
+
+
+        // CONFIRMED ATTENDEES
+
+        if (registration.status === "confirmed") {
+
+            stats.confirmedAttendees += quantity;
+
+        }
+
+
+        // PENDING ATTENDEES
+
+        if (registration.status === "pending") {
+
+            stats.pendingAttendees += quantity;
+
+        }
+
+
+        // REJECTED ATTENDEES
+
+        if (registration.status === "rejected") {
+
+            stats.rejectedAttendees += quantity;
+
+        }
+
+
+        // VERIFIED REVENUE
+
+        if (registration.payment_status === "verified") {
+
+            const amount = getAmountInPaise(registration);
+
+            if (amount === null) {
+
+                stats.unknownVerifiedAmounts++;
+
+            } else {
+
+                stats.verifiedRevenuePaise += amount;
+
+            }
+
+        }
+
+
+        // PENDING PAYMENT AMOUNTS
+
+        if (
+            registration.status === "pending" &&
+            registration.payment_status === "pending"
+        ) {
+
+            const amount = getAmountInPaise(registration);
+
+            if (amount === null) {
+
+                stats.unknownPendingAmounts++;
+
+            } else {
+
+                stats.pendingPaymentPaise += amount;
+
+            }
+
+        }
+
+    });
+
+    return stats;
+
+}
+
+
+// LOAD DASHBOARD
 
 async function loadDashboard() {
 
-    const refreshButton =
-        document.getElementById("refresh-button");
+    if (dashboardLoading) return;
+
+    dashboardLoading = true;
 
     refreshButton.disabled = true;
 
@@ -123,55 +364,187 @@ async function loadDashboard() {
 
     try {
 
-        const results = await Promise.all([
+        const [
+            eventsResult,
+            checkInsResult,
+            recentEventsResult,
+            registrations
+        ] = await Promise.all([
 
             supabaseClient
                 .from("events")
-                .select("*", { count: "exact", head: true }),
-
-            supabaseClient
-                .from("registrations")
-                .select("*", { count: "exact", head: true }),
-
-            supabaseClient
-                .from("registrations")
-                .select("*", { count: "exact", head: true })
-                .eq("status", "confirmed"),
+                .select("id", {
+                    count: "exact",
+                    head: true
+                }),
 
             supabaseClient
                 .from("check_ins")
-                .select("*", { count: "exact", head: true }),
-
-            supabaseClient
-                .from("payments")
-                .select("*", { count: "exact", head: true })
-                .eq("status", "pending"),
+                .select("id", {
+                    count: "exact",
+                    head: true
+                }),
 
             supabaseClient
                 .from("events")
-                .select("title, venue, event_date, status")
-                .order("created_at", { ascending: false })
-                .limit(5)
+                .select(
+                    "title,venue,event_date,status"
+                )
+                .order("created_at", {
+                    ascending: false
+                })
+                .order("id")
+                .limit(5),
+
+            fetchAllRegistrations()
 
         ]);
 
-        for (const result of results) {
-            if (result.error) throw result.error;
+        if (eventsResult.error) {
+
+            throw eventsResult.error;
+
         }
 
-        const revenue = await getVerifiedRevenue();
+        if (checkInsResult.error) {
 
-        setValue("total-events", results[0].count);
-        setValue("total-registrations", results[1].count);
-        setValue("confirmed-registrations", results[2].count);
-        setValue("total-checkins", results[3].count);
-        setValue("pending-payments", results[4].count);
-        setValue("total-revenue", currency.format(revenue));
+            throw checkInsResult.error;
 
-        renderRecentEvents(results[5].data);
+        }
 
-        dashboardMessage.textContent =
-            "Last updated: " + new Date().toLocaleTimeString("en-IN");
+        if (recentEventsResult.error) {
+
+            throw recentEventsResult.error;
+
+        }
+
+        const stats = calculateStatistics(registrations);
+
+
+        // EVENT COUNT
+
+        setValue(
+            "total-events",
+            eventsResult.count ?? 0
+        );
+
+
+        // BOOKING COUNT
+
+        setValue(
+            "total-registrations",
+            stats.totalBookings
+        );
+
+
+        // TOTAL ACTIVE ATTENDEES
+
+        setValue(
+            "total-attendees",
+            stats.totalAttendees
+        );
+
+
+        // CONFIRMED ATTENDEES
+
+        setValue(
+            "confirmed-registrations",
+            stats.confirmedAttendees
+        );
+
+
+        // PENDING ATTENDEES
+
+        setValue(
+            "pending-attendees",
+            stats.pendingAttendees
+        );
+
+
+        // CHECK-INS
+
+        setValue(
+            "total-checkins",
+            checkInsResult.count ?? 0
+        );
+
+
+        // VERIFIED REVENUE
+
+        setValue(
+            "total-revenue",
+            formatPaymentTotal(
+                stats.verifiedRevenuePaise,
+                stats.unknownVerifiedAmounts
+            )
+        );
+
+
+        // PENDING PAYMENTS
+
+        setValue(
+            "pending-payments",
+            formatPaymentTotal(
+                stats.pendingPaymentPaise,
+                stats.unknownPendingAmounts
+            )
+        );
+
+
+        // INDIVIDUAL BOOKINGS
+
+        setValue(
+            "individual-bookings",
+            stats.individualBookings
+        );
+
+
+        // GROUP BOOKINGS
+
+        setValue(
+            "group-bookings",
+            stats.groupBookings
+        );
+
+
+        // REJECTED ATTENDEES
+
+        setValue(
+            "rejected-attendees",
+            stats.rejectedAttendees
+        );
+
+
+        // RECENT EVENTS
+
+        renderRecentEvents(recentEventsResult.data);
+
+
+        // LAST UPDATED
+
+        let updateMessage =
+            "Last updated: " +
+            new Date().toLocaleTimeString("en-IN", {
+                timeZone: "Asia/Kolkata"
+            });
+
+
+        // MISSING HISTORICAL PAYMENT AMOUNTS
+
+        const unknownAmounts =
+            stats.unknownVerifiedAmounts +
+            stats.unknownPendingAmounts;
+
+        if (unknownAmounts > 0) {
+
+            updateMessage +=
+                " · " + unknownAmounts +
+                " booking(s) have missing payment amounts. " +
+                "Displayed financial totals may be incomplete.";
+
+        }
+
+        dashboardMessage.textContent = updateMessage;
 
     } catch (error) {
 
@@ -182,12 +555,16 @@ async function loadDashboard() {
 
     } finally {
 
+        dashboardLoading = false;
+
         refreshButton.disabled = false;
 
     }
+
 }
 
-// DISPLAY RECENT EVENTS SAFELY
+
+// DISPLAY RECENT EVENTS
 
 function renderRecentEvents(events) {
 
@@ -201,19 +578,23 @@ function renderRecentEvents(events) {
         const empty = document.createElement("div");
 
         empty.className = "empty-state";
+
         empty.textContent = "No events created yet.";
 
         container.appendChild(empty);
 
         return;
+
     }
 
     events.forEach(event => {
 
         const row = document.createElement("div");
+
         row.className = "event-row";
 
         const title = document.createElement("h3");
+
         title.textContent = event.title;
 
         const details = document.createElement("p");
@@ -224,38 +605,56 @@ function renderRecentEvents(events) {
             });
 
         details.textContent =
-            event.venue + " · " + date +
-            " · " + event.status.toUpperCase();
+            event.venue + " · " +
+            date + " · " +
+            String(event.status).toUpperCase();
 
         row.append(title, details);
+
         container.appendChild(row);
 
     });
+
 }
+
 
 // REFRESH BUTTON
 
-document
-    .getElementById("refresh-button")
-    .addEventListener("click", loadDashboard);
+refreshButton.addEventListener(
+    "click",
+    loadDashboard
+);
+
 
 // LOGOUT BUTTON
 
-document
-    .getElementById("logout-button")
-    .addEventListener("click", async () => {
+logoutButton.addEventListener("click", async () => {
+
+    logoutButton.disabled = true;
+
+    try {
 
         const { error } =
             await supabaseClient.auth.signOut();
 
-        if (error) {
-            dashboardMessage.textContent =
-                "Unable to sign out. Please try again.";
-            return;
-        }
+        if (error) throw error;
 
         window.location.replace("admin-login.html");
 
-    });
+    } catch (error) {
+
+        console.error("Logout error:", error);
+
+        dashboardMessage.textContent =
+            "Unable to sign out. Please try again.";
+
+        logoutButton.disabled = false;
+
+    }
+
+});
+
+
+// INITIALIZE DASHBOARD
 
 initializeDashboard();
