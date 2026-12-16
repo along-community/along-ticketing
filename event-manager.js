@@ -11,6 +11,11 @@ const formMessage = document.getElementById("form-message");
 
 let previewURL = null;
 let isSaving = false;
+const editEventId =
+    new URLSearchParams(window.location.search).get("id");
+
+let existingEvent = null;
+let commercialLocked = false;
 
 // VERIFY ADMIN ACCESS
 
@@ -41,6 +46,9 @@ async function verifyAdmin() {
             return;
         }
 
+        if (editEventId) {
+    await loadExistingEvent();
+}
         accessMessage.hidden = true;
 
         document.getElementById(
@@ -205,7 +213,9 @@ eventForm.addEventListener("submit", async (event) => {
 
     if (isSaving) return;
 
-    const status = event.submitter?.value === "open"
+    const status = existingEvent
+    ? existingEvent.status
+    : event.submitter?.value === "open"
         ? "open"
         : "draft";
 
@@ -308,26 +318,65 @@ eventForm.addEventListener("submit", async (event) => {
             event_type: type,
             price: price,
             capacity: capacity,
-            banner_url: uploadedPoster?.url || null,
+            banner_url: uploadedPoster?.url ||
+    existingEvent?.banner_url || null,
             status: status
 
         };
 
-        insertAttempted = true;
+        
+insertAttempted = true;
 
-        const { error } =
-            await supabaseClient
-                .from("events")
-                .insert(eventData);
+if (editEventId && !existingEvent) {
+    throw new Error("Existing event could not be loaded.");
+}
 
-        if (error) throw error;
+if (existingEvent) {
 
-        showFormMessage(
-            status === "open"
-                ? "Event published successfully!"
-                : "Event saved as draft!",
-            true
+    if (commercialLocked) {
+        delete eventData.event_type;
+        delete eventData.price;
+        delete eventData.capacity;
+    }
+
+    delete eventData.status;
+
+    const { data, error } =
+        await supabaseClient
+            .from("events")
+            .update(eventData)
+            .eq("id", existingEvent.id)
+            .eq("status", existingEvent.status)
+            .select("id")
+            .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+        throw new Error(
+            "Event changed or access denied. Reload and try again."
         );
+    }
+
+} else {
+
+    const { error } =
+        await supabaseClient
+            .from("events")
+            .insert(eventData);
+
+    if (error) throw error;
+}
+
+
+      showFormMessage(
+    existingEvent
+        ? "Event updated successfully!"
+        : status === "open"
+            ? "Event published successfully!"
+            : "Event saved as draft!",
+    true
+);
 
         eventForm.reset();
 
@@ -342,7 +391,7 @@ eventForm.addEventListener("submit", async (event) => {
         posterPreview.removeAttribute("src");
 
         setTimeout(() => {
-            window.location.replace("admin.html");
+            window.location.replace("manage-events.html");
         }, 1500);
 
     } catch (error) {
@@ -370,5 +419,95 @@ eventForm.addEventListener("submit", async (event) => {
     }
 
 });
+
+
+// LOAD EXISTING EVENT FOR EDITING
+
+function toISTInput(value) {
+
+    if (!value) return "";
+
+    return new Date(
+        new Date(value).getTime() + 330 * 60000
+    ).toISOString().slice(0, 16);
+}
+
+async function loadExistingEvent() {
+
+    const { data, error } =
+        await supabaseClient
+            .from("events")
+            .select("*")
+            .eq("id", editEventId)
+            .single();
+
+    if (error) throw error;
+
+    if (!["draft", "open", "closed"].includes(data.status)) {
+        throw new Error("This event cannot be edited.");
+    }
+
+    existingEvent = data;
+
+    document.getElementById("page-heading")
+        .textContent = "Edit Event.";
+
+    document.getElementById("title").value =
+        data.title;
+
+    document.getElementById("description").value =
+        data.description || "";
+
+    document.getElementById("venue").value =
+        data.venue;
+
+    document.getElementById("event-date").value =
+        toISTInput(data.event_date);
+
+    document.getElementById("deadline").value =
+        toISTInput(data.registration_deadline);
+
+    eventType.value = data.event_type;
+
+    updatePriceField();
+
+    priceInput.value = data.price;
+
+    document.getElementById("capacity").value =
+        data.capacity;
+
+    if (data.banner_url) {
+        posterPreview.src = data.banner_url;
+        posterPreview.hidden = false;
+    }
+
+    const { count, error: registrationError } =
+        await supabaseClient
+            .from("registrations")
+            .select("*", { count: "exact", head: true })
+            .eq("event_id", editEventId);
+
+    if (registrationError) throw registrationError;
+
+    if (count > 0 || data.status !== "draft") {
+
+        commercialLocked = true;
+
+        eventType.disabled = true;
+        priceInput.disabled = true;
+
+        document.getElementById("capacity").disabled = true;
+
+        showFormMessage(
+            "Ticket settings are locked for published events or events with registrations.",
+            true
+        );
+    }
+
+    document.getElementById("draft-button").hidden = true;
+
+    document.getElementById("publish-button")
+        .textContent = "Save Changes ↗";
+}
 
 verifyAdmin();
