@@ -1,0 +1,236 @@
+
+[hidden] {
+    display: none !important;
+}
+
+#access-message {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--accent);
+}
+
+#registration-admin {
+    max-width: 1400px;
+    margin: auto;
+    padding: 60px 5%;
+}
+
+#registration-admin h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(35px, 6vw, 70px);
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+#registration-admin h1 span {
+    color: var(--accent);
+}
+
+.page-subtitle {
+    color: var(--muted);
+    margin: 15px 0 35px;
+}
+
+.control-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.control-panel label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.control-panel select {
+    width: 100%;
+}
+
+#registration-admin select,
+#registration-admin input,
+#registration-admin button {
+    background: #101326;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    font: inherit;
+    font-size: 13px;
+    color-scheme: dark;
+}
+
+#registration-admin button {
+    cursor: pointer;
+}
+
+#registration-admin button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(150px, 1fr)
+    );
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: var(--accent);
+    font-size: 35px;
+}
+
+.stat-card.pending h2 {
+    color: #fbbf24;
+}
+
+.stat-card.confirmed h2 {
+    color: #4ade80;
+}
+
+.stat-card.rejected h2 {
+    color: #ff6b6b;
+}
+
+.registration-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.registration-toolbar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+#registration-admin #export-button {
+    color: var(--accent);
+}
+
+#registration-message {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+#attendee-list {
+    display: grid;
+    gap: 15px;
+}
+
+.attendee-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.attendee-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.attendee-header h2 {
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.attendee-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 30px;
+}
+
+.status-pending {
+    color: #fbbf24;
+    background: rgba(251,191,36,0.1);
+}
+
+.status-confirmed {
+    color: #4ade80;
+    background: rgba(74,222,128,0.1);
+}
+
+.status-rejected {
+    color: #ff6b6b;
+    background: rgba(255,107,107,0.1);
+}
+
+.attendee-details {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(180px, 1fr)
+    );
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.attendee-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+#registration-admin .approve-button {
+    background: var(--accent);
+    color: #070914;
+    font-weight: 700;
+}
+
+#registration-admin .reject-button {
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+@media (max-width: 600px) {
+
+    #registration-admin {
+        padding: 35px 5%;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .registration-toolbar input {
+        flex-basis: 100%;
+    }
+
+    .attendee-card {
+        padding: 18px;
+    }
+
+    .attendee-actions button {
+        flex: 1;
+    }
+}
