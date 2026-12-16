@@ -1,137 +1,466 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <meta name="robots" content="noindex, nofollow">
+
     <title>Along | Admin Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
+
     <link rel="stylesheet" href="admin.css">
+
 </head>
+
 <body>
 
-<div id="loading-screen">
-    Verifying secure access...
-</div>
 
-<div class="dashboard" id="dashboard" hidden>
+    <!-- ACCESS VERIFICATION -->
 
-    <aside class="sidebar">
+    <div id="loading-screen" role="status">
 
-        <a href="index.html" class="logo">along<span>.</span></a>
-        <p class="portal-label">CORE TEAM PORTAL</p>
+        Verifying secure access...
 
-        <nav class="sidebar-nav">
-            <a href="admin.html" class="active">◈ Overview</a>
-            <a href="manage-events.html">▣ Manage Events</a>
-            <button disabled>♙ Registrations</button>
-            <button disabled>₹ Payments</button>
-            <button disabled>▦ QR Scanner</button>
-            <button disabled>▤ Attendance Reports</button>
-            <button disabled>⚙ Core Team</button>
-        </nav>
+    </div>
 
-        <div class="sidebar-bottom">
-            <button id="logout-button">Sign Out ↗</button>
-        </div>
 
-    </aside>
+    <!-- ADMIN DASHBOARD -->
 
-    <main class="dashboard-main">
+    <div class="dashboard" id="dashboard" hidden>
 
-        <header class="dashboard-header">
-            <div>
-                <p class="eyebrow">ALONG MANAGEMENT</p>
-                <h1>Overview.</h1>
-            </div>
 
-            <div class="admin-profile">
-                <strong id="admin-name">Loading...</strong>
-                <span id="admin-role"></span>
-            </div>
-        </header>
+        <!-- SIDEBAR -->
 
-        <p class="welcome-text">
-            Welcome back. Here's what's happening with Along.
-        </p>
+        <aside class="sidebar">
 
-        <div class="section-header">
-            <h2>Performance Overview</h2>
-            <button id="refresh-button">↻ Refresh</button>
-        </div>
+            <a href="index.html" class="logo">
+                along<span>.</span>
+            </a>
 
-        <p id="dashboard-message" role="status"></p>
+            <p class="portal-label">
+                CORE TEAM PORTAL
+            </p>
 
-        <section class="stats-grid">
+            <nav class="sidebar-nav">
 
-            <div class="stat-card">
-                <span class="stat-icon">▣</span>
-                <p>Total Events</p>
-                <h2 id="total-events">—</h2>
-            </div>
+                <a href="admin.html"
+                   class="active"
+                   aria-current="page">
 
-            <div class="stat-card">
-                <span class="stat-icon">♙</span>
-                <p>Total Registrations</p>
-                <h2 id="total-registrations">—</h2>
-            </div>
+                    ◈ Overview
 
-            <div class="stat-card">
-                <span class="stat-icon">✓</span>
-                <p>Confirmed Registrations</p>
-                <h2 id="confirmed-registrations">—</h2>
-            </div>
+                </a>
 
-            <div class="stat-card">
-                <span class="stat-icon">▦</span>
-                <p>Checked In</p>
-                <h2 id="total-checkins">—</h2>
-            </div>
+                <a href="manage-events.html">
 
-            <div class="stat-card">
-                <span class="stat-icon">₹</span>
-                <p>Verified Revenue</p>
-                <h2 id="total-revenue">—</h2>
-            </div>
+                    ▣ Manage Events
 
-            <div class="stat-card">
-                <span class="stat-icon">◷</span>
-                <p>Pending Payments</p>
-                <h2 id="pending-payments">—</h2>
-            </div>
+                </a>
 
-        </section>
+                <a href="manage-registrations.html">
 
-        <section class="dashboard-section">
-            <h2>Quick Actions</h2>
+                    ♙ Registrations
 
-            <div class="actions-grid">
-                <button type="button"
-                onclick="window.location.href='create-event.html'">
-                Create Event
+                </a>
+
+                <button type="button" disabled>
+                    ₹ Payments
                 </button>
-                <button disabled>Scan Ticket</button>
-                <button disabled>Verify Payments</button>
-                <button disabled>View Attendees</button>
+
+                <button type="button" disabled>
+                    ▦ QR Scanner
+                </button>
+
+                <button type="button" disabled>
+                    ▤ Attendance Reports
+                </button>
+
+                <button type="button" disabled>
+                    ⚙ Core Team
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <button id="logout-button"
+                        type="button">
+
+                    Sign Out ↗
+
+                </button>
+
             </div>
-        </section>
 
-        <section class="dashboard-section">
-            <h2>Recent Events</h2>
-            <div id="recent-events"></div>
-        </section>
+        </aside>
 
-        <footer class="dashboard-footer">
-            Along Community · Core Team Portal
-        </footer>
 
-    </main>
+        <!-- MAIN DASHBOARD -->
 
-</div>
+        <main class="dashboard-main">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="admin.js"></script>
+
+            <!-- HEADER -->
+
+            <header class="dashboard-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        ALONG MANAGEMENT
+                    </p>
+
+                    <h1>Overview.</h1>
+
+                </div>
+
+                <div class="admin-profile">
+
+                    <strong id="admin-name">
+                        Loading...
+                    </strong>
+
+                    <span id="admin-role"></span>
+
+                </div>
+
+            </header>
+
+            <p class="welcome-text">
+
+                Welcome back. Here's what's happening
+                with Along.
+
+            </p>
+
+
+            <!-- PERFORMANCE OVERVIEW -->
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Performance Overview</h2>
+
+                    <p class="section-subtitle">
+                        Across all Along events
+                    </p>
+
+                </div>
+
+                <button id="refresh-button"
+                        type="button">
+
+                    ↻ Refresh
+
+                </button>
+
+            </div>
+
+            <p id="dashboard-message"
+               role="status"
+               aria-live="polite">
+            </p>
+
+
+            <!-- EVENT AND BOOKING STATISTICS -->
+
+            <section class="stats-grid">
+
+
+                <!-- TOTAL EVENTS -->
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">▣</span>
+
+                    <p>Total Events</p>
+
+                    <h2 id="total-events">—</h2>
+
+                    <small>All created events</small>
+
+                </div>
+
+
+                <!-- TOTAL BOOKINGS -->
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">♙</span>
+
+                    <p>Total Bookings</p>
+
+                    <h2 id="total-registrations">—</h2>
+
+                    <small>
+                        Individual and group bookings
+                    </small>
+
+                </div>
+
+
+                <!-- ACTIVE ATTENDEES -->
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">♙</span>
+
+                    <p>Total Active Attendees</p>
+
+                    <h2 id="total-attendees">—</h2>
+
+                    <small>
+                        Pending and confirmed attendees
+                    </small>
+
+                </div>
+
+
+                <!-- CONFIRMED ATTENDEES -->
+
+                <div class="stat-card confirmed">
+
+                    <span class="stat-icon">✓</span>
+
+                    <p>Confirmed Attendees</p>
+
+                    <h2 id="confirmed-registrations">—</h2>
+
+                    <small>Approved individual attendees</small>
+
+                </div>
+
+
+                <!-- PENDING ATTENDEES -->
+
+                <div class="stat-card pending">
+
+                    <span class="stat-icon">◷</span>
+
+                    <p>Pending Attendees</p>
+
+                    <h2 id="pending-attendees">—</h2>
+
+                    <small>
+                        Awaiting payment or approval
+                    </small>
+
+                </div>
+
+
+                <!-- CHECKED IN -->
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">▦</span>
+
+                    <p>Checked In</p>
+
+                    <h2 id="total-checkins">—</h2>
+
+                    <small>Recorded event check-ins</small>
+
+                </div>
+
+
+                <!-- VERIFIED REVENUE -->
+
+                <div class="stat-card confirmed">
+
+                    <span class="stat-icon">₹</span>
+
+                    <p>Verified Revenue</p>
+
+                    <h2 id="total-revenue">—</h2>
+
+                    <small>
+                        Verified booking payment amounts
+                    </small>
+
+                </div>
+
+
+                <!-- PENDING PAYMENT VALUE -->
+
+                <div class="stat-card pending">
+
+                    <span class="stat-icon">₹</span>
+
+                    <p>Pending Payment Value</p>
+
+                    <h2 id="pending-payments">—</h2>
+
+                    <small>
+                        Unpaid or awaiting verification
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- BOOKING BREAKDOWN -->
+
+            <section class="dashboard-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Booking Breakdown</h2>
+
+                        <p class="section-subtitle">
+
+                            Individual and group reservations
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="stats-grid booking-breakdown-grid">
+
+                    <div class="stat-card">
+
+                        <p>Individual Bookings</p>
+
+                        <h2 id="individual-bookings">—</h2>
+
+                        <small>One person per booking</small>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <p>Group Bookings</p>
+
+                        <h2 id="group-bookings">—</h2>
+
+                        <small>Multiple attendees per booking</small>
+
+                    </div>
+
+                    <div class="stat-card rejected">
+
+                        <p>Rejected Attendees</p>
+
+                        <h2 id="rejected-attendees">—</h2>
+
+                        <small>Rejected or expired bookings</small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <section class="dashboard-section">
+
+                <h2>Quick Actions</h2>
+
+                <div class="actions-grid">
+
+                    <button type="button"
+                        onclick="window.location.href='create-event.html'">
+
+                        Create Event
+
+                    </button>
+
+                    <button type="button"
+                        onclick="window.location.href='manage-events.html'">
+
+                        Manage Events
+
+                    </button>
+
+                    <button type="button"
+                        onclick="window.location.href='manage-registrations.html'">
+
+                        View Attendees
+
+                    </button>
+
+                    <button type="button" disabled>
+
+                        Verify Payments
+
+                    </button>
+
+                    <button type="button" disabled>
+
+                        Scan Ticket
+
+                    </button>
+
+                    <button type="button" disabled>
+
+                        Attendance Reports
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT EVENTS -->
+
+            <section class="dashboard-section">
+
+                <div class="section-header">
+
+                    <h2>Recent Events</h2>
+
+                    <a href="manage-events.html"
+                       class="view-all-events">
+
+                        View All Events ↗
+
+                    </a>
+
+                </div>
+
+                <div id="recent-events"></div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                Along Community · Core Team Portal
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase-config.js"></script>
+
+    <script src="admin.js"></script>
 
 </body>
+
 </html>
