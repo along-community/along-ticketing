@@ -219,9 +219,13 @@ function renderPublicEvent(event) {
         "Register Now ↗"
     );
 
-    registerButton.disabled = true;
-    registerButton.title =
-        "Registration system coming soon";
+    registerButton.type = "button";
+
+registerButton.addEventListener("click", () => {
+    window.location.href =
+        "register.html?id=" +
+        encodeURIComponent(event.id);
+});
 
     footer.appendChild(registerButton);
 
