@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Along | Manage Registrations</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="manage-registrations.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">along<span>.</span></a>
+    <a href="manage-events.html" class="admin-link">
+        Back to Events
+    </a>
+</nav>
+
+<p id="access-message">Verifying admin access...</p>
+
+<main id="registration-admin" hidden>
+
+    <div class="eyebrow">ATTENDEE MANAGEMENT</div>
+
+    <h1>Manage <span>Registrations.</span></h1>
+
+    <p class="page-subtitle">
+        Manage attendees, approvals and payments.
+    </p>
+
+    <div class="control-panel">
+
+        <label for="event-select">Select Event</label>
+
+        <select id="event-select">
+            <option value="">Select an event</option>
+        </select>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Registrations</p>
+            <h2 id="total-count">0</h2>
+        </div>
+
+        <div class="stat-card pending">
+            <p>Pending Approval</p>
+            <h2 id="pending-count">0</h2>
+        </div>
+
+        <div class="stat-card confirmed">
+            <p>Confirmed</p>
+            <h2 id="confirmed-count">0</h2>
+        </div>
+
+        <div class="stat-card rejected">
+            <p>Rejected</p>
+            <h2 id="rejected-count">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Available Seats</p>
+            <h2 id="available-count">0</h2>
+        </div>
+
+    </div>
+
+    <div class="registration-toolbar">
+
+        <input type="search" id="search-attendees"
+            placeholder="Search name, email or phone...">
+
+        <select id="status-filter">
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="rejected">Rejected</option>
+        </select>
+
+        <button id="refresh-button">Refresh</button>
+
+        <button id="export-button">↓ Export CSV</button>
+
+    </div>
+
+    <p id="registration-message" role="status"></p>
+
+    <div id="attendee-list"></div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="manage-registrations.js"></script>
+
+</body>
+</html>
