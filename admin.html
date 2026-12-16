@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Along | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div id="loading-screen">
+    Verifying secure access...
+</div>
+
+<div class="dashboard" id="dashboard" hidden>
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">along<span>.</span></a>
+        <p class="portal-label">CORE TEAM PORTAL</p>
+
+        <nav class="sidebar-nav">
+            <a href="admin.html" class="active">◈ Overview</a>
+            <button disabled>▣ Manage Events</button>
+            <button disabled>♙ Registrations</button>
+            <button disabled>₹ Payments</button>
+            <button disabled>▦ QR Scanner</button>
+            <button disabled>▤ Attendance Reports</button>
+            <button disabled>⚙ Core Team</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logout-button">Sign Out ↗</button>
+        </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">ALONG MANAGEMENT</p>
+                <h1>Overview.</h1>
+            </div>
+
+            <div class="admin-profile">
+                <strong id="admin-name">Loading...</strong>
+                <span id="admin-role"></span>
+            </div>
+        </header>
+
+        <p class="welcome-text">
+            Welcome back. Here's what's happening with Along.
+        </p>
+
+        <div class="section-header">
+            <h2>Performance Overview</h2>
+            <button id="refresh-button">↻ Refresh</button>
+        </div>
+
+        <p id="dashboard-message" role="status"></p>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-icon">▣</span>
+                <p>Total Events</p>
+                <h2 id="total-events">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">♙</span>
+                <p>Total Registrations</p>
+                <h2 id="total-registrations">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">✓</span>
+                <p>Confirmed Registrations</p>
+                <h2 id="confirmed-registrations">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">▦</span>
+                <p>Checked In</p>
+                <h2 id="total-checkins">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">₹</span>
+                <p>Verified Revenue</p>
+                <h2 id="total-revenue">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">◷</span>
+                <p>Pending Payments</p>
+                <h2 id="pending-payments">—</h2>
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Quick Actions</h2>
+
+            <div class="actions-grid">
+                <button disabled>Create Event</button>
+                <button disabled>Scan Ticket</button>
+                <button disabled>Verify Payments</button>
+                <button disabled>View Attendees</button>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Recent Events</h2>
+            <div id="recent-events"></div>
+        </section>
+
+        <footer class="dashboard-footer">
+            Along Community · Core Team Portal
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
