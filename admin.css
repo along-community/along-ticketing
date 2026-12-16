@@ -280,3 +280,16 @@ button:disabled {
         padding: 18px;
     }
 }
+
+
+
+.actions-grid button:not(:disabled) {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.actions-grid button:not(:disabled):hover {
+    border-color: var(--accent);
+    background: rgba(59, 250, 254, 0.08);
+    transform: translateY(-3px);
+}
