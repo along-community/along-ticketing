@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,21 +22,16 @@
 
 <body>
 
-
     <!-- NAVIGATION -->
 
     <nav class="navbar">
 
         <a href="index.html" class="logo">
-
             along<span>.</span>
-
         </a>
 
         <a href="manage-events.html" class="admin-link">
-
             Back to Events
-
         </a>
 
     </nav>
@@ -46,9 +40,7 @@
     <!-- ADMIN ACCESS VERIFICATION -->
 
     <p id="access-message" role="status">
-
         Verifying admin access...
-
     </p>
 
 
@@ -60,22 +52,16 @@
         <!-- PAGE HEADER -->
 
         <div class="eyebrow">
-
             ATTENDEE MANAGEMENT
-
         </div>
 
         <h1>
-
             Manage <span>Registrations.</span>
-
         </h1>
 
         <p class="page-subtitle">
-
             Manage individual bookings, group bookings,
             attendees, approvals and payments.
-
         </p>
 
 
@@ -84,17 +70,13 @@
         <div class="control-panel">
 
             <label for="event-select">
-
                 Select Event
-
             </label>
 
             <select id="event-select">
 
                 <option value="">
-
                     Select an event
-
                 </option>
 
             </select>
@@ -108,9 +90,7 @@
                     <span>Event Type</span>
 
                     <strong id="selected-event-type">
-
                         —
-
                     </strong>
 
                 </div>
@@ -120,9 +100,7 @@
                     <span>Price per Person</span>
 
                     <strong id="selected-event-price">
-
                         —
-
                     </strong>
 
                 </div>
@@ -132,9 +110,7 @@
                     <span>Maximum Group Size</span>
 
                     <strong id="selected-event-group-limit">
-
                         —
-
                     </strong>
 
                 </div>
@@ -144,9 +120,7 @@
                     <span>Event Status</span>
 
                     <strong id="selected-event-status">
-
                         —
-
                     </strong>
 
                 </div>
@@ -165,9 +139,7 @@
                 <div>
 
                     <div class="eyebrow">
-
                         BOOKING OVERVIEW
-
                     </div>
 
                     <h2>Booking Statistics</h2>
@@ -222,9 +194,7 @@
                 <div>
 
                     <div class="eyebrow">
-
                         ATTENDEE OVERVIEW
-
                     </div>
 
                     <h2>Attendee Statistics</h2>
@@ -301,9 +271,7 @@
                 <div>
 
                     <div class="eyebrow">
-
                         EVENT CAPACITY
-
                     </div>
 
                     <h2>Seat Occupancy</h2>
@@ -311,9 +279,7 @@
                 </div>
 
                 <strong id="capacity-percentage">
-
                     0%
-
                 </strong>
 
             </div>
@@ -390,9 +356,7 @@
                 <div>
 
                     <div class="eyebrow">
-
                         PAYMENT OVERVIEW
-
                     </div>
 
                     <h2>Payment Statistics</h2>
@@ -407,11 +371,7 @@
 
                     <p>Active Booking Value</p>
 
-                    <h2 id="total-booking-value">
-
-                        ₹0
-
-                    </h2>
+                    <h2 id="total-booking-value">₹0</h2>
 
                     <small>Pending and confirmed bookings</small>
 
@@ -421,11 +381,7 @@
 
                     <p>Verified Payments</p>
 
-                    <h2 id="verified-payment-value">
-
-                        ₹0
-
-                    </h2>
+                    <h2 id="verified-payment-value">₹0</h2>
 
                     <small>Payments verified by admins</small>
 
@@ -435,11 +391,7 @@
 
                     <p>Pending Payment Value</p>
 
-                    <h2 id="pending-payment-value">
-
-                        ₹0
-
-                    </h2>
+                    <h2 id="pending-payment-value">₹0</h2>
 
                     <small>Unpaid or awaiting verification</small>
 
@@ -459,9 +411,7 @@
                 <div>
 
                     <div class="eyebrow">
-
                         REGISTRATION RECORDS
-
                     </div>
 
                     <h2>Manage Bookings</h2>
@@ -478,9 +428,7 @@
                 <div class="registration-search">
 
                     <label for="search-attendees">
-
                         Search Bookings
-
                     </label>
 
                     <input type="search"
@@ -493,36 +441,18 @@
                 <div class="registration-filter">
 
                     <label for="status-filter">
-
                         Booking Status
-
                     </label>
 
                     <select id="status-filter">
 
-                        <option value="all">
+                        <option value="all">All Statuses</option>
 
-                            All Statuses
+                        <option value="pending">Pending</option>
 
-                        </option>
+                        <option value="confirmed">Confirmed</option>
 
-                        <option value="pending">
-
-                            Pending
-
-                        </option>
-
-                        <option value="confirmed">
-
-                            Confirmed
-
-                        </option>
-
-                        <option value="rejected">
-
-                            Rejected
-
-                        </option>
+                        <option value="rejected">Rejected</option>
 
                     </select>
 
@@ -531,29 +461,21 @@
                 <div class="registration-filter">
 
                     <label for="booking-type-filter">
-
                         Booking Type
-
                     </label>
 
                     <select id="booking-type-filter">
 
                         <option value="all">
-
                             All Bookings
-
                         </option>
 
                         <option value="individual">
-
                             Individual Bookings
-
                         </option>
 
                         <option value="group">
-
                             Group Bookings
-
                         </option>
 
                     </select>
@@ -563,53 +485,37 @@
                 <div class="registration-filter">
 
                     <label for="payment-status-filter">
-
                         Payment Status
-
                     </label>
 
                     <select id="payment-status-filter">
 
                         <option value="all">
-
                             All Payments
-
                         </option>
 
                         <option value="not_required">
-
                             Not Required
-
                         </option>
 
                         <option value="pending">
-
                             Pending Payment
-
                         </option>
 
                         <option value="proof_submitted">
-
                             Proof Submitted
-
                         </option>
 
                         <option value="verified">
-
                             Verified
-
                         </option>
 
                         <option value="rejected">
-
                             Rejected
-
                         </option>
 
                         <option value="expired">
-
                             Expired
-
                         </option>
 
                     </select>
@@ -755,6 +661,288 @@
             </div>
 
         </template>
+
+
+        <!-- ======================================
+             PAYMENT VERIFICATION POPUP
+        ======================================= -->
+
+        <dialog id="payment-verification-dialog"
+                class="payment-verification-dialog"
+                aria-labelledby="verification-title"
+                aria-describedby="verification-description">
+
+
+            <!-- POPUP HEADER -->
+
+            <div class="verification-header">
+
+                <div>
+
+                    <div class="eyebrow">
+                        PAYMENT REVIEW
+                    </div>
+
+                    <h2 id="verification-title">
+                        Verify Payment
+                    </h2>
+
+                </div>
+
+                <button type="button"
+                        id="verification-close-button"
+                        class="verification-close-button"
+                        aria-label="Close payment verification">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <p id="verification-description"
+               class="verification-description">
+
+                Review the booking and confirm the actual
+                payment received before approving all attendees.
+
+            </p>
+
+
+            <!-- BOOKING SUMMARY -->
+
+            <section class="verification-summary">
+
+                <h3>Booking Summary</h3>
+
+                <div class="verification-summary-row">
+
+                    <span>Event</span>
+
+                    <strong id="verification-event-name">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="verification-summary-row">
+
+                    <span>Primary Attendee</span>
+
+                    <strong id="verification-attendee-name">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="verification-summary-row">
+
+                    <span>Booking ID</span>
+
+                    <strong id="verification-booking-id">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="verification-summary-row">
+
+                    <span>Number of Attendees</span>
+
+                    <strong id="verification-quantity">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="verification-summary-row">
+
+                    <span>Price per Attendee</span>
+
+                    <strong id="verification-unit-price">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="verification-divider"></div>
+
+                <div class="verification-summary-row
+                            verification-total">
+
+                    <strong>Expected Payment</strong>
+
+                    <strong id="verification-expected-amount">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAYMENT SCREENSHOT -->
+
+            <section class="verification-proof-section">
+
+                <h3>Payment Screenshot</h3>
+
+                <p id="verification-proof-submitted-at"></p>
+
+                <button type="button"
+                        id="verification-view-proof"
+                        class="verification-proof-button">
+
+                    View Payment Screenshot
+
+                </button>
+
+                <p id="verification-proof-message"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+                <div id="verification-proof-preview-container"
+                     class="verification-proof-preview-container"
+                     hidden>
+
+                    <img id="verification-proof-preview"
+                         class="verification-proof-preview"
+                         alt="Customer payment screenshot"
+                         referrerpolicy="no-referrer">
+
+                    <a id="verification-open-proof"
+                       class="verification-open-proof"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       hidden>
+
+                        Open Full Screenshot &#8599;
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAYMENT VERIFICATION FORM -->
+
+            <form id="payment-verification-form">
+
+                <div class="verification-notice">
+
+                    <strong>Verify the actual bank transaction.</strong>
+
+                    <p>
+
+                        A screenshot alone is not proof that
+                        money has been received. Check the
+                        Along bank or UPI account first.
+
+                    </p>
+
+                </div>
+
+                <div class="verification-field">
+
+                    <label for="verification-received-amount">
+
+                        Actual Amount Received (₹) *
+
+                    </label>
+
+                    <input type="number"
+                           id="verification-received-amount"
+                           min="0.01"
+                           step="0.01"
+                           inputmode="decimal"
+                           placeholder="Enter verified amount"
+                           required>
+
+                </div>
+
+                <div class="verification-field">
+
+                    <label for="verification-reference">
+
+                        UPI Transaction Reference *
+
+                    </label>
+
+                    <input type="text"
+                           id="verification-reference"
+                           minlength="6"
+                           maxlength="100"
+                           autocomplete="off"
+                           spellcheck="false"
+                           placeholder="Enter verified transaction reference"
+                           required>
+
+                    <small>
+
+                        Use the transaction reference from
+                        the verified payment in your account.
+
+                    </small>
+
+                </div>
+
+
+                <!-- ADMIN CONFIRMATION -->
+
+                <label class="verification-confirmation">
+
+                    <input type="checkbox"
+                           id="verification-confirm-checkbox"
+                           required>
+
+                    <span>
+
+                        I confirm that the full booking amount
+                        has been received in the Along account
+                        and that the transaction reference
+                        belongs to this payment.
+
+                    </span>
+
+                </label>
+
+
+                <!-- VERIFICATION STATUS -->
+
+                <p id="verification-form-message"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+
+                <!-- POPUP ACTIONS -->
+
+                <div class="verification-actions">
+
+                    <button type="button"
+                            id="verification-cancel-button"
+                            class="verification-cancel-button">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            id="verification-submit-button"
+                            class="verification-submit-button"
+                            disabled>
+
+                        Verify Payment &amp; Approve Booking
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </dialog>
 
     </main>
 
