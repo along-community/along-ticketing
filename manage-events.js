@@ -367,11 +367,20 @@ if (["draft", "open", "closed"].includes(event.status)) {
         }
 
         const registrations = createElement(
-            "button", "", "View Registrations"
-        );
+    "button", "", "View Registrations"
+);
 
-        registrations.disabled = true;
-        actions.appendChild(registrations);
+registrations.disabled = updating;
+
+registrations.addEventListener("click", () => {
+
+    window.location.href =
+        "manage-registrations.html?id=" +
+        encodeURIComponent(event.id);
+
+});
+
+actions.appendChild(registrations);
 
         body.appendChild(actions);
         card.appendChild(body);
