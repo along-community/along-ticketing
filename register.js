@@ -177,11 +177,9 @@ form.addEventListener("submit", async (event) => {
                     document.getElementById("phone")
                         .value.trim(),
 
-                p_age: ageValue
-                    ? Number(ageValue)
-                    : null,
+                p_age: Number(ageValue),
 
-                p_gender: genderValue || null,
+p_gender: genderValue,
 
                 p_is_community_member:
                     document.getElementById("community-member")
