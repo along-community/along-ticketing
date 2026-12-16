@@ -5,6 +5,7 @@ const eventForm = document.getElementById("event-form");
 const eventType = document.getElementById("event-type");
 const priceGroup = document.getElementById("price-group");
 const priceInput = document.getElementById("price");
+const maxAttendeesInput = document.getElementById("max-attendees-per-booking");
 const posterInput = document.getElementById("poster");
 const posterPreview = document.getElementById("poster-preview");
 const formMessage = document.getElementById("form-message");
@@ -254,6 +255,8 @@ eventForm.addEventListener("submit", async (event) => {
             document.getElementById("capacity").value
         );
 
+        const maxAttendees = Number(maxAttendeesInput.value);
+
         const type = eventType.value;
 
         const price = type === "paid"
@@ -283,6 +286,10 @@ eventForm.addEventListener("submit", async (event) => {
             throw new Error(
                 "Registration deadline must be in the future."
             );
+        }
+
+        if (!Number.isInteger(maxAttendees) || maxAttendees < 1 || maxAttendees > 100 || maxAttendees > capacity) {
+            throw new Error("Maximum attendees per booking must be between 1 and 100 and cannot exceed event capacity.");
         }
 
         if (!Number.isInteger(capacity) || capacity < 1) {
@@ -318,6 +325,7 @@ eventForm.addEventListener("submit", async (event) => {
             event_type: type,
             price: price,
             capacity: capacity,
+            max_attendees_per_booking: maxAttendees,
             banner_url: uploadedPoster?.url ||
     existingEvent?.banner_url || null,
             status: status
@@ -337,6 +345,7 @@ if (existingEvent) {
         delete eventData.event_type;
         delete eventData.price;
         delete eventData.capacity;
+        delete eventData.max_attendees_per_booking;
     }
 
     delete eventData.status;
@@ -476,6 +485,8 @@ async function loadExistingEvent() {
     document.getElementById("capacity").value =
         data.capacity;
 
+    maxAttendeesInput.value = data.max_attendees_per_booking ?? 1;
+
     if (data.banner_url) {
         posterPreview.src = data.banner_url;
         posterPreview.hidden = false;
@@ -497,6 +508,7 @@ async function loadExistingEvent() {
         priceInput.disabled = true;
 
         document.getElementById("capacity").disabled = true;
+        maxAttendeesInput.disabled = true;
 
         showFormMessage(
             "Ticket settings are locked for published events or events with registrations.",
