@@ -45,10 +45,11 @@ loginForm.addEventListener("submit", async (event) => {
                 password
             });
 
-        if (error || !data.user) {
-            showMessage("Login failed. Check your credentials.");
-            return;
-        }
+       if (error || !data.user) {
+    console.error("Supabase login error:", error);
+    showMessage(error?.message || "User not found.");
+    return;
+}
 
         // Verify core team role
         const { data: role, error: roleError } =
