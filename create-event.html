@@ -103,12 +103,30 @@
                     step="0.01" placeholder="500">
             </div>
 
-            <label for="capacity">Maximum Capacity</label>
-            <input id="capacity" type="number"
-                min="1" max="100000"
-                step="1" placeholder="150" required>
+            
+<label for="capacity">Maximum Capacity</label>
+<input id="capacity" type="number"
+    min="1" max="100000"
+    step="1" placeholder="150" required>
 
-        </section>
+<!-- GROUP BOOKING SETTINGS -->
+
+<label for="max-attendees-per-booking">
+    Maximum Attendees Per Booking
+</label>
+
+<input id="max-attendees-per-booking"
+    type="number"
+    min="1" max="100"
+    step="1" value="1" required>
+
+<small>
+    Enter 1 for individual bookings only.
+    Enter a higher number to allow group bookings.
+</small>
+
+</section>
+
 
         <div class="form-actions">
 
