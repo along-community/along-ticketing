@@ -75,8 +75,11 @@ loginForm.addEventListener("submit", async (event) => {
             true
         );
 
-        // Dashboard redirect will be enabled
-        // after the dashboard is created.
+        if (role === "super_admin" || role === "admin") {
+    window.location.replace("admin.html");
+} else {
+    showMessage("Scanner portal is not available yet.");
+}
 
     } catch (error) {
 
