@@ -1,6 +1,6 @@
 
 /* ==================================
-   ALONG EVENTS - PAYMENT PAGE
+   ALONG EVENTS - GROUP PAYMENT PAGE
 ================================== */
 
 :root {
@@ -28,7 +28,9 @@ body {
 }
 
 
-/* HEADER */
+/* ==================================
+   HEADER
+================================== */
 
 .payment-header {
     display: flex;
@@ -56,7 +58,9 @@ body {
 }
 
 
-/* CONTAINER */
+/* ==================================
+   CONTAINER
+================================== */
 
 .payment-container {
     width: min(100% - 32px, 540px);
@@ -89,10 +93,13 @@ body {
     color: var(--payment-muted);
     font-size: 14px;
     line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
 
-/* CARDS */
+/* ==================================
+   CARDS
+================================== */
 
 .payment-card {
     background: var(--payment-surface);
@@ -106,10 +113,13 @@ body {
     margin: 14px 0;
     font-size: 23px;
     letter-spacing: -0.6px;
+    overflow-wrap: anywhere;
 }
 
 
-/* COUNTDOWN */
+/* ==================================
+   COUNTDOWN
+================================== */
 
 .timer-card {
     text-align: center;
@@ -151,7 +161,47 @@ body {
 }
 
 
-/* BOOKING SUMMARY */
+/* ==================================
+   GROUP BOOKING SUMMARY
+================================== */
+
+.booking-summary-card {
+    background: linear-gradient(
+        145deg,
+        rgba(59, 250, 254, 0.055),
+        var(--payment-surface) 65%
+    );
+
+    border-color: rgba(59, 250, 254, 0.25);
+}
+
+.booking-summary-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.booking-type-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border-radius: 20px;
+    border: 1px solid rgba(59, 250, 254, 0.25);
+    background: rgba(59, 250, 254, 0.07);
+    color: var(--payment-accent);
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#payment-event-name {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
 
 .summary-row {
     display: flex;
@@ -167,8 +217,14 @@ body {
 }
 
 .summary-row strong {
+    min-width: 0;
     text-align: right;
     overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+#payment-attendee-count {
+    color: var(--payment-accent);
 }
 
 .payment-divider {
@@ -177,16 +233,146 @@ body {
     margin: 20px 0;
 }
 
-.payment-amount {
-    color: var(--payment-accent);
-    font-size: 32px;
+
+/* BOOKING CALCULATION */
+
+.payment-price-breakdown {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+    background: var(--payment-bg);
+    border: 1px solid var(--payment-border);
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.payment-price-breakdown span {
+    font-size: 12px;
+    color: var(--payment-muted);
+}
+
+.payment-price-breakdown strong {
+    font-size: 14px;
+    color: white;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
 }
 
 
-/* UPI QR CODE */
+/* TOTAL PAYABLE */
+
+.total-row {
+    align-items: center;
+    margin-top: 22px;
+    margin-bottom: 5px;
+}
+
+.payment-total-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.payment-total-label strong {
+    font-size: 16px;
+    text-align: left;
+}
+
+.payment-total-label small {
+    color: var(--payment-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.payment-amount {
+    color: var(--payment-accent);
+    font-size: clamp(27px, 7vw, 38px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================
+   GROUP PAYMENT NOTICE
+================================== */
+
+.group-payment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px;
+    margin-top: 24px;
+    border: 1px solid rgba(59, 250, 254, 0.18);
+    border-radius: 12px;
+    background: rgba(59, 250, 254, 0.045);
+}
+
+.group-payment-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(59, 250, 254, 0.08);
+    font-size: 20px;
+}
+
+.group-payment-notice strong {
+    color: var(--payment-accent);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.group-payment-notice p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 6px 0 0;
+}
+
+
+/* ==================================
+   UPI QR CODE
+================================== */
 
 .qr-card {
     text-align: center;
+}
+
+.qr-payment-amount-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59, 250, 254, 0.045);
+    border: 1px solid var(--payment-border);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 22px 0;
+}
+
+.qr-payment-amount-box span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--payment-muted);
+}
+
+.qr-payment-amount-box strong {
+    font-size: 34px;
+    color: var(--payment-accent);
+    font-weight: 700;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    max-width: 100%;
 }
 
 .payment-qr {
@@ -208,6 +394,10 @@ body {
     height: auto;
 }
 
+#payment-upi-id {
+    overflow-wrap: anywhere;
+}
+
 .upi-apps {
     display: flex;
     flex-wrap: wrap;
@@ -227,8 +417,18 @@ body {
     font-size: 12px !important;
 }
 
+#upi-group-payment-note {
+    color: var(--payment-accent);
+    background: rgba(59, 250, 254, 0.04);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 15px;
+}
 
-/* BUTTONS */
+
+/* ==================================
+   BUTTONS
+================================== */
 
 .payment-button {
     display: block;
@@ -244,11 +444,13 @@ body {
     border: none;
     border-radius: 10px;
     cursor: pointer;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.2s ease,
+                box-shadow 0.2s ease;
 }
 
-.payment-button:hover {
-    opacity: 0.85;
+.payment-button:hover:not(:disabled) {
+    opacity: 0.9;
+    box-shadow: 0 0 25px rgba(59, 250, 254, 0.15);
 }
 
 .payment-button:disabled {
@@ -262,11 +464,36 @@ body {
     border: 1px solid var(--payment-border);
     padding: 10px 18px;
     border-radius: 8px;
+    font-family: inherit;
     cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.secondary-payment-button:hover:not(:disabled) {
+    background: rgba(59, 250, 254, 0.08);
+}
+
+.payment-button:focus-visible,
+.secondary-payment-button:focus-visible {
+    outline: 2px solid var(--payment-accent);
+    outline-offset: 4px;
 }
 
 
-/* SCREENSHOT UPLOAD */
+/* ==================================
+   SCREENSHOT UPLOAD
+================================== */
+
+.group-upload-notice {
+    color: var(--payment-accent);
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 12px 15px;
+    border: 1px solid var(--payment-border);
+    border-radius: 10px;
+    background: rgba(59, 250, 254, 0.045);
+    margin: 18px 0;
+}
 
 .upload-area {
     display: flex;
@@ -280,6 +507,7 @@ body {
     background: rgba(59, 250, 254, 0.03);
     text-align: center;
     cursor: pointer;
+    transition: background 0.2s ease;
 }
 
 .upload-area:hover {
@@ -312,6 +540,7 @@ body {
     margin: 25px 0;
     font-size: 13px;
     line-height: 1.6;
+    cursor: pointer;
 }
 
 .payment-confirmation input {
@@ -319,6 +548,7 @@ body {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
+    margin-top: 3px;
 }
 
 #selected-file-name {
@@ -327,10 +557,13 @@ body {
 
 #payment-form-message {
     font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 
-/* LOADING, SUCCESS AND ERROR */
+/* ==================================
+   LOADING, SUCCESS AND ERROR
+================================== */
 
 .loading-card,
 .success-card,
@@ -350,9 +583,11 @@ body {
 }
 
 @keyframes payment-spin {
+
     to {
         transform: rotate(360deg);
     }
+
 }
 
 .success-icon {
@@ -365,6 +600,23 @@ body {
     color: #4ade80;
     background: rgba(74, 222, 128, 0.1);
     font-size: 38px;
+}
+
+.success-booking-details {
+    background: var(--payment-bg);
+    border: 1px solid var(--payment-border);
+    border-radius: 12px;
+    padding: 5px 18px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.success-booking-details .summary-row {
+    font-size: 13px;
+}
+
+#success-payment-amount {
+    color: var(--payment-accent);
 }
 
 .error-card h2 {
@@ -385,7 +637,9 @@ body {
 }
 
 
-/* FOOTER */
+/* ==================================
+   FOOTER
+================================== */
 
 .payment-footer-note {
     text-align: center;
@@ -401,7 +655,9 @@ body {
 }
 
 
-/* MOBILE RESPONSIVE */
+/* ==================================
+   MOBILE RESPONSIVE
+================================== */
 
 @media (max-width: 480px) {
 
@@ -426,12 +682,86 @@ body {
         font-size: 27px;
     }
 
+    #payment-event-name {
+        font-size: 22px;
+    }
+
+    .booking-summary-header {
+        gap: 8px;
+    }
+
+    .booking-type-badge {
+        font-size: 9px;
+        padding: 6px 9px;
+    }
+
+    .summary-row {
+        font-size: 13px;
+        gap: 12px;
+    }
+
+    .payment-total-label strong {
+        font-size: 14px;
+    }
+
+    .payment-price-breakdown {
+        padding: 12px;
+    }
+
+    .group-payment-notice {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .group-payment-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+    .qr-payment-amount-box strong {
+        font-size: 29px;
+    }
+
+    .success-booking-details {
+        padding: 5px 12px;
+    }
+
 }
+
+@media (max-width: 350px) {
+
+    .total-row {
+        flex-wrap: wrap;
+    }
+
+    .booking-summary-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .payment-qr {
+        min-height: 0;
+    }
+
+}
+
+
+/* ==================================
+   REDUCED MOTION ACCESSIBILITY
+================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .timer-progress {
+    .timer-progress,
+    .payment-button,
+    .secondary-payment-button,
+    .upload-area {
         transition: none;
+    }
+
+    .payment-spinner {
+        animation: none;
     }
 
 }
