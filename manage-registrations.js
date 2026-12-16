@@ -1,14 +1,32 @@
-// ALONG - GROUP BOOKING ADMINISTRATION
+// ALONG - GROUP BOOKING ADMINISTRATION AND PAYMENT VERIFICATION
 const $ = id => document.getElementById(id);
 const eventSelect = $("event-select");
 const attendeeList = $("attendee-list");
 const message = $("registration-message");
 const requestedEventId = new URLSearchParams(location.search).get("id");
 
+const verificationDialog = $("payment-verification-dialog");
+const verificationForm = $("payment-verification-form");
+const proofImage = $("verification-proof-preview");
+const proofLink = $("verification-open-proof");
+const proofContainer = $("verification-proof-preview-container");
+const proofButton = $("verification-view-proof");
+const receivedAmount = $("verification-received-amount");
+const referenceInput = $("verification-reference");
+const confirmation = $("verification-confirm-checkbox");
+const verificationSubmit = $("verification-submit-button");
+
 let events = [], registrations = [];
 let members = new Map();
 let loadedEventId = null;
-let loading = false, busy = false;
+let loading = false, busy = false, requiresRefresh = false;
+
+let verificationItem = null;
+let verificationVersion = 0;
+let proofLoading = false;
+let proofReady = false;
+let verificationSubmitting = false;
+let verificationBlocked = false;
 
 const currency = new Intl.NumberFormat("en-IN", {
     style: "currency", currency: "INR", minimumFractionDigits: 0,
@@ -24,9 +42,15 @@ const count = item => Number(item.attendee_count ?? 1);
 const people = list => list.reduce((sum, item) => sum + count(item), 0);
 const currentEvent = () => events.find(e => e.id === loadedEventId);
 const group = item => members.get(item.id) || [];
-const complete = item => group(item).length === count(item);
+const complete = item => {
+    const quantity = count(item);
+    return Number.isSafeInteger(quantity) && quantity >= 1 && quantity <= 100 &&
+        group(item).length === quantity &&
+        group(item).every((a, i) => Number(a.attendee_number) === i + 1);
+};
 const active = item => ["pending", "confirmed"].includes(item.status);
 const hasProof = item => Boolean(item.payment_submitted_at && item.payment_screenshot_path);
+
 function paymentState(item) {
     if (item.payment_expired_at) return "expired";
     if (item.payment_status === "pending" && hasProof(item)) return "proof_submitted";
@@ -35,7 +59,7 @@ function paymentState(item) {
 function validProof(item) {
     const path = item.payment_screenshot_path;
     return typeof path === "string" && path.startsWith(item.id + "/") &&
-        /^[0-9a-f-]+\/[0-9a-f-]+\.(jpg|png|webp)$/i.test(path);
+        /^[0-9a-f-]+\/[0-9a-f-]+\.(jpg|jpeg|png|webp)$/i.test(path);
 }
 function bookingAmount(item) {
     if (item.total_amount == null) return null;
@@ -50,6 +74,66 @@ function sumMoney(list) {
         else paise += Math.round(amount * 100);
     }
     return money(paise / 100) + (missing ? " + unknown" : "");
+}
+
+// Convert exact decimal rupee values to integer paise.
+// Reject values smaller than a paise, malformed values and unsafe integers.
+function toPaise(value) {
+    const text = String(value ?? "").trim();
+    if (!/^\d+(?:\.\d{1,2}0*)?$/.test(text)) return null;
+    const [whole, fraction = ""] = text.split(".");
+    const paise = Number(whole) * 100 + Number((fraction + "00").slice(0, 2));
+    return Number.isSafeInteger(paise) && paise >= 0 ? paise : null;
+}
+function expectedPaise(item) {
+    const unit = toPaise(item.unit_price);
+    const total = toPaise(item.total_amount);
+    const quantity = count(item);
+    if (unit === null || total === null || unit <= 0 || total <= 0 ||
+        !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 100 ||
+        !Number.isSafeInteger(unit * quantity) || unit * quantity !== total) {
+        return null;
+    }
+    return total;
+}
+function validReference(value) {
+    const reference = String(value ?? "").trim();
+    return reference.length >= 6 && reference.length <= 100 &&
+        !/[\s\u0000-\u001f\u007f-\u009f]/.test(reference);
+}
+function eventCanApprove(e, item) {
+    return Boolean(e && item.event_id === e.id && item.status === "pending" &&
+        complete(item) && item.age != null && item.gender &&
+        ["open", "closed"].includes(e.status) &&
+        new Date(e.event_date).getTime() > Date.now());
+}
+function canApproveFree(item) {
+    const e = currentEvent();
+    return eventCanApprove(e, item) && e.event_type === "free" &&
+        item.payment_status === "not_required" &&
+        (item.unit_price == null || toPaise(item.unit_price) === 0) &&
+        (item.total_amount == null || toPaise(item.total_amount) === 0);
+}
+function canApprovePaid(item) {
+    const e = currentEvent();
+    const submitted = item.payment_submitted_at
+        ? Date.parse(item.payment_submitted_at) : NaN;
+    const expires = item.payment_expires_at
+        ? Date.parse(item.payment_expires_at) : NaN;
+
+    return eventCanApprove(e, item) && e.event_type === "paid" &&
+        item.payment_status === "pending" && !item.payment_expired_at &&
+        validProof(item) && Number.isFinite(submitted) &&
+        Number.isFinite(expires) && submitted < expires &&
+        expectedPaise(item) !== null;
+}
+function paidApprovalNote(item) {
+    if (item.payment_expired_at) return "The unpaid reservation has expired.";
+    if (!hasProof(item)) return "Waiting for the customer to submit payment proof.";
+    if (!validProof(item)) return "Payment screenshot path is invalid. Contact the Along team.";
+    if (expectedPaise(item) === null) return "The saved booking amount is incomplete or inconsistent.";
+    if (!complete(item)) return "Individual attendee records are incomplete.";
+    return "Review the payment deadline, booking details and event status before approval.";
 }
 
 function el(tag, cls, text) {
@@ -83,7 +167,6 @@ async function fetchAll(factory) {
         if (data.length < size) return result;
     }
 }
-
 async function verifyAdmin() {
     const { data, error } = await supabaseClient.auth.getUser();
     if (error || !data?.user) return false;
@@ -100,22 +183,23 @@ async function initialize() {
         $("registration-admin").hidden = false;
         await loadEvents(requestedEventId);
     } catch {
+        $("registration-admin").hidden = true;
         $("access-message").hidden = false;
         $("access-message").textContent = "Unable to verify admin access. Please refresh.";
     }
 }
 function updateControls() {
-    const disabled = loading || busy;
+    const disabled = loading || busy || verificationItem !== null;
     eventSelect.disabled = disabled;
     $("refresh-button").disabled = disabled;
     ["search-attendees", "status-filter", "booking-type-filter", "payment-status-filter"]
         .forEach(id => { $(id).disabled = disabled; });
     const filtered = loadedEventId ? getFilteredRegistrations() : [];
-    $("export-button").disabled = disabled || !filtered.length;
-    $("export-attendees-button").disabled = disabled ||
+    $("export-button").disabled = disabled || requiresRefresh || !filtered.length;
+    $("export-attendees-button").disabled = disabled || requiresRefresh ||
         !filtered.some(item => group(item).length);
     attendeeList.querySelectorAll("button").forEach(b => {
-        b.disabled = disabled || b.dataset.locked === "true";
+        b.disabled = disabled || requiresRefresh || b.dataset.locked === "true";
     });
     attendeeList.setAttribute("aria-busy", String(loading));
 }
@@ -129,7 +213,7 @@ function clearRecords() {
     updateStatistics();
 }
 async function loadEvents(preferredId = eventSelect.value) {
-    if (busy || loading) return;
+    if (busy || loading || verificationItem !== null) return;
     loading = true;
     updateControls();
     message.textContent = "Loading events...";
@@ -152,7 +236,7 @@ async function loadEvents(preferredId = eventSelect.value) {
     await loadRegistrations();
 }
 async function loadRegistrations() {
-    if (loading) return false;
+    if (loading || verificationItem !== null) return false;
     loading = true;
     clearRecords();
     updateControls();
@@ -181,6 +265,7 @@ async function loadRegistrations() {
         registrations = rows;
         members = map;
         loadedEventId = selectedId;
+        requiresRefresh = false;
         updateStatistics();
         renderRegistrations();
         message.textContent = "Updated " + date(new Date().toISOString());
@@ -313,25 +398,28 @@ function renderCard(item) {
     }
 
     if (item.status === "pending") {
-        const canApprove = e.event_type === "free" && complete(item) &&
-            item.payment_status === "not_required" && ["open", "closed"].includes(e.status) &&
-            new Date(e.event_date).getTime() > Date.now();
+        const canApprove = e.event_type === "paid"
+            ? canApprovePaid(item) : canApproveFree(item);
         const actions = el("div", "booking-actions");
         actions.append(button("approve-button",
             e.event_type === "paid" ? "Verify Payment & Approve" : isGroup ? "Approve Group" : "Approve Registration",
             () => approveRegistration(item), !canApprove),
             button("reject-button", isGroup ? "Reject Group" : "Reject Registration", () => rejectRegistration(item)));
         card.append(actions);
-        if (e.event_type === "paid") card.append(el("p", "booking-action-note",
-            "Paid approval is disabled until the payment verification backend is upgraded. Expected amount: " +
-            money(bookingAmount(item)) + "."));
-        else if (!canApprove) card.append(el("p", "booking-action-note",
-            "Approval unavailable: review attendee records and event status."));
+
+        if (e.event_type === "paid") {
+            card.append(el("p", "booking-action-note", canApprove
+                ? "Review the submitted payment and verify the full booking amount."
+                : paidApprovalNote(item)));
+        } else if (!canApprove) {
+            card.append(el("p", "booking-action-note",
+                "Approval unavailable: review attendee records and event status."));
+        }
     }
     return card;
 }
 function renderRegistrations() {
-    if (!loadedEventId) return;
+    if (!loadedEventId || verificationItem !== null) return;
     const filtered = getFilteredRegistrations();
     attendeeList.replaceChildren();
     $("registration-results-summary").hidden = false;
@@ -343,8 +431,21 @@ function renderRegistrations() {
 }
 
 // PRIVATE PAYMENT PROOF (SHORT-LIVED SIGNED URL)
+// Only authenticate through Supabase; never expose a service-role key.
+async function getSignedProofUrl(item) {
+    if (!validProof(item)) throw new Error("Invalid screenshot path.");
+    const { data, error } = await supabaseClient.storage
+        .from("payment-proofs").createSignedUrl(item.payment_screenshot_path, 60);
+    if (error || !data?.signedUrl) throw new Error("Unable to open payment proof.");
+    const url = new URL(data.signedUrl);
+    if (url.protocol !== "https:" || url.origin !== new URL(SUPABASE_URL).origin ||
+        !url.pathname.startsWith("/storage/v1/object/sign/payment-proofs/")) {
+        throw new Error("Unexpected storage URL.");
+    }
+    return url.href;
+}
 async function viewProof(item) {
-    if (busy || loading || !validProof(item)) return;
+    if (busy || loading || verificationItem !== null || !validProof(item)) return;
     const tab = window.open("about:blank", "_blank");
     if (!tab) {
         alert("Allow pop-ups for this website, then try again.");
@@ -354,13 +455,8 @@ async function viewProof(item) {
     busy = true;
     updateControls();
     try {
-        const { data, error } = await supabaseClient.storage
-            .from("payment-proofs").createSignedUrl(item.payment_screenshot_path, 60);
-        if (error || !data?.signedUrl) throw new Error("Unable to open payment proof.");
-        const url = new URL(data.signedUrl);
-        if (url.protocol !== "https:" || url.origin !== new URL(SUPABASE_URL).origin)
-            throw new Error("Unexpected storage URL.");
-        tab.location.replace(url.href);
+        const url = await getSignedProofUrl(item);
+        if (!tab.closed) tab.location.replace(url);
     } catch {
         tab.close();
         message.textContent = "Unable to open proof. Check admin storage permissions.";
@@ -370,25 +466,243 @@ async function viewProof(item) {
     }
 }
 
+// PAYMENT VERIFICATION DIALOG
+function verificationMessage(id, text = "", state = "") {
+    $(id).textContent = text;
+    if (state) $(id).dataset.state = state;
+    else delete $(id).dataset.state;
+}
+function clearProofPreview() {
+    proofImage.onload = null;
+    proofImage.onerror = null;
+    proofImage.removeAttribute("src");
+    proofLink.removeAttribute("href");
+    proofLink.hidden = true;
+    proofContainer.hidden = true;
+    proofReady = false;
+}
+function updateVerificationControls() {
+    const item = verificationItem;
+    const entered = toPaise(receivedAmount.value);
+    const expected = item ? expectedPaise(item) : null;
+    const ready = Boolean(item && !busy && !loading && !requiresRefresh && !verificationBlocked &&
+        !verificationSubmitting && proofReady && !proofLoading &&
+        canApprovePaid(item) && expected !== null && entered === expected &&
+        validReference(referenceInput.value) && confirmation.checked);
+
+    verificationSubmit.disabled = !ready;
+    proofButton.disabled = !item || proofLoading || verificationSubmitting || verificationBlocked;
+    receivedAmount.disabled = verificationSubmitting || verificationBlocked;
+    referenceInput.disabled = verificationSubmitting || verificationBlocked;
+    confirmation.disabled = verificationSubmitting || verificationBlocked;
+    $("verification-close-button").disabled = verificationSubmitting;
+    $("verification-cancel-button").disabled = verificationSubmitting;
+    verificationSubmit.textContent = verificationSubmitting
+        ? "Verifying Payment..." : "Verify Payment & Approve Booking";
+    proofButton.textContent = proofLoading ? "Loading Screenshot..."
+        : proofReady ? "Reload Payment Screenshot" : "View Payment Screenshot";
+}
+function resetVerification() {
+    verificationVersion++;
+    verificationItem = null;
+    proofLoading = false;
+    verificationSubmitting = false;
+    verificationBlocked = false;
+    clearProofPreview();
+    verificationForm.reset();
+    verificationMessage("verification-form-message");
+    verificationMessage("verification-proof-message");
+    set("verification-event-name", "—");
+    set("verification-attendee-name", "—");
+    set("verification-booking-id", "—");
+    set("verification-quantity", "—");
+    set("verification-unit-price", "—");
+    set("verification-expected-amount", "₹0");
+    set("verification-proof-submitted-at", "");
+    updateVerificationControls();
+    updateControls();
+}
+function closeVerification() {
+    if (verificationSubmitting) return;
+    if (verificationDialog.open) verificationDialog.close();
+    resetVerification();
+}
+function openVerification(item) {
+    if (busy || loading || requiresRefresh || verificationItem !== null || !canApprovePaid(item)) {
+        message.textContent = "Payment verification is unavailable. Refresh and review the booking.";
+        return;
+    }
+    resetVerification();
+    verificationItem = item;
+    set("verification-event-name", currentEvent().title);
+    set("verification-attendee-name", item.full_name);
+    set("verification-booking-id", item.id);
+    set("verification-quantity", count(item));
+    set("verification-unit-price", money(item.unit_price));
+    set("verification-expected-amount", money(expectedPaise(item) / 100));
+    set("verification-proof-submitted-at",
+        "Submitted: " + date(item.payment_submitted_at));
+    updateControls();
+    updateVerificationControls();
+
+    try {
+        verificationDialog.showModal();
+    } catch {
+        resetVerification();
+        message.textContent = "Unable to open verification. Refresh or use an up-to-date browser.";
+    }
+}
+
+async function loadProofInDialog() {
+    const item = verificationItem;
+    if (!item || !verificationDialog.open || proofLoading ||
+        verificationSubmitting || verificationBlocked) return;
+
+    const version = ++verificationVersion;
+    proofLoading = true;
+    clearProofPreview();
+    verificationMessage("verification-proof-message", "Loading private screenshot...");
+    updateVerificationControls();
+
+    const isCurrent = () => verificationDialog.open &&
+        verificationVersion === version && verificationItem === item;
+
+    const fail = () => {
+        if (!isCurrent()) return;
+        clearProofPreview();
+        proofLoading = false;
+        verificationMessage("verification-proof-message",
+            "Unable to display the screenshot. Retry or check admin storage access.", "error");
+        updateVerificationControls();
+    };
+
+    try {
+        const url = await getSignedProofUrl(item);
+        if (!isCurrent()) return;
+
+        proofImage.onload = () => {
+            if (!isCurrent()) return;
+            if (!proofImage.naturalWidth) {
+                fail();
+                return;
+            }
+            proofImage.onload = null;
+            proofImage.onerror = null;
+            proofReady = true;
+            proofLoading = false;
+            proofLink.href = url;
+            proofLink.hidden = false;
+            proofContainer.hidden = false;
+            verificationMessage("verification-proof-message",
+                "Screenshot loaded. Check actual payment in the Along account. Reload if the temporary full-size link expires.",
+                "success");
+            updateVerificationControls();
+        };
+        proofImage.onerror = fail;
+        proofImage.src = url;
+    } catch {
+        fail();
+    }
+}
+
+async function submitVerification(event) {
+    event.preventDefault();
+    const item = verificationItem;
+    if (!item || !verificationDialog.open || busy || loading || requiresRefresh ||
+        verificationSubmitting || verificationBlocked) return;
+
+    const expected = expectedPaise(item);
+    const entered = toPaise(receivedAmount.value);
+    const reference = referenceInput.value.trim();
+
+    if (!canApprovePaid(item)) {
+        verificationMessage("verification-form-message",
+            "This booking is no longer eligible. Close the popup and refresh.", "error");
+        return;
+    }
+    if (!proofReady || proofLoading) {
+        verificationMessage("verification-form-message", "Load the payment screenshot first.", "error");
+        return;
+    }
+    if (expected === null || entered !== expected) {
+        verificationMessage("verification-form-message",
+            "Actual received amount must equal the saved booking total.", "error");
+        return;
+    }
+    if (!validReference(reference)) {
+        verificationMessage("verification-form-message",
+            "Enter a valid transaction reference without spaces.", "error");
+        return;
+    }
+    if (!confirmation.checked || !verificationForm.checkValidity()) {
+        verificationMessage("verification-form-message",
+            "Confirm that the full payment was received.", "error");
+        return;
+    }
+
+    verificationSubmitting = true;
+    busy = true;
+    updateControls();
+    updateVerificationControls();
+    verificationMessage("verification-form-message", "Verifying payment and confirming all attendees...");
+
+    try {
+        const { data, error } = await supabaseClient.rpc("approve_group_registration", {
+            p_registration_id: item.id,
+            p_payment_reference: reference,
+            p_verified_amount: entered / 100
+        });
+        if (error || !data?.success) throw error || new Error("Approval not confirmed.");
+
+        const approvedCount = count(item);
+        verificationSubmitting = false;
+        closeVerification();
+        const refreshed = await loadRegistrations();
+        message.textContent = refreshed
+            ? "Payment verified. Booking confirmed for " + approvedCount + " attendee(s)."
+            : "Payment approval was confirmed, but refresh failed. Refresh before taking another action.";
+    } catch (error) {
+        requiresRefresh = true;
+        if (verificationItem === item) {
+            verificationBlocked = true;
+            verificationMessage("verification-form-message",
+                "Approval not confirmed: " + (error?.message || "Unknown error") +
+                ". Close the popup and refresh before retrying.", "error");
+        } else {
+            message.textContent = "Refresh the booking list before taking another action.";
+        }
+    } finally {
+        verificationSubmitting = false;
+        busy = false;
+        updateVerificationControls();
+        updateControls();
+    }
+}
+
 // APPROVAL AND REJECTION
 async function approveRegistration(item) {
-    if (busy || loading || item.status !== "pending") return;
+    if (busy || loading || requiresRefresh || verificationItem !== null || item.status !== "pending") return;
     const e = currentEvent();
-    if (!e || e.event_type !== "free" || !complete(item) ||
-        item.payment_status !== "not_required" ||
-        !["open", "closed"].includes(e.status) || new Date(e.event_date).getTime() <= Date.now()) return;
+    if (!e) return;
+    if (e.event_type === "paid") {
+        openVerification(item);
+        return;
+    }
+    if (!canApproveFree(item)) return;
     if (!confirm("Approve the booking for all " + count(item) + " attendee(s)?")) return;
     await performAction("approve_registration", {
         p_registration_id: item.id, p_payment_reference: null
     });
 }
 async function rejectRegistration(item) {
-    if (busy || loading || item.status !== "pending") return;
+    if (busy || loading || requiresRefresh || verificationItem !== null || item.status !== "pending") return;
     if (!confirm("Reject this booking for all " + count(item) +
-        " attendee(s)? All reserved seats will be released. No automatic refund is issued.")) return;
+        " attendee(s)? All reserved seats will be released. No automatic refund is issued. " +
+        "If money was received, coordinate a manual refund.")) return;
     await performAction("reject_registration", { p_registration_id: item.id });
 }
 async function performAction(name, args) {
+    if (busy || loading || requiresRefresh || verificationItem !== null) return;
     busy = true;
     updateControls();
     message.textContent = "Processing...";
@@ -399,6 +713,7 @@ async function performAction(name, args) {
         if (refreshed) message.textContent = "Booking updated successfully.";
         else message.textContent = "Booking updated, but refresh failed. Refresh before taking another action.";
     } catch (error) {
+        requiresRefresh = true;
         message.textContent = "Action not confirmed: " + error.message + " Refresh before retrying.";
     } finally {
         busy = false;
@@ -422,7 +737,7 @@ function saveCsv(name, headers, rows) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportBookings() {
-    if (busy || loading || !loadedEventId) return;
+    if (busy || loading || requiresRefresh || verificationItem !== null || !loadedEventId) return;
     const rows = getFilteredRegistrations();
     saveCsv("along-bookings", [
         "Booking ID","Primary Name","Email","Phone","Primary Age","Primary Gender",
@@ -434,7 +749,7 @@ function exportBookings() {
         date(r.payment_submitted_at),r.payment_reference,date(r.created_at),date(r.approved_at),r.approved_by]));
 }
 function exportAttendees() {
-    if (busy || loading || !loadedEventId) return;
+    if (busy || loading || requiresRefresh || verificationItem !== null || !loadedEventId) return;
     const bookings = getFilteredRegistrations();
     if (bookings.some(r => !complete(r)) &&
         !confirm("Some bookings have missing individual records. Export only the stored attendee records?")) return;
@@ -447,6 +762,25 @@ function exportAttendees() {
     ], rows);
 }
 
+function onVerificationInputsChanged() {
+    if (!verificationItem || verificationSubmitting || verificationBlocked) return;
+    const expected = expectedPaise(verificationItem);
+    const entered = toPaise(receivedAmount.value);
+    const reference = referenceInput.value.trim();
+
+    if (receivedAmount.value !== "" && entered !== expected) {
+        verificationMessage("verification-form-message",
+            "Actual received amount must match " + money(expected / 100) + ".", "error");
+    } else if (reference && /[\s\u0000-\u001f\u007f-\u009f]/.test(reference)) {
+        verificationMessage("verification-form-message",
+            "Transaction reference must not contain whitespace.", "error");
+    } else {
+        verificationMessage("verification-form-message");
+    }
+    updateVerificationControls();
+}
+
+// EVENT LISTENERS
 eventSelect.addEventListener("change", loadRegistrations);
 $("search-attendees").addEventListener("input", renderRegistrations);
 ["status-filter", "booking-type-filter", "payment-status-filter"].forEach(id =>
@@ -454,4 +788,20 @@ $("search-attendees").addEventListener("input", renderRegistrations);
 $("refresh-button").addEventListener("click", () => loadEvents(eventSelect.value));
 $("export-button").addEventListener("click", exportBookings);
 $("export-attendees-button").addEventListener("click", exportAttendees);
+
+proofButton.addEventListener("click", loadProofInDialog);
+verificationForm.addEventListener("submit", submitVerification);
+receivedAmount.addEventListener("input", onVerificationInputsChanged);
+referenceInput.addEventListener("input", onVerificationInputsChanged);
+confirmation.addEventListener("change", updateVerificationControls);
+$("verification-close-button").addEventListener("click", closeVerification);
+$("verification-cancel-button").addEventListener("click", closeVerification);
+verificationDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    closeVerification();
+});
+verificationDialog.addEventListener("close", () => {
+    if (!verificationDialog.open && verificationItem !== null) resetVerification();
+});
+
 initialize();
