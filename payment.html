@@ -69,7 +69,9 @@
 
             <a href="index.html"
                class="payment-button">
+
                 Back to Events
+
             </a>
 
         </section>
@@ -92,9 +94,11 @@
                     You're almost <span>in.</span>
                 </h1>
 
-                <p>
-                    Complete your payment to reserve
-                    your spot.
+                <p id="payment-intro-description">
+
+                    Complete your payment to continue
+                    your booking.
+
                 </p>
 
             </div>
@@ -124,8 +128,10 @@
                 </div>
 
                 <p id="timer-message">
+
                     Complete payment and submit your
                     screenshot before the timer expires.
+
                 </p>
 
             </div>
@@ -133,19 +139,31 @@
 
             <!-- BOOKING SUMMARY -->
 
-            <div class="payment-card">
+            <div class="payment-card booking-summary-card">
 
-                <span class="payment-eyebrow">
-                    BOOKING SUMMARY
-                </span>
+                <div class="booking-summary-header">
+
+                    <span class="payment-eyebrow">
+                        BOOKING SUMMARY
+                    </span>
+
+                    <span id="payment-booking-type"
+                          class="booking-type-badge"
+                          hidden>
+                    </span>
+
+                </div>
 
                 <h2 id="payment-event-name">
                     Event Name
                 </h2>
 
+
+                <!-- PRIMARY ATTENDEE -->
+
                 <div class="summary-row">
 
-                    <span>Attendee</span>
+                    <span>Primary Attendee</span>
 
                     <strong id="payment-attendee-name">
                         Attendee Name
@@ -153,19 +171,65 @@
 
                 </div>
 
+
+                <!-- TOTAL ATTENDEES -->
+
                 <div class="summary-row">
 
-                    <span>Quantity</span>
+                    <span>Total Attendees</span>
 
-                    <strong>1 Ticket</strong>
+                    <strong id="payment-attendee-count">
+                        —
+                    </strong>
 
                 </div>
 
+
+                <!-- PRICE PER PERSON -->
+
+                <div class="summary-row">
+
+                    <span>Price per Person</span>
+
+                    <strong id="payment-unit-price">
+                        —
+                    </strong>
+
+                </div>
+
+
                 <div class="payment-divider"></div>
+
+
+                <!-- PRICE BREAKDOWN -->
+
+                <div id="payment-price-breakdown"
+                     class="payment-price-breakdown"
+                     hidden>
+
+                    <span>Booking Calculation</span>
+
+                    <strong id="payment-calculation">
+                    </strong>
+
+                </div>
+
+
+                <!-- TOTAL PAYABLE -->
 
                 <div class="summary-row total-row">
 
-                    <strong>Total Payable</strong>
+                    <div class="payment-total-label">
+
+                        <strong>Total Payable</strong>
+
+                        <small id="payment-total-description">
+
+                            Complete booking amount
+
+                        </small>
+
+                    </div>
 
                     <strong id="payment-amount"
                             class="payment-amount">
@@ -173,6 +237,34 @@
                         ₹0
 
                     </strong>
+
+                </div>
+
+
+                <!-- GROUP PAYMENT INFORMATION -->
+
+                <div id="group-payment-notice"
+                     class="group-payment-notice"
+                     hidden>
+
+                    <div class="group-payment-icon">
+                        &#128101;
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            One Booking. One Payment.
+                        </strong>
+
+                        <p id="group-payment-description">
+
+                            Make one combined payment
+                            for your entire group.
+
+                        </p>
+
+                    </div>
 
                 </div>
 
@@ -188,8 +280,10 @@
                 <h3>Payment setup in progress</h3>
 
                 <p>
+
                     Online payments are currently
                     unavailable. Do not transfer money.
+
                 </p>
 
             </div>
@@ -204,8 +298,26 @@
                 <h2>Scan &amp; Pay</h2>
 
                 <p>
+
                     Scan using your preferred UPI app.
+
                 </p>
+
+
+                <!-- COMBINED PAYMENT AMOUNT -->
+
+                <div class="qr-payment-amount-box">
+
+                    <span>PAY THIS AMOUNT</span>
+
+                    <strong id="qr-payment-amount">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <!-- UPI QR CODE -->
 
                 <div id="payment-qr"
                      class="payment-qr">
@@ -248,7 +360,16 @@
                 <p class="payment-small-text">
 
                     Verify the receiver name and
-                    amount before paying.
+                    complete booking amount before paying.
+
+                </p>
+
+                <p id="upi-group-payment-note"
+                   class="payment-small-text"
+                   hidden>
+
+                    Do not make separate payments
+                    for individual group members.
 
                 </p>
 
@@ -267,10 +388,21 @@
 
                 <h2>Upload Payment Screenshot</h2>
 
-                <p>
+                <p id="payment-upload-description">
+
                     Upload a screenshot of your
                     successful UPI payment.
+
                 </p>
+
+                <div id="group-upload-notice"
+                     class="group-upload-notice"
+                     hidden>
+
+                    Only one payment screenshot is
+                    required for the entire group booking.
+
+                </div>
 
                 <label for="payment-screenshot"
                        class="upload-area">
@@ -280,15 +412,21 @@
                     </span>
 
                     <strong>
+
                         Choose payment screenshot
+
                     </strong>
 
                     <span>
+
                         JPG, PNG or WebP
+
                     </span>
 
                     <span>
+
                         Maximum file size: 5 MB
+
                     </span>
 
                 </label>
@@ -312,10 +450,11 @@
                            id="payment-confirm-checkbox"
                            required>
 
-                    <span>
-                        I confirm that I have
-                        successfully completed
-                        the payment.
+                    <span id="payment-confirmation-text">
+
+                        I confirm that I have successfully
+                        paid the complete booking amount.
+
                     </span>
 
                 </label>
@@ -338,10 +477,12 @@
 
             <!-- FOOTER NOTICE -->
 
-            <p class="payment-footer-note">
+            <p class="payment-footer-note"
+               id="payment-ticket-note">
 
-                Your ticket will be issued after
-                payment verification by the Along team.
+                Your tickets will be issued after
+                payment verification once ticket
+                delivery is available.
 
             </p>
 
@@ -359,7 +500,9 @@
             </div>
 
             <span class="payment-eyebrow">
+
                 PAYMENT PROOF RECEIVED
+
             </span>
 
             <h1>You're one step closer!</h1>
@@ -371,7 +514,36 @@
 
             </p>
 
-            <p>
+
+            <!-- SUCCESS BOOKING DETAILS -->
+
+            <div id="success-booking-details"
+                 class="success-booking-details"
+                 hidden>
+
+                <div class="summary-row">
+
+                    <span>Total Attendees</span>
+
+                    <strong id="success-attendee-count">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Amount Awaiting Verification</span>
+
+                    <strong id="success-payment-amount">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p id="payment-success-description">
 
                 Your registration is awaiting
                 payment verification by the Along team.
@@ -403,6 +575,12 @@
 
             </p>
 
+            <p id="expired-booking-description">
+
+                The unpaid booking is no longer reserved.
+
+            </p>
+
             <p>
 
                 If you have already paid, contact
@@ -422,6 +600,8 @@
 
     </main>
 
+
+    <!-- FOOTER -->
 
     <footer class="payment-footer">
 
