@@ -205,11 +205,23 @@ p_gender: genderValue,
 
         if (data.event_type === "paid") {
 
-            showMessage(
-                "Registration received! Payment is pending. " +
-                "Contact the Along team for payment instructions.",
-                true
-            );
+          if (!data.payment_token) {
+    showMessage(
+        "Payment session could not be created. " +
+        "Please contact the Along team.",
+        false
+    );
+    return;
+}
+
+sessionStorage.setItem(
+    "along_payment_token",
+    data.payment_token
+);
+
+window.location.href = "payment.html";
+
+return;
 
         } else if (data.status === "confirmed") {
 
