@@ -1,6 +1,27 @@
 
+/* =========================================
+   ALONG EVENTS - REGISTRATION MANAGEMENT
+========================================= */
+
 [hidden] {
     display: none !important;
+}
+
+#registration-admin {
+    --admin-bg: #070914;
+    --admin-surface: #101326;
+    --admin-accent: #3bfafe;
+    --admin-green: #4ade80;
+    --admin-yellow: #fbbf24;
+    --admin-red: #ff6b6b;
+
+    max-width: 1400px;
+    margin: auto;
+    padding: 60px 5%;
+}
+
+#registration-admin * {
+    box-sizing: border-box;
 }
 
 #access-message {
@@ -9,14 +30,13 @@
     color: var(--accent);
 }
 
-#registration-admin {
-    max-width: 1400px;
-    margin: auto;
-    padding: 60px 5%;
-}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
 
 #registration-admin h1 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: "Space Grotesk", sans-serif;
     font-size: clamp(35px, 6vw, 70px);
     letter-spacing: -2px;
     line-height: 1.1;
@@ -29,14 +49,20 @@
 .page-subtitle {
     color: var(--muted);
     margin: 15px 0 35px;
+    line-height: 1.7;
 }
+
+
+/* =========================================
+   EVENT SELECTION
+========================================= */
 
 .control-panel {
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 20px;
+    padding: 25px;
     border-radius: 15px;
-    margin-bottom: 25px;
+    margin-bottom: 35px;
 }
 
 .control-panel label {
@@ -50,10 +76,47 @@
     width: 100%;
 }
 
+.selected-event-details {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(150px, 1fr)
+    );
+    gap: 20px;
+    padding-top: 22px;
+    margin-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.event-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.event-detail-item span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.event-detail-item strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+#selected-event-price {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   INPUTS AND BUTTONS
+========================================= */
+
 #registration-admin select,
 #registration-admin input,
 #registration-admin button {
-    background: #101326;
+    background: var(--admin-surface);
     color: white;
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -63,14 +126,75 @@
     color-scheme: dark;
 }
 
+#registration-admin input,
+#registration-admin select {
+    min-width: 0;
+    max-width: 100%;
+}
+
 #registration-admin button {
     cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+#registration-admin button:hover:not(:disabled) {
+    border-color: var(--accent);
 }
 
 #registration-admin button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
+
+#registration-admin input:focus-visible,
+#registration-admin select:focus-visible,
+#registration-admin button:focus-visible,
+#registration-admin summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   DASHBOARD SECTIONS
+========================================= */
+
+.dashboard-section {
+    margin-bottom: 35px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading .eyebrow,
+.capacity-header .eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.section-heading h2,
+.capacity-header h2 {
+    font-size: 24px;
+    letter-spacing: -0.7px;
+    margin: 0;
+}
+
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
 
 .stats-grid {
     display: grid;
@@ -81,136 +205,736 @@
     margin-bottom: 30px;
 }
 
+.booking-stats-grid,
+.payment-stats-grid {
+    grid-template-columns: repeat(
+        3, minmax(0, 1fr)
+    );
+}
+
+.attendee-stats-grid {
+    grid-template-columns: repeat(
+        5, minmax(0, 1fr)
+    );
+}
+
 .stat-card {
+    min-width: 0;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 22px;
+    transition: border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: rgba(59, 250, 254, 0.35);
 }
 
 .stat-card p {
     color: var(--muted);
     font-size: 12px;
-    margin-bottom: 12px;
+    line-height: 1.5;
+    margin: 0 0 12px;
 }
 
 .stat-card h2 {
     color: var(--accent);
-    font-size: 35px;
+    font-size: clamp(25px, 3vw, 38px);
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    display: block;
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 10px;
 }
 
 .stat-card.pending h2 {
-    color: #fbbf24;
+    color: var(--admin-yellow);
 }
 
 .stat-card.confirmed h2 {
-    color: #4ade80;
+    color: var(--admin-green);
 }
 
 .stat-card.rejected h2 {
-    color: #ff6b6b;
+    color: var(--admin-red);
 }
 
+.stat-card.available {
+    background: rgba(59, 250, 254, 0.045);
+    border-color: rgba(59, 250, 254, 0.25);
+}
+
+.payment-stats-grid .stat-card h2 {
+    font-size: clamp(23px, 3vw, 35px);
+}
+
+
+/* =========================================
+   CAPACITY TRACKER
+========================================= */
+
+.capacity-overview {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+
+.capacity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#capacity-percentage {
+    color: var(--accent);
+    font-size: 32px;
+    font-variant-numeric: tabular-nums;
+}
+
+.capacity-count {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.capacity-count strong {
+    color: white;
+}
+
+#reserved-seat-count {
+    color: var(--accent);
+}
+
+.capacity-progress-track {
+    display: flex;
+    width: 100%;
+    height: 12px;
+    background: #272c42;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.capacity-confirmed-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--admin-green);
+    flex-shrink: 0;
+    transition: width 0.4s ease;
+}
+
+.capacity-pending-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--admin-yellow);
+    flex-shrink: 0;
+    transition: width 0.4s ease;
+}
+
+.capacity-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.capacity-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.confirmed-dot {
+    background: var(--admin-green);
+}
+
+.pending-dot {
+    background: var(--admin-yellow);
+}
+
+.available-dot {
+    background: #272c42;
+}
+
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
 .registration-toolbar {
+    display: grid;
+    grid-template-columns:
+        minmax(200px, 2fr)
+        repeat(3, minmax(140px, 1fr));
+    gap: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.registration-search,
+.registration-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.registration-toolbar label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.registration-toolbar input,
+.registration-toolbar select {
+    width: 100%;
+}
+
+.registration-toolbar input::placeholder {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.registration-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    margin: 20px 0 10px;
+}
+
+#registration-admin #export-button,
+#registration-admin #export-attendees-button {
+    color: var(--accent);
+    border-color: rgba(59, 250, 254, 0.3);
+}
+
+#registration-admin #export-button:hover:not(:disabled),
+#registration-admin #export-attendees-button:hover:not(:disabled) {
+    background: rgba(59, 250, 254, 0.08);
+}
+
+.export-description {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   RESULTS AND MESSAGES
+========================================= */
+
+.registration-results-summary {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
     margin-bottom: 20px;
 }
 
-.registration-toolbar input {
-    flex: 1;
-    min-width: 180px;
+.registration-results-summary p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
 }
 
-#registration-admin #export-button {
+.registration-results-summary strong {
     color: var(--accent);
 }
 
 #registration-message {
     color: var(--muted);
     font-size: 13px;
+    line-height: 1.7;
     margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+#registration-message:empty {
+    display: none;
 }
 
 #attendee-list {
     display: grid;
-    gap: 15px;
+    gap: 18px;
 }
 
-.attendee-card {
+#attendee-list[aria-busy="true"] {
+    opacity: 0.6;
+}
+
+
+/* =========================================
+   BOOKING CARDS
+========================================= */
+
+.attendee-card,
+.booking-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 15px;
+    border-radius: 16px;
     padding: 25px;
+    min-width: 0;
 }
 
-.attendee-header {
+.group-booking-card {
+    border-color: rgba(59, 250, 254, 0.25);
+}
+
+.attendee-header,
+.booking-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     flex-wrap: wrap;
     gap: 15px;
     margin-bottom: 20px;
 }
 
-.attendee-header h2 {
-    font-size: 22px;
+.attendee-header h2,
+.booking-header h2 {
+    font-size: 23px;
+    letter-spacing: -0.5px;
+    margin: 8px 0;
     overflow-wrap: anywhere;
 }
 
-.attendee-status {
+.booking-header-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-header-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.booking-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    padding: 7px 11px;
+    background: rgba(59, 250, 254, 0.06);
+    border: 1px solid rgba(59, 250, 254, 0.2);
+    border-radius: 30px;
+}
+
+.booking-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 7px;
+}
+
+.booking-id {
+    font-size: 10px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   STATUS INDICATORS
+========================================= */
+
+.attendee-status,
+.booking-status,
+.payment-status {
+    display: inline-flex;
+    align-items: center;
     font-size: 11px;
     font-weight: 700;
     padding: 7px 12px;
     border-radius: 30px;
 }
 
-.status-pending {
-    color: #fbbf24;
-    background: rgba(251,191,36,0.1);
+.status-pending,
+.payment-pending {
+    color: var(--admin-yellow);
+    background: rgba(251, 191, 36, 0.1);
 }
 
-.status-confirmed {
-    color: #4ade80;
-    background: rgba(74,222,128,0.1);
+.status-confirmed,
+.payment-verified {
+    color: var(--admin-green);
+    background: rgba(74, 222, 128, 0.1);
 }
 
-.status-rejected {
-    color: #ff6b6b;
-    background: rgba(255,107,107,0.1);
+.status-rejected,
+.payment-rejected,
+.payment-expired {
+    color: var(--admin-red);
+    background: rgba(255, 107, 107, 0.1);
 }
 
-.attendee-details {
+.payment-proof-submitted {
+    color: var(--accent);
+    background: rgba(59, 250, 254, 0.08);
+}
+
+.payment-not-required {
+    color: var(--muted);
+    background: rgba(160, 166, 186, 0.08);
+}
+
+
+/* =========================================
+   BOOKING DETAILS
+========================================= */
+
+.attendee-details,
+.booking-details {
     display: grid;
     grid-template-columns: repeat(
         auto-fit, minmax(180px, 1fr)
     );
-    gap: 12px;
+    gap: 16px;
     color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.booking-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.booking-detail-item span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.booking-detail-item strong {
+    color: white;
     font-size: 13px;
     overflow-wrap: anywhere;
 }
 
-.attendee-actions {
+
+/* =========================================
+   BOOKING PAYMENT BREAKDOWN
+========================================= */
+
+.booking-payment-summary {
+    display: grid;
+    grid-template-columns: repeat(
+        3, minmax(0, 1fr)
+    );
+    gap: 15px;
+    padding: 20px;
+    margin-top: 22px;
+    background: var(--admin-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.booking-payment-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.booking-payment-item span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.booking-payment-item strong {
+    color: white;
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.booking-payment-item.total strong,
+.booking-total-amount {
+    color: var(--accent);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   EXPANDABLE GROUP MEMBERS
+========================================= */
+
+.group-attendees-section {
+    margin-top: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#registration-admin .group-toggle-button,
+.group-attendees-section > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    background: rgba(59, 250, 254, 0.035);
+    border: none;
+    border-radius: 0;
+    text-align: left;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.group-attendees-section > summary::-webkit-details-marker {
+    display: none;
+}
+
+.group-attendees-section > summary::after {
+    content: "+";
+    font-size: 18px;
+}
+
+.group-attendees-section[open] > summary::after {
+    content: "−";
+}
+
+#registration-admin .group-toggle-button:hover,
+.group-attendees-section > summary:hover {
+    background: rgba(59, 250, 254, 0.08);
+}
+
+.group-attendees-list {
+    display: grid;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.group-attendee-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    background: var(--admin-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.group-attendee-number {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: rgba(59, 250, 254, 0.08);
+    color: var(--accent);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.group-attendee-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.group-attendee-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.member-name {
+    color: white;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.member-primary-badge {
+    color: var(--accent);
+    background: rgba(59, 250, 254, 0.08);
+    border-radius: 20px;
+    padding: 4px 8px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.group-attendee-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   PAYMENT PROOF INFORMATION
+========================================= */
+
+.payment-proof-info {
+    padding: 15px;
     margin-top: 20px;
-    padding-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(59, 250, 254, 0.035);
+}
+
+.payment-proof-info p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+#registration-admin .view-proof-button {
+    color: var(--accent);
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   APPROVAL AND REJECTION
+========================================= */
+
+.attendee-actions,
+.booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 22px;
     border-top: 1px solid var(--border);
 }
 
 #registration-admin .approve-button {
     background: var(--accent);
-    color: #070914;
+    color: var(--admin-bg);
+    border-color: var(--accent);
     font-weight: 700;
 }
 
-#registration-admin .reject-button {
-    color: #ff6b6b;
-    border-color: #ff6b6b;
+#registration-admin .approve-button:hover:not(:disabled) {
+    background: #8cfcff;
 }
+
+#registration-admin .reject-button {
+    color: var(--admin-red);
+    border-color: rgba(255, 107, 107, 0.5);
+}
+
+#registration-admin .reject-button:hover:not(:disabled) {
+    background: rgba(255, 107, 107, 0.08);
+    border-color: var(--admin-red);
+}
+
+.booking-action-note {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.registration-empty-state {
+    text-align: center;
+    padding: 60px 25px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+}
+
+.registration-empty-state h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.registration-empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.registration-footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .attendee-stats-grid {
+        grid-template-columns: repeat(
+            3, minmax(0, 1fr)
+        );
+    }
+
+    .registration-toolbar {
+        grid-template-columns: repeat(
+            2, minmax(0, 1fr)
+        );
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 600px) {
 
@@ -218,19 +942,179 @@
         padding: 35px 5%;
     }
 
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+    #registration-admin h1 {
+        font-size: 38px;
     }
 
-    .registration-toolbar input {
-        flex-basis: 100%;
+    .page-subtitle {
+        font-size: 13px;
     }
 
-    .attendee-card {
+    .control-panel {
         padding: 18px;
     }
 
-    .attendee-actions button {
-        flex: 1;
+    .selected-event-details {
+        grid-template-columns: repeat(
+            2, minmax(0, 1fr)
+        );
+        gap: 18px;
     }
+
+    .stats-grid,
+    .booking-stats-grid,
+    .attendee-stats-grid,
+    .payment-stats-grid {
+        grid-template-columns: repeat(
+            2, minmax(0, 1fr)
+        );
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card h2 {
+        font-size: 29px;
+    }
+
+    .stat-card small {
+        font-size: 10px;
+    }
+
+    .booking-stats-grid .stat-card:first-child,
+    .payment-stats-grid .stat-card:first-child,
+    .attendee-stats-grid .stat-card.available {
+        grid-column: 1 / -1;
+    }
+
+    .section-heading h2,
+    .capacity-header h2 {
+        font-size: 21px;
+    }
+
+    .capacity-overview {
+        padding: 18px;
+    }
+
+    #capacity-percentage {
+        font-size: 27px;
+    }
+
+    .capacity-legend {
+        gap: 12px;
+    }
+
+    .registration-toolbar {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .registration-actions {
+        display: grid;
+        grid-template-columns: repeat(
+            2, minmax(0, 1fr)
+        );
+        gap: 10px;
+    }
+
+    #refresh-button {
+        grid-column: 1 / -1;
+    }
+
+    .registration-actions button {
+        font-size: 11px !important;
+        padding: 12px 8px !important;
+    }
+
+    .attendee-card,
+    .booking-card {
+        padding: 18px;
+    }
+
+    .attendee-header h2,
+    .booking-header h2 {
+        font-size: 21px;
+    }
+
+    .attendee-details,
+    .booking-details {
+        grid-template-columns: repeat(
+            2, minmax(0, 1fr)
+        );
+        gap: 15px;
+        font-size: 12px;
+    }
+
+    .booking-payment-summary {
+        grid-template-columns: repeat(
+            2, minmax(0, 1fr)
+        );
+        padding: 15px;
+    }
+
+    .booking-payment-item.total {
+        grid-column: 1 / -1;
+        padding-top: 15px;
+        border-top: 1px solid var(--border);
+    }
+
+    .group-attendees-list {
+        padding: 10px;
+    }
+
+    .group-attendee-row {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .group-attendee-number {
+        width: 32px;
+        height: 32px;
+    }
+
+    .member-name {
+        font-size: 13px;
+    }
+
+    .attendee-actions button,
+    .booking-actions button {
+        flex: 1 1 130px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .attendee-details,
+    .booking-details,
+    .registration-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #registration-admin button,
+    .stat-card,
+    .capacity-confirmed-bar,
+    .capacity-pending-bar {
+        transition: none;
+    }
+
 }
