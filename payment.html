@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Complete Payment | Along Events</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="payment.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="payment-header">
+
+        <a href="index.html" class="payment-logo">
+            along<span>.</span>
+        </a>
+
+        <div class="secure-label">
+            &#128274; Secure Payment
+        </div>
+
+    </header>
+
+
+    <!-- MAIN PAYMENT CONTAINER -->
+
+    <main class="payment-container">
+
+
+        <!-- LOADING STATE -->
+
+        <section id="payment-loading"
+                 class="payment-card loading-card">
+
+            <div class="payment-spinner"></div>
+
+            <h2>Loading your booking...</h2>
+
+            <p>Please wait a moment.</p>
+
+        </section>
+
+
+        <!-- ERROR STATE -->
+
+        <section id="payment-error"
+                 class="payment-card error-card"
+                 hidden>
+
+            <h2>Payment unavailable</h2>
+
+            <p id="payment-error-message"></p>
+
+            <a href="index.html"
+               class="payment-button">
+                Back to Events
+            </a>
+
+        </section>
+
+
+        <!-- PAYMENT CONTENT -->
+
+        <section id="payment-content" hidden>
+
+
+            <!-- INTRODUCTION -->
+
+            <div class="payment-intro">
+
+                <span class="payment-eyebrow">
+                    ONE STEP CLOSER
+                </span>
+
+                <h1>
+                    You're almost <span>in.</span>
+                </h1>
+
+                <p>
+                    Complete your payment to reserve
+                    your spot.
+                </p>
+
+            </div>
+
+
+            <!-- COUNTDOWN -->
+
+            <div class="payment-card timer-card">
+
+                <span class="payment-eyebrow">
+                    RESERVATION EXPIRES IN
+                </span>
+
+                <div id="payment-countdown"
+                     class="payment-countdown">
+
+                    30:00
+
+                </div>
+
+                <div class="timer-track">
+
+                    <div id="timer-progress"
+                         class="timer-progress">
+                    </div>
+
+                </div>
+
+                <p id="timer-message">
+                    Complete payment and submit your
+                    screenshot before the timer expires.
+                </p>
+
+            </div>
+
+
+            <!-- BOOKING SUMMARY -->
+
+            <div class="payment-card">
+
+                <span class="payment-eyebrow">
+                    BOOKING SUMMARY
+                </span>
+
+                <h2 id="payment-event-name">
+                    Event Name
+                </h2>
+
+                <div class="summary-row">
+
+                    <span>Attendee</span>
+
+                    <strong id="payment-attendee-name">
+                        Attendee Name
+                    </strong>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Quantity</span>
+
+                    <strong>1 Ticket</strong>
+
+                </div>
+
+                <div class="payment-divider"></div>
+
+                <div class="summary-row total-row">
+
+                    <strong>Total Payable</strong>
+
+                    <strong id="payment-amount"
+                            class="payment-amount">
+
+                        ₹0
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT DISABLED NOTICE -->
+
+            <div id="payment-disabled-notice"
+                 class="payment-card notice-card"
+                 hidden>
+
+                <h3>Payment setup in progress</h3>
+
+                <p>
+                    Online payments are currently
+                    unavailable. Do not transfer money.
+                </p>
+
+            </div>
+
+
+            <!-- UPI PAYMENT -->
+
+            <div id="upi-payment-section"
+                 class="payment-card qr-card"
+                 hidden>
+
+                <h2>Scan &amp; Pay</h2>
+
+                <p>
+                    Scan using your preferred UPI app.
+                </p>
+
+                <div id="payment-qr"
+                     class="payment-qr">
+                </div>
+
+                <h3 id="payment-payee">
+                    Along Community
+                </h3>
+
+                <p id="payment-upi-id"></p>
+
+                <button id="copy-upi-button"
+                        class="secondary-payment-button"
+                        type="button">
+
+                    Copy UPI ID
+
+                </button>
+
+                <div class="upi-apps">
+
+                    <span>Google Pay</span>
+
+                    <span>PhonePe</span>
+
+                    <span>Paytm</span>
+
+                    <span>BHIM</span>
+
+                </div>
+
+                <a id="open-upi-button"
+                   class="payment-button"
+                   hidden>
+
+                    Open UPI App
+
+                </a>
+
+                <p class="payment-small-text">
+
+                    Verify the receiver name and
+                    amount before paying.
+
+                </p>
+
+            </div>
+
+
+            <!-- SCREENSHOT UPLOAD -->
+
+            <form id="payment-proof-form"
+                  class="payment-card"
+                  hidden>
+
+                <span class="payment-eyebrow">
+                    PAYMENT CONFIRMATION
+                </span>
+
+                <h2>Upload Payment Screenshot</h2>
+
+                <p>
+                    Upload a screenshot of your
+                    successful UPI payment.
+                </p>
+
+                <label for="payment-screenshot"
+                       class="upload-area">
+
+                    <span class="upload-icon">
+                        &#8593;
+                    </span>
+
+                    <strong>
+                        Choose payment screenshot
+                    </strong>
+
+                    <span>
+                        JPG, PNG or WebP
+                    </span>
+
+                    <span>
+                        Maximum file size: 5 MB
+                    </span>
+
+                </label>
+
+                <input type="file"
+                       id="payment-screenshot"
+                       accept="image/jpeg,image/png,image/webp"
+                       required
+                       hidden>
+
+                <p id="selected-file-name"></p>
+
+                <img id="screenshot-preview"
+                     class="screenshot-preview"
+                     alt="Selected payment screenshot"
+                     hidden>
+
+                <label class="payment-confirmation">
+
+                    <input type="checkbox"
+                           id="payment-confirm-checkbox"
+                           required>
+
+                    <span>
+                        I confirm that I have
+                        successfully completed
+                        the payment.
+                    </span>
+
+                </label>
+
+                <p id="payment-form-message"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+                <button type="submit"
+                        id="submit-payment-button"
+                        class="payment-button">
+
+                    Submit Payment Proof
+
+                </button>
+
+            </form>
+
+
+            <!-- FOOTER NOTICE -->
+
+            <p class="payment-footer-note">
+
+                Your ticket will be issued after
+                payment verification by the Along team.
+
+            </p>
+
+        </section>
+
+
+        <!-- SUCCESS STATE -->
+
+        <section id="payment-success"
+                 class="payment-card success-card"
+                 hidden>
+
+            <div class="success-icon">
+                &#10003;
+            </div>
+
+            <span class="payment-eyebrow">
+                PAYMENT PROOF RECEIVED
+            </span>
+
+            <h1>You're one step closer!</h1>
+
+            <p>
+
+                Your payment screenshot has been
+                submitted successfully.
+
+            </p>
+
+            <p>
+
+                Your registration is awaiting
+                payment verification by the Along team.
+
+            </p>
+
+            <a href="index.html"
+               class="payment-button">
+
+                Explore More Events
+
+            </a>
+
+        </section>
+
+
+        <!-- EXPIRED STATE -->
+
+        <section id="payment-expired"
+                 class="payment-card error-card"
+                 hidden>
+
+            <h2>Reservation Expired</h2>
+
+            <p>
+
+                Your 30-minute payment window has
+                ended.
+
+            </p>
+
+            <p>
+
+                If you have already paid, contact
+                the Along team before registering
+                or paying again.
+
+            </p>
+
+            <a href="index.html"
+               class="payment-button">
+
+                Back to Events
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer class="payment-footer">
+
+        <p>Along Community &copy; 2026</p>
+
+        <p>Made for moments that matter.</p>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase-config.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <script src="payment.js"></script>
+
+</body>
+
+</html>
