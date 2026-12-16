@@ -1,101 +1,783 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <meta name="robots" content="noindex, nofollow">
+
     <title>Along | Manage Registrations</title>
 
     <link rel="stylesheet" href="style.css">
+
     <link rel="stylesheet" href="manage-registrations.css">
+
 </head>
+
 <body>
 
-<nav class="navbar">
-    <a href="index.html" class="logo">along<span>.</span></a>
-    <a href="manage-events.html" class="admin-link">
-        Back to Events
-    </a>
-</nav>
 
-<p id="access-message">Verifying admin access...</p>
+    <!-- NAVIGATION -->
 
-<main id="registration-admin" hidden>
+    <nav class="navbar">
 
-    <div class="eyebrow">ATTENDEE MANAGEMENT</div>
+        <a href="index.html" class="logo">
 
-    <h1>Manage <span>Registrations.</span></h1>
+            along<span>.</span>
 
-    <p class="page-subtitle">
-        Manage attendees, approvals and payments.
+        </a>
+
+        <a href="manage-events.html" class="admin-link">
+
+            Back to Events
+
+        </a>
+
+    </nav>
+
+
+    <!-- ADMIN ACCESS VERIFICATION -->
+
+    <p id="access-message" role="status">
+
+        Verifying admin access...
+
     </p>
 
-    <div class="control-panel">
 
-        <label for="event-select">Select Event</label>
+    <!-- MAIN ADMIN DASHBOARD -->
 
-        <select id="event-select">
-            <option value="">Select an event</option>
-        </select>
+    <main id="registration-admin" hidden>
 
-    </div>
 
-    <div class="stats-grid">
+        <!-- PAGE HEADER -->
 
-        <div class="stat-card">
-            <p>Total Registrations</p>
-            <h2 id="total-count">0</h2>
+        <div class="eyebrow">
+
+            ATTENDEE MANAGEMENT
+
         </div>
 
-        <div class="stat-card pending">
-            <p>Pending Approval</p>
-            <h2 id="pending-count">0</h2>
+        <h1>
+
+            Manage <span>Registrations.</span>
+
+        </h1>
+
+        <p class="page-subtitle">
+
+            Manage individual bookings, group bookings,
+            attendees, approvals and payments.
+
+        </p>
+
+
+        <!-- EVENT SELECTION -->
+
+        <div class="control-panel">
+
+            <label for="event-select">
+
+                Select Event
+
+            </label>
+
+            <select id="event-select">
+
+                <option value="">
+
+                    Select an event
+
+                </option>
+
+            </select>
+
+            <div id="selected-event-details"
+                 class="selected-event-details"
+                 hidden>
+
+                <div class="event-detail-item">
+
+                    <span>Event Type</span>
+
+                    <strong id="selected-event-type">
+
+                        —
+
+                    </strong>
+
+                </div>
+
+                <div class="event-detail-item">
+
+                    <span>Price per Person</span>
+
+                    <strong id="selected-event-price">
+
+                        —
+
+                    </strong>
+
+                </div>
+
+                <div class="event-detail-item">
+
+                    <span>Maximum Group Size</span>
+
+                    <strong id="selected-event-group-limit">
+
+                        —
+
+                    </strong>
+
+                </div>
+
+                <div class="event-detail-item">
+
+                    <span>Event Status</span>
+
+                    <strong id="selected-event-status">
+
+                        —
+
+                    </strong>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="stat-card confirmed">
-            <p>Confirmed</p>
-            <h2 id="confirmed-count">0</h2>
-        </div>
 
-        <div class="stat-card rejected">
-            <p>Rejected</p>
-            <h2 id="rejected-count">0</h2>
-        </div>
+        <!-- BOOKING STATISTICS -->
 
-        <div class="stat-card">
-            <p>Available Seats</p>
-            <h2 id="available-count">0</h2>
-        </div>
+        <section class="dashboard-section">
 
-    </div>
+            <div class="section-heading">
 
-    <div class="registration-toolbar">
+                <div>
 
-        <input type="search" id="search-attendees"
-            placeholder="Search name, email or phone...">
+                    <div class="eyebrow">
 
-        <select id="status-filter">
-            <option value="all">All Statuses</option>
-            <option value="pending">Pending</option>
-            <option value="confirmed">Confirmed</option>
-            <option value="rejected">Rejected</option>
-        </select>
+                        BOOKING OVERVIEW
 
-        <button id="refresh-button">Refresh</button>
+                    </div>
 
-        <button id="export-button">↓ Export CSV</button>
+                    <h2>Booking Statistics</h2>
 
-    </div>
+                </div>
 
-    <p id="registration-message" role="status"></p>
+            </div>
 
-    <div id="attendee-list"></div>
+            <div class="stats-grid booking-stats-grid">
 
-</main>
+                <div class="stat-card">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="manage-registrations.js"></script>
+                    <p>Total Bookings</p>
+
+                    <h2 id="total-count">0</h2>
+
+                    <small>All registration records</small>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Individual Bookings</p>
+
+                    <h2 id="individual-booking-count">0</h2>
+
+                    <small>Single attendee bookings</small>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Group Bookings</p>
+
+                    <h2 id="group-booking-count">0</h2>
+
+                    <small>Multiple attendee bookings</small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ATTENDEE STATISTICS -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <div class="eyebrow">
+
+                        ATTENDEE OVERVIEW
+
+                    </div>
+
+                    <h2>Attendee Statistics</h2>
+
+                </div>
+
+            </div>
+
+            <div class="stats-grid attendee-stats-grid">
+
+                <div class="stat-card">
+
+                    <p>Total Active Attendees</p>
+
+                    <h2 id="total-attendee-count">0</h2>
+
+                    <small>Pending and confirmed</small>
+
+                </div>
+
+                <div class="stat-card pending">
+
+                    <p>Pending Attendees</p>
+
+                    <h2 id="pending-count">0</h2>
+
+                    <small>Awaiting approval or payment</small>
+
+                </div>
+
+                <div class="stat-card confirmed">
+
+                    <p>Confirmed Attendees</p>
+
+                    <h2 id="confirmed-count">0</h2>
+
+                    <small>Approved attendees</small>
+
+                </div>
+
+                <div class="stat-card rejected">
+
+                    <p>Rejected Attendees</p>
+
+                    <h2 id="rejected-count">0</h2>
+
+                    <small>Rejected or expired bookings</small>
+
+                </div>
+
+                <div class="stat-card available">
+
+                    <p>Available Seats</p>
+
+                    <h2 id="available-count">0</h2>
+
+                    <small>Remaining event capacity</small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EVENT CAPACITY TRACKER -->
+
+        <section id="capacity-overview"
+                 class="capacity-overview"
+                 hidden>
+
+            <div class="capacity-header">
+
+                <div>
+
+                    <div class="eyebrow">
+
+                        EVENT CAPACITY
+
+                    </div>
+
+                    <h2>Seat Occupancy</h2>
+
+                </div>
+
+                <strong id="capacity-percentage">
+
+                    0%
+
+                </strong>
+
+            </div>
+
+            <div class="capacity-count">
+
+                <strong id="reserved-seat-count">0</strong>
+
+                <span> / </span>
+
+                <strong id="event-capacity-count">0</strong>
+
+                <span> seats reserved</span>
+
+            </div>
+
+            <div id="capacity-progress-track"
+                 class="capacity-progress-track"
+                 role="progressbar"
+                 aria-label="Event seat occupancy"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+
+                <div id="capacity-confirmed-bar"
+                     class="capacity-confirmed-bar">
+                </div>
+
+                <div id="capacity-pending-bar"
+                     class="capacity-pending-bar">
+                </div>
+
+            </div>
+
+            <div class="capacity-legend">
+
+                <div class="capacity-legend-item">
+
+                    <span class="legend-dot confirmed-dot"></span>
+
+                    <span>Confirmed</span>
+
+                </div>
+
+                <div class="capacity-legend-item">
+
+                    <span class="legend-dot pending-dot"></span>
+
+                    <span>Pending</span>
+
+                </div>
+
+                <div class="capacity-legend-item">
+
+                    <span class="legend-dot available-dot"></span>
+
+                    <span>Available</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENT OVERVIEW -->
+
+        <section id="payment-overview"
+                 class="dashboard-section"
+                 hidden>
+
+            <div class="section-heading">
+
+                <div>
+
+                    <div class="eyebrow">
+
+                        PAYMENT OVERVIEW
+
+                    </div>
+
+                    <h2>Payment Statistics</h2>
+
+                </div>
+
+            </div>
+
+            <div class="stats-grid payment-stats-grid">
+
+                <div class="stat-card">
+
+                    <p>Active Booking Value</p>
+
+                    <h2 id="total-booking-value">
+
+                        ₹0
+
+                    </h2>
+
+                    <small>Pending and confirmed bookings</small>
+
+                </div>
+
+                <div class="stat-card confirmed">
+
+                    <p>Verified Payments</p>
+
+                    <h2 id="verified-payment-value">
+
+                        ₹0
+
+                    </h2>
+
+                    <small>Payments verified by admins</small>
+
+                </div>
+
+                <div class="stat-card pending">
+
+                    <p>Pending Payment Value</p>
+
+                    <h2 id="pending-payment-value">
+
+                        ₹0
+
+                    </h2>
+
+                    <small>Unpaid or awaiting verification</small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REGISTRATION MANAGEMENT -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <div class="eyebrow">
+
+                        REGISTRATION RECORDS
+
+                    </div>
+
+                    <h2>Manage Bookings</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTERS -->
+
+            <div class="registration-toolbar">
+
+                <div class="registration-search">
+
+                    <label for="search-attendees">
+
+                        Search Bookings
+
+                    </label>
+
+                    <input type="search"
+                           id="search-attendees"
+                           placeholder="Search attendee, email or phone..."
+                           autocomplete="off">
+
+                </div>
+
+                <div class="registration-filter">
+
+                    <label for="status-filter">
+
+                        Booking Status
+
+                    </label>
+
+                    <select id="status-filter">
+
+                        <option value="all">
+
+                            All Statuses
+
+                        </option>
+
+                        <option value="pending">
+
+                            Pending
+
+                        </option>
+
+                        <option value="confirmed">
+
+                            Confirmed
+
+                        </option>
+
+                        <option value="rejected">
+
+                            Rejected
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="registration-filter">
+
+                    <label for="booking-type-filter">
+
+                        Booking Type
+
+                    </label>
+
+                    <select id="booking-type-filter">
+
+                        <option value="all">
+
+                            All Bookings
+
+                        </option>
+
+                        <option value="individual">
+
+                            Individual Bookings
+
+                        </option>
+
+                        <option value="group">
+
+                            Group Bookings
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="registration-filter">
+
+                    <label for="payment-status-filter">
+
+                        Payment Status
+
+                    </label>
+
+                    <select id="payment-status-filter">
+
+                        <option value="all">
+
+                            All Payments
+
+                        </option>
+
+                        <option value="not_required">
+
+                            Not Required
+
+                        </option>
+
+                        <option value="pending">
+
+                            Pending Payment
+
+                        </option>
+
+                        <option value="proof_submitted">
+
+                            Proof Submitted
+
+                        </option>
+
+                        <option value="verified">
+
+                            Verified
+
+                        </option>
+
+                        <option value="rejected">
+
+                            Rejected
+
+                        </option>
+
+                        <option value="expired">
+
+                            Expired
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="registration-actions">
+
+                <button id="refresh-button"
+                        type="button">
+
+                    Refresh
+
+                </button>
+
+                <button id="export-button"
+                        type="button">
+
+                    &#8595; Export Bookings CSV
+
+                </button>
+
+                <button id="export-attendees-button"
+                        type="button"
+                        disabled>
+
+                    &#8595; Export Attendees CSV
+
+                </button>
+
+            </div>
+
+            <p class="export-description">
+
+                Bookings CSV contains one row per booking.
+                Attendees CSV contains one row per person.
+                Exports follow the selected filters.
+
+            </p>
+
+
+            <!-- SEARCH RESULTS -->
+
+            <div id="registration-results-summary"
+                 class="registration-results-summary"
+                 hidden>
+
+                <p>
+
+                    Showing
+
+                    <strong id="visible-booking-count">0</strong>
+
+                    bookings containing
+
+                    <strong id="visible-attendee-count">0</strong>
+
+                    attendees.
+
+                </p>
+
+            </div>
+
+
+            <!-- STATUS MESSAGE -->
+
+            <p id="registration-message"
+               role="status"
+               aria-live="polite">
+            </p>
+
+
+            <!-- BOOKING CARDS -->
+
+            <div id="attendee-list"
+                 class="booking-list"
+                 aria-busy="false">
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div id="registration-empty-state"
+                 class="registration-empty-state"
+                 hidden>
+
+                <h3>No bookings found</h3>
+
+                <p>
+
+                    Try changing the selected event,
+                    search query or filters.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- GROUP ATTENDEE TEMPLATE -->
+
+        <template id="group-attendee-template">
+
+            <div class="group-attendee-row">
+
+                <div class="group-attendee-number">
+
+                    <span class="member-number"></span>
+
+                </div>
+
+                <div class="group-attendee-information">
+
+                    <div class="group-attendee-name-row">
+
+                        <strong class="member-name"></strong>
+
+                        <span class="member-primary-badge"
+                              hidden>
+
+                            Primary
+
+                        </span>
+
+                    </div>
+
+                    <div class="group-attendee-meta">
+
+                        <span class="member-age"></span>
+
+                        <span class="member-gender"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </template>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="registration-footer">
+
+        <p>Along Community &copy; 2026</p>
+
+        <p>Admin Registration Management</p>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase-config.js"></script>
+
+    <script src="manage-registrations.js"></script>
 
 </body>
+
 </html>
