@@ -327,11 +327,21 @@ function renderEvents() {
 
         const actions = createElement("div", "manage-actions");
 
-        if (["draft", "open", "closed"].includes(event.status)) {
-            const edit = createElement("button", "", "Edit Event");
-            edit.disabled = true;
-            actions.appendChild(edit);
-        }
+        
+if (["draft", "open", "closed"].includes(event.status)) {
+    const edit = createElement("button", "", "Edit Event");
+
+    edit.disabled = updating;
+
+    edit.addEventListener("click", () => {
+        window.location.href =
+            "create-event.html?id=" +
+            encodeURIComponent(event.id);
+    });
+
+    actions.appendChild(edit);
+}
+
 
         if (event.status === "draft") {
             addAction(actions, "Publish", event, "open");
