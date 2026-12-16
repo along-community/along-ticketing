@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Along | Manage Events</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="manage-events.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">along<span>.</span></a>
+    <a href="admin.html" class="admin-link">Back to Dashboard</a>
+</nav>
+
+<p id="access-message">Verifying admin access...</p>
+
+<main class="manage-container" id="manage-container" hidden>
+
+    <div class="manage-header">
+        <div>
+            <div class="eyebrow">EVENT MANAGEMENT</div>
+            <h1>Manage <span>Events.</span></h1>
+            <p>Manage all your Along experiences.</p>
+        </div>
+
+        <a href="create-event.html" class="primary-button">
+            + Create Event
+        </a>
+    </div>
+
+    <div class="event-toolbar">
+
+        <input type="search" id="search-events"
+            placeholder="Search events...">
+
+        <select id="status-filter">
+            <option value="all">All Events</option>
+            <option value="draft">Draft</option>
+            <option value="open">Open</option>
+            <option value="closed">Closed</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+
+        <button id="refresh-events">Refresh</button>
+
+    </div>
+
+    <p id="manage-message" role="status"></p>
+
+    <div id="events-list" class="manage-grid"></div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="manage-events.js"></script>
+
+</body>
+</html>
