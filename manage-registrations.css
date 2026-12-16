@@ -1118,3 +1118,451 @@
     }
 
 }
+
+
+
+
+
+/* =========================================
+   PAYMENT VERIFICATION POPUP
+========================================= */
+
+#registration-admin .payment-verification-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(620px, calc(100% - 28px));
+    max-width: 620px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    height: fit-content;
+    margin: auto;
+    padding: 30px;
+    background: var(--admin-surface);
+    color: #ffffff;
+    border: 1px solid rgba(59, 250, 254, 0.3);
+    border-radius: 22px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color-scheme: dark;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+}
+
+.payment-verification-dialog:not([open]) {
+    display: none !important;
+}
+
+.payment-verification-dialog::backdrop {
+    background: rgba(4, 5, 12, 0.85);
+    backdrop-filter: blur(6px);
+}
+
+
+/* POPUP HEADER */
+
+.verification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.verification-header .eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.verification-header h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(26px, 5vw, 34px);
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+#registration-admin .verification-close-button {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    padding: 0;
+    line-height: 1;
+    background: var(--admin-bg);
+    border-radius: 10px;
+}
+
+.verification-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 15px 0 25px;
+}
+
+
+/* BOOKING SUMMARY */
+
+.verification-summary {
+    background: var(--admin-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+
+.verification-summary h3,
+.verification-proof-section h3 {
+    font-size: 16px;
+    margin: 0 0 18px;
+}
+
+.verification-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.verification-summary-row span {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.verification-summary-row strong {
+    min-width: 0;
+    text-align: right;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#verification-booking-id {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.verification-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+}
+
+.verification-total {
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.verification-total strong {
+    font-size: 15px;
+}
+
+#verification-expected-amount {
+    color: var(--accent);
+    font-size: clamp(24px, 5vw, 34px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* PAYMENT SCREENSHOT */
+
+.verification-proof-section {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+
+#verification-proof-submitted-at {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+#registration-admin .verification-proof-button {
+    width: 100%;
+    color: var(--accent);
+    background: rgba(59, 250, 254, 0.035);
+    border: 1px dashed rgba(59, 250, 254, 0.45);
+    border-radius: 10px;
+    padding: 18px;
+    font-weight: 600;
+}
+
+#registration-admin
+.verification-proof-button:hover:not(:disabled) {
+    background: rgba(59, 250, 254, 0.08);
+    border-color: var(--accent);
+}
+
+.verification-proof-preview-container {
+    margin-top: 20px;
+    padding: 15px;
+    text-align: center;
+    background: var(--admin-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.verification-proof-preview {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    margin: auto;
+    border-radius: 8px;
+}
+
+.verification-open-proof {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.verification-open-proof:hover {
+    text-decoration: underline;
+}
+
+.verification-open-proof:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* PAYMENT VERIFICATION NOTICE */
+
+.verification-notice {
+    background: rgba(251, 191, 36, 0.065);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.verification-notice strong {
+    display: block;
+    color: var(--admin-yellow);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.verification-notice p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* PAYMENT VERIFICATION INPUTS */
+
+.verification-field {
+    margin-bottom: 22px;
+}
+
+.verification-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+#registration-admin .verification-field input {
+    width: 100%;
+    background: var(--admin-bg);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 16px;
+}
+
+#registration-admin .verification-field input:focus {
+    border-color: var(--accent);
+}
+
+.verification-field input::placeholder {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.verification-field small {
+    display: block;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ADMIN CONFIRMATION CHECKBOX */
+
+.verification-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    margin: 20px 0;
+    background: rgba(59, 250, 254, 0.035);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#registration-admin
+.verification-confirmation input[type="checkbox"] {
+    appearance: auto;
+    accent-color: var(--accent);
+    width: 19px;
+    height: 19px;
+    padding: 0;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.verification-confirmation span {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* VERIFICATION STATUS MESSAGES */
+
+#verification-form-message,
+#verification-proof-message {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+#verification-form-message:empty,
+#verification-proof-message:empty {
+    display: none;
+}
+
+#verification-form-message[data-state="error"],
+#verification-proof-message[data-state="error"] {
+    color: var(--admin-red);
+}
+
+#verification-form-message[data-state="success"],
+#verification-proof-message[data-state="success"] {
+    color: var(--admin-green);
+}
+
+
+/* VERIFICATION ACTION BUTTONS */
+
+.verification-actions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+#registration-admin .verification-cancel-button {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 16px 12px;
+}
+
+#registration-admin .verification-submit-button {
+    background: var(--accent);
+    color: var(--admin-bg);
+    border: 1px solid var(--accent);
+    font-weight: 700;
+    padding: 16px 12px;
+    line-height: 1.5;
+}
+
+#registration-admin
+.verification-submit-button:hover:not(:disabled) {
+    background: #8cfcff;
+    box-shadow: 0 0 20px rgba(59, 250, 254, 0.15);
+}
+
+#registration-admin .verification-submit-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* PAYMENT VERIFICATION MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+
+    #registration-admin .payment-verification-dialog {
+        width: calc(100% - 20px);
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .verification-header h2 {
+        font-size: 27px;
+    }
+
+    .verification-summary,
+    .verification-proof-section {
+        padding: 16px;
+    }
+
+    .verification-summary-row {
+        font-size: 12px;
+        gap: 10px;
+    }
+
+    .verification-summary-row span {
+        max-width: 45%;
+        flex-shrink: 1;
+    }
+
+    #verification-expected-amount {
+        font-size: 27px;
+    }
+
+    .verification-proof-preview {
+        max-height: 320px;
+    }
+
+    .verification-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .verification-actions button {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .verification-submit-button {
+        grid-row: 1;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .payment-verification-dialog,
+    .payment-verification-dialog * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
