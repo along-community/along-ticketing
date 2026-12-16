@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Along | Create Event</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="event-manager.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">along<span>.</span></a>
+    <a href="admin.html" class="admin-link">Back to Dashboard</a>
+</nav>
+
+<p id="access-message" class="access-message">
+    Verifying admin access...
+</p>
+
+<main class="event-container" id="event-container" hidden>
+
+    <div class="eyebrow">EVENT MANAGEMENT</div>
+    <h1>Create an <span>event.</span></h1>
+    <p class="subtitle">Bring people together.</p>
+
+    <form id="event-form">
+
+        <section class="form-card">
+
+            <h2>01. Event Details</h2>
+
+            <label for="title">Event Name</label>
+            <input id="title" type="text"
+                placeholder="Enter event name"
+                maxlength="150" required>
+
+            <label for="description">Event Description</label>
+            <textarea id="description" rows="5"
+                placeholder="Tell people about your event"
+                maxlength="5000" required></textarea>
+
+            <label for="venue">Venue</label>
+            <input id="venue" type="text"
+                placeholder="Enter venue and location"
+                required>
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="event-date">
+                        Event Date & Time (IST)
+                    </label>
+                    <input id="event-date"
+                        type="datetime-local" required>
+                </div>
+
+                <div>
+                    <label for="deadline">
+                        Registration Deadline (IST)
+                    </label>
+                    <input id="deadline"
+                        type="datetime-local" required>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="form-card">
+
+            <h2>02. Event Poster</h2>
+
+            <label class="upload-area" for="poster">
+                <span class="upload-icon">＋</span>
+                <strong>Click to upload event poster</strong>
+                <small>JPG, PNG or WebP · Maximum 10 MB</small>
+                <input type="file" id="poster"
+                    accept="image/jpeg,image/png,image/webp">
+            </label>
+
+            <img id="poster-preview"
+                alt="Event poster preview" hidden>
+
+        </section>
+
+        <section class="form-card">
+
+            <h2>03. Tickets & Capacity</h2>
+
+            <label for="event-type">Event Type</label>
+
+            <select id="event-type" required>
+                <option value="free">Free Event</option>
+                <option value="paid">Paid Event</option>
+            </select>
+
+            <div id="price-group" hidden>
+                <label for="price">Ticket Price (₹)</label>
+                <input id="price" type="number"
+                    min="1" max="99999999"
+                    step="0.01" placeholder="500">
+            </div>
+
+            <label for="capacity">Maximum Capacity</label>
+            <input id="capacity" type="number"
+                min="1" max="100000"
+                step="1" placeholder="150" required>
+
+        </section>
+
+        <div class="form-actions">
+
+            <button type="submit"
+                class="draft-button" value="draft">
+                Save as Draft
+            </button>
+
+            <button type="submit"
+                class="publish-button" value="open">
+                Publish Event ↗
+            </button>
+
+        </div>
+
+        <p id="form-message" role="status"></p>
+
+    </form>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="event-manager.js"></script>
+
+</body>
+</html>
