@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Along | Event Tickets</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="ticket-preview.css">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="admin.html" class="logo">
+            along<span>.</span>
+        </a>
+
+        <a href="manage-registrations.html"
+           id="back-to-registrations"
+           class="admin-link">
+
+            Back to Registrations
+
+        </a>
+
+    </nav>
+
+
+    <main class="ticket-preview-container">
+
+
+        <!-- LOADING STATE -->
+
+        <section id="ticket-loading"
+                 class="ticket-state-card">
+
+            <div class="ticket-spinner"></div>
+
+            <h2>Loading booking tickets...</h2>
+
+            <p>Verifying admin access.</p>
+
+        </section>
+
+
+        <!-- ERROR STATE -->
+
+        <section id="ticket-error"
+                 class="ticket-state-card"
+                 hidden>
+
+            <h2>Tickets unavailable</h2>
+
+            <p id="ticket-error-message"></p>
+
+            <a href="manage-registrations.html"
+               class="ticket-primary-button">
+
+                Back to Registrations
+
+            </a>
+
+        </section>
+
+
+        <!-- MAIN TICKET CONTENT -->
+
+        <section id="ticket-content" hidden>
+
+
+            <!-- PAGE HEADER -->
+
+            <header class="ticket-page-header">
+
+                <div class="eyebrow">
+                    TICKET MANAGEMENT
+                </div>
+
+                <h1>
+                    Event <span>Tickets.</span>
+                </h1>
+
+                <p>
+                    Preview and download individual
+                    and group admission tickets.
+                </p>
+
+            </header>
+
+
+            <!-- BOOKING SUMMARY -->
+
+            <section class="ticket-booking-summary">
+
+                <div class="ticket-summary-heading">
+
+                    <div>
+
+                        <span class="ticket-eyebrow">
+                            BOOKING SUMMARY
+                        </span>
+
+                        <h2 id="ticket-summary-event"></h2>
+
+                    </div>
+
+                    <span id="ticket-summary-status"
+                          class="ticket-summary-status">
+
+                        Confirmed
+
+                    </span>
+
+                </div>
+
+
+                <div class="ticket-summary-grid">
+
+                    <div class="ticket-summary-item">
+
+                        <span>Primary Attendee</span>
+
+                        <strong id="ticket-summary-primary"></strong>
+
+                    </div>
+
+                    <div class="ticket-summary-item">
+
+                        <span>Event Date</span>
+
+                        <strong id="ticket-summary-date"></strong>
+
+                    </div>
+
+                    <div class="ticket-summary-item">
+
+                        <span>Venue</span>
+
+                        <strong id="ticket-summary-venue"></strong>
+
+                    </div>
+
+                    <div class="ticket-summary-item">
+
+                        <span>Total Attendees</span>
+
+                        <strong id="ticket-summary-attendees"></strong>
+
+                    </div>
+
+                    <div class="ticket-summary-item">
+
+                        <span>Generated Tickets</span>
+
+                        <strong id="ticket-summary-count"></strong>
+
+                    </div>
+
+                    <div class="ticket-summary-item">
+
+                        <span>Booking ID</span>
+
+                        <strong id="ticket-booking-id"></strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TICKET MANAGEMENT ACTIONS -->
+
+            <div class="ticket-toolbar">
+
+                <div class="ticket-filter-field">
+
+                    <label for="ticket-filter">
+
+                        Ticket Type
+
+                    </label>
+
+                    <select id="ticket-filter">
+
+                        <option value="all">
+                            All Tickets
+                        </option>
+
+                        <option value="group">
+                            Group Ticket
+                        </option>
+
+                        <option value="individual">
+                            Individual Tickets
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="button"
+                        id="refresh-tickets-button"
+                        class="ticket-secondary-button">
+
+                    Refresh Tickets
+
+                </button>
+
+
+                <button type="button"
+                        id="generate-tickets-button"
+                        class="ticket-secondary-button"
+                        hidden
+                        disabled>
+
+                    Generate Missing Tickets
+
+                </button>
+
+
+                <button type="button"
+                        id="print-tickets-button"
+                        class="ticket-secondary-button"
+                        disabled>
+
+                    Print Tickets
+
+                </button>
+
+
+                <button type="button"
+                        id="download-all-tickets"
+                        class="ticket-primary-button"
+                        disabled>
+
+                    &#8595; Download All Tickets (PDF)
+
+                </button>
+
+            </div>
+
+
+            <!-- STATUS MESSAGE -->
+
+            <p id="ticket-status-message"
+               role="status"
+               aria-live="polite">
+            </p>
+
+
+            <!-- NO TICKETS AVAILABLE -->
+
+            <section id="ticket-empty-state"
+                     class="ticket-state-card"
+                     hidden>
+
+                <h2 id="ticket-empty-title">
+                    No tickets available
+                </h2>
+
+                <p id="ticket-empty-message">
+
+                    Tickets will appear here after
+                    successful generation.
+
+                </p>
+
+            </section>
+
+
+            <!-- TICKET DISPLAY -->
+
+            <div id="ticket-grid"
+                 class="ticket-grid"
+                 aria-busy="false">
+            </div>
+
+
+            <!-- TICKET TEMPLATE -->
+
+            <template id="event-ticket-template">
+
+                <article class="event-ticket">
+
+                    <div class="ticket-artwork">
+
+                        <!-- TICKET BRAND -->
+
+                        <div class="ticket-brand-row">
+
+                            <div class="ticket-brand">
+
+                                along<span>.</span>
+
+                            </div>
+
+                            <span class="ticket-type-badge"></span>
+
+                        </div>
+
+
+                        <!-- EVENT INFORMATION -->
+
+                        <div class="ticket-event-information">
+
+                            <h2 class="ticket-event-name"></h2>
+
+                            <p class="ticket-event-date"></p>
+
+                            <p class="ticket-event-venue"></p>
+
+                        </div>
+
+
+                        <!-- ADMISSION INFORMATION -->
+
+                        <div class="ticket-admission">
+
+                            <span class="ticket-eyebrow
+                                         ticket-attendee-label">
+                            </span>
+
+                            <h3 class="ticket-attendee-name"></h3>
+
+                            <p class="ticket-quantity"></p>
+
+                        </div>
+
+
+                        <!-- QR SECTION -->
+
+                        <div class="ticket-perforation"></div>
+
+                        <div class="ticket-qr-section">
+
+                            <div class="ticket-qr-frame">
+
+                                <div class="ticket-qr-code"
+                                     aria-label="Admission QR code">
+                                </div>
+
+                            </div>
+
+                            <p class="ticket-qr-hint">
+
+                                Present this QR code at the entrance.
+
+                            </p>
+
+                            <span class="ticket-status-badge"></span>
+
+                        </div>
+
+
+                        <!-- UNIQUE TICKET REFERENCE -->
+
+                        <div class="ticket-reference">
+
+                            <span class="ticket-eyebrow">
+
+                                TICKET REFERENCE
+
+                            </span>
+
+                            <p class="ticket-code"></p>
+
+                        </div>
+
+                        <p class="ticket-entry-policy">
+
+                            Single entry per attendee.
+                            Keep your ticket private.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- ADMIN DOWNLOAD BUTTON -->
+
+                    <div class="ticket-card-actions">
+
+                        <button type="button"
+                                class="download-ticket-button
+                                       ticket-primary-button"
+                                disabled>
+
+                            &#8595; Download Ticket (PDF)
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </template>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="ticket-preview-footer">
+
+        <p>Along Community &copy; 2026</p>
+
+        <p>Admin Ticket Management</p>
+
+    </footer>
+
+
+    <!-- LIBRARIES -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase-config.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
+
+    <script src="ticket-preview.js"></script>
+
+</body>
+
+</html>
