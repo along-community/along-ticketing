@@ -865,19 +865,23 @@ form.addEventListener("submit", async event => {
 
         // FREE EVENT - AUTOMATIC APPROVAL
 
-        if (data.status === "confirmed") {
+       if (data.status === "confirmed") {
 
-            showMessage(
+    showMessage(
 
-                `Your registration for ${confirmedCount} ` +
-                `attendee(s) is confirmed! ` +
-                "Ticket delivery is not yet available.",
+        `Your registration for ${confirmedCount} ` +
+        `${confirmedCount === 1 ? "attendee" : "attendees"} ` +
+        "is confirmed! Check your registered email " +
+        "address for your QR tickets. Delivery may " +
+        "take a few minutes. Please check your Spam " +
+        "folder if you do not receive the email, " +
+        "or contact the Along team for assistance.",
 
-                true
+        true
 
-            );
+    );
 
-        }
+}
 
 
         // FREE EVENT - MANUAL APPROVAL
