@@ -1,10 +1,11 @@
-
 // ALONG EVENTS - EVENT CREATION
 
 const eventForm = document.getElementById("event-form");
 const eventType = document.getElementById("event-type");
 const priceGroup = document.getElementById("price-group");
 const priceInput = document.getElementById("price");
+const approvalMode = document.getElementById("approval-mode");
+const approvalHelp = document.getElementById("approval-help");
 const maxAttendeesInput = document.getElementById("max-attendees-per-booking");
 const posterInput = document.getElementById("poster");
 const posterPreview = document.getElementById("poster-preview");
@@ -48,8 +49,8 @@ async function verifyAdmin() {
         }
 
         if (editEventId) {
-    await loadExistingEvent();
-}
+            await loadExistingEvent();
+        }
         accessMessage.hidden = true;
 
         document.getElementById(
@@ -72,14 +73,44 @@ function updatePriceField() {
 
     priceGroup.hidden = !paid;
     priceInput.required = paid;
-    priceInput.disabled = !paid;
+    priceInput.disabled = !paid || commercialLocked;
+
+    // Paid events require manual payment verification. Do not change legacy
+    // stored settings on published events or events with registration history.
+    if (paid && !commercialLocked) {
+        approvalMode.value = "manual";
+    }
+
+    updateApprovalField();
 
     if (!paid) {
         priceInput.value = "";
     }
 }
 
+function updateApprovalField() {
+    const paid = eventType.value === "paid";
+    approvalMode.disabled = paid || commercialLocked;
+
+    let help;
+    if (paid) {
+        help = "Paid bookings require manual payment verification before confirmation.";
+        if (commercialLocked && approvalMode.value !== "manual") {
+            help += " This event has a legacy stored approval setting; it is not changed here.";
+        }
+    } else {
+        help = approvalMode.value === "automatic"
+            ? "Eligible free bookings can be confirmed automatically without manual review."
+            : "An Admin reviews and approves each free booking.";
+    }
+    if (commercialLocked) {
+        help += " Approval mode is locked for published events or events with registrations.";
+    }
+    approvalHelp.textContent = help;
+}
+
 eventType.addEventListener("change", updatePriceField);
+approvalMode.addEventListener("change", updateApprovalField);
 
 updatePriceField();
 
@@ -214,6 +245,11 @@ eventForm.addEventListener("submit", async (event) => {
 
     if (isSaving) return;
 
+    if (editEventId && !existingEvent) {
+        showFormMessage("Existing event could not be loaded. Refresh and try again.");
+        return;
+    }
+
     const status = existingEvent
     ? existingEvent.status
     : event.submitter?.value === "open"
@@ -258,6 +294,16 @@ eventForm.addEventListener("submit", async (event) => {
         const maxAttendees = Number(maxAttendeesInput.value);
 
         const type = eventType.value;
+        const selectedApproval = commercialLocked
+            ? existingEvent.approval_mode
+            : type === "paid" ? "manual" : approvalMode.value;
+
+        if (!["free", "paid"].includes(type)) {
+            throw new Error("Choose a valid event type.");
+        }
+        if (!["manual", "automatic"].includes(selectedApproval)) {
+            throw new Error("Choose a valid approval mode.");
+        }
 
         const price = type === "paid"
             ? Number(priceInput.value)
@@ -323,6 +369,7 @@ eventForm.addEventListener("submit", async (event) => {
             event_date: eventDate,
             registration_deadline: deadline,
             event_type: type,
+            approval_mode: selectedApproval,
             price: price,
             capacity: capacity,
             max_attendees_per_booking: maxAttendees,
@@ -343,6 +390,7 @@ if (existingEvent) {
 
     if (commercialLocked) {
         delete eventData.event_type;
+        delete eventData.approval_mode;
         delete eventData.price;
         delete eventData.capacity;
         delete eventData.max_attendees_per_booking;
@@ -356,6 +404,7 @@ if (existingEvent) {
             .update(eventData)
             .eq("id", existingEvent.id)
             .eq("status", existingEvent.status)
+            .eq("approval_mode", existingEvent.approval_mode)
             .select("id")
             .maybeSingle();
 
@@ -456,6 +505,10 @@ async function loadExistingEvent() {
         throw new Error("This event cannot be edited.");
     }
 
+    if (!["manual", "automatic"].includes(data.approval_mode)) {
+        throw new Error("Existing event has an invalid approval mode.");
+    }
+
     existingEvent = data;
 
     document.getElementById("page-heading")
@@ -477,9 +530,7 @@ async function loadExistingEvent() {
         toISTInput(data.registration_deadline);
 
     eventType.value = data.event_type;
-
-    updatePriceField();
-
+    approvalMode.value = data.approval_mode;
     priceInput.value = data.price;
 
     document.getElementById("capacity").value =
@@ -509,12 +560,15 @@ async function loadExistingEvent() {
 
         document.getElementById("capacity").disabled = true;
         maxAttendeesInput.disabled = true;
+        approvalMode.disabled = true;
 
         showFormMessage(
-            "Ticket settings are locked for published events or events with registrations.",
+            "Ticket and approval settings are locked for published events or events with registrations.",
             true
         );
     }
+
+    updatePriceField();
 
     document.getElementById("draft-button").hidden = true;
 
