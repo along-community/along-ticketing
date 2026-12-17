@@ -1,9 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
     <title>Along | Create Event</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="event-manager.css">
@@ -15,7 +16,7 @@
     <a href="admin.html" class="admin-link">Back to Dashboard</a>
 </nav>
 
-<p id="access-message" class="access-message">
+<p id="access-message" class="access-message" role="status">
     Verifying admin access...
 </p>
 
@@ -50,7 +51,7 @@
 
                 <div>
                     <label for="event-date">
-                        Event Date & Time (IST)
+                        Event Date &amp; Time (IST)
                     </label>
                     <input id="event-date"
                         type="datetime-local" required>
@@ -87,7 +88,7 @@
 
         <section class="form-card">
 
-            <h2>03. Tickets & Capacity</h2>
+            <h2>03. Tickets &amp; Capacity</h2>
 
             <label for="event-type">Event Type</label>
 
@@ -103,46 +104,51 @@
                     step="0.01" placeholder="500">
             </div>
 
-            
-<label for="capacity">Maximum Capacity</label>
-<input id="capacity" type="number"
-    min="1" max="100000"
-    step="1" placeholder="150" required>
+            <!-- APPROVAL MODE: FREE EVENTS ONLY; PAID EVENTS REQUIRE MANUAL VERIFICATION -->
+            <label for="approval-mode">Approval Mode</label>
+            <select id="approval-mode" aria-describedby="approval-help" required>
+                <option value="manual">Manual Approval</option>
+                <option value="automatic">Automatic Approval</option>
+            </select>
+            <small id="approval-help">
+                An Admin reviews and approves each free booking.
+            </small>
 
-<!-- GROUP BOOKING SETTINGS -->
+            <label for="capacity">Maximum Capacity</label>
+            <input id="capacity" type="number"
+                min="1" max="100000"
+                step="1" placeholder="150" required>
 
-<label for="max-attendees-per-booking">
-    Maximum Attendees Per Booking
-</label>
+            <label for="max-attendees-per-booking">
+                Maximum Attendees Per Booking
+            </label>
+            <input id="max-attendees-per-booking"
+                type="number"
+                min="1" max="100"
+                step="1" value="1" required>
 
-<input id="max-attendees-per-booking"
-    type="number"
-    min="1" max="100"
-    step="1" value="1" required>
+            <small>
+                Enter 1 for individual bookings only.
+                Enter a higher number to allow group bookings.
+            </small>
 
-<small>
-    Enter 1 for individual bookings only.
-    Enter a higher number to allow group bookings.
-</small>
-
-</section>
-
+        </section>
 
         <div class="form-actions">
 
             <button type="submit" id="draft-button"
-    class="draft-button" value="draft">
-    Save as Draft
-</button>
+                class="draft-button" value="draft">
+                Save as Draft
+            </button>
 
             <button type="submit" id="publish-button"
-    class="publish-button" value="open">
-    Publish Event ↗
-</button>
+                class="publish-button" value="open">
+                Publish Event ↗
+            </button>
 
         </div>
 
-        <p id="form-message" role="status"></p>
+        <p id="form-message" role="status" aria-live="polite"></p>
 
     </form>
 
