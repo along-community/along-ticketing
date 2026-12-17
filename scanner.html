@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070914">
+<title>Along | QR Scanner</title>
+<style>
+:root{color-scheme:dark;--bg:#070914;--surface:#101326;--surface2:#15192c;--border:#252a40;--accent:#3bfafe;--muted:#a4aec2;--text:#f4f6fc;--green:#4ade80;--yellow:#fbbf24;--red:#ff747c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+button,input,select{font:inherit}
+button,a,input,select{ -webkit-tap-highlight-color:transparent}
+a{color:var(--accent);text-decoration:none}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 15px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-weight:650}
+button:disabled{opacity:.42;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:hover:not(:disabled){border-color:var(--accent)}
+.primary{color:#071218;background:var(--accent);border-color:var(--accent)}
+.danger{color:var(--red);border-color:#7a3945}
+.small{min-height:40px;font-size:12px}
+header{background:rgba(16,19,38,.96);border-bottom:1px solid var(--border)}
+.nav{max-width:1050px;margin:auto;padding:15px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:34px;font-weight:800;letter-spacing:-2px;color:var(--text);line-height:1}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px}
+.role{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+main{max-width:1050px;margin:auto;padding:32px 24px 42px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-1.8px}
+h1 span{color:var(--accent)}
+h2{font-size:20px;letter-spacing:-.4px}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:750;letter-spacing:1.7px;margin-bottom:9px}
+.muted{color:var(--muted);font-size:13px}
+.sub{margin-top:10px;max-width:620px;color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:18px;background:var(--surface);padding:22px;min-width:0}
+.auth{max-width:460px;margin:45px auto}
+.auth form{display:grid;gap:14px;margin-top:22px}
+.field{display:grid;gap:7px;min-width:0}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+input:not([type=checkbox]),select{width:100%;min-width:0;min-height:45px;background:#090c1a;border:1px solid var(--border);border-radius:10px;color:var(--text);padding:11px 12px}
+input::placeholder{color:#79839a}
+.title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.event-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px}
+.event-name{font-weight:700;overflow-wrap:anywhere}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:750;background:#252940;color:var(--muted);flex-shrink:0}
+.pill.open{background:#153c31;color:var(--green)}
+.pill.closed,.pill.warn{background:#382d20;color:var(--yellow)}
+.pill.bad{background:#3f222d;color:var(--red)}
+.dot{height:7px;width:7px;background:currentColor;border-radius:50%;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 24px}
+.stat{padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;min-width:0}
+.stat p{font-size:12px;color:var(--muted);line-height:1.3}
+.stat strong{font-size:clamp(23px,4vw,36px);display:block;margin-top:8px;letter-spacing:-.7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat.entered strong{color:var(--green)}
+.stat.remaining strong{color:var(--accent)}
+.workgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:16px;align-items:start}
+.card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.camera{position:relative;overflow:hidden;min-height:230px;aspect-ratio:4/3;background:#060814;border:1px solid var(--border);border-radius:14px;display:grid;place-items:center}
+.camera video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.camera-placeholder{display:grid;place-items:center;text-align:center;gap:14px;color:var(--muted);padding:24px}
+.scan-icon{width:58px;height:58px;position:relative;border:2px dashed #44516b;border-radius:12px;display:grid;place-items:center}
+.scan-icon:before{content:"";width:25px;height:25px;border:4px solid var(--accent);box-shadow:0 0 14px #3bfafe33;border-radius:5px}
+.camera-guide{position:absolute;inset:17%;border:2px dashed #3bfafe88;border-radius:20px;pointer-events:none}
+.cam-controls{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.cam-controls button{flex:1 1 125px}
+.divider{border-top:1px solid var(--border);margin:19px 0}
+.manual-form{display:grid;gap:9px}
+.manual-row{display:flex;gap:8px;flex-wrap:wrap}
+.manual-row input{flex:1 1 180px}
+.manual-row button{flex:0 0 auto}
+.message{margin-top:12px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.message:empty{display:none}
+.notice{border-radius:12px;padding:12px 14px;line-height:1.5;font-size:13px;background:#192239;border:1px solid #303e58;color:#d6e3f6;margin:0 0 14px}
+.notice:empty{display:none}
+.notice[data-kind=success]{border-color:#23583f;background:#112c24;color:#a5f3c4}
+.notice[data-kind=warn]{border-color:#654a26;background:#2b241d;color:#ffdd90}
+.notice[data-kind=error]{border-color:#63343e;background:#2d1c27;color:#ffc1c5}
+.empty{min-height:230px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px 12px}
+.empty strong{font-size:16px;color:var(--text)}
+.empty p{margin-top:8px;font-size:13px;max-width:260px}
+.result-meta{display:grid;gap:5px;margin-bottom:12px;overflow-wrap:anywhere}
+.result-meta strong{font-size:17px}
+.member-toolbar{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:14px 0 9px}
+.member-list{display:grid;gap:8px}
+.member{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px;background:#0b0e1c;border:1px solid var(--border);border-radius:11px}
+.member.selectable{cursor:pointer}
+.member.selected{border-color:var(--accent);background:#10212a}
+.member input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.member-num{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#232a41;color:var(--muted)}
+.member-name{display:block;font-weight:700;overflow-wrap:anywhere;font-size:14px}
+.member-detail{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-top:4px}
+.member .pill{font-size:10px;white-space:nowrap;padding:5px 8px}
+.result-actions{margin-top:15px;display:grid;gap:9px}
+.result-actions button{width:100%}
+.footer{margin-top:25px;color:var(--muted);font-size:12px}
+@media(max-width:760px){main{padding:25px 15px}.nav{padding:13px 15px}.card{padding:17px}.workgrid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat p{font-size:11px}.title-row{margin-bottom:18px}.camera{min-height:195px;aspect-ratio:16/10}.auth{margin:24px auto}.member{gap:8px}.member .pill{font-size:10px}}
+@media(max-width:365px){.member{grid-template-columns:auto minmax(0,1fr)}.member .pill{grid-column:2;justify-self:start}.nav-links{gap:8px}.stat{padding:10px}.camera{min-height:170px}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Staff navigation">
+    <a class="logo" href="index.html">along<span>.</span></a>
+    <div class="nav-links">
+        <span class="role" id="role-label" hidden></span>
+        <a id="dashboard-link" href="admin.html" hidden>Dashboard</a>
+        <button class="small" id="logout" type="button" hidden>Sign out</button>
+    </div>
+</nav></header>
+<main>
+    <section id="auth-panel" class="card auth" aria-labelledby="auth-title">
+        <div class="eyebrow">ALONG CORE TEAM</div>
+        <h1 id="auth-title">Staff access<span>.</span></h1>
+        <p class="sub" id="auth-message" role="status" aria-live="polite">Verifying staff access…</p>
+        <form id="login-form" hidden>
+            <div class="field"><label for="email">Staff email</label><input id="email" type="email" autocomplete="username" required></div>
+            <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+            <button id="login-button" class="primary" type="submit">Sign in to scanner</button>
+        </form>
+        <button id="retry-auth" type="button" style="margin-top:16px" hidden>Retry access check</button>
+    </section>
+
+    <section id="scanner-app" hidden aria-labelledby="page-title">
+        <div class="title-row">
+            <div><div class="eyebrow">ENTRY MANAGEMENT</div><h1 id="page-title">QR Scanner<span>.</span></h1><p class="sub">Scan, verify and check in attendees.</p></div>
+            <button id="refresh" class="small" type="button">↻ Refresh</button>
+        </div>
+        <div class="notice" id="app-message" role="status" aria-live="polite" hidden></div>
+        <section class="card" aria-label="Event access">
+            <div class="field">
+                <label for="event-select">Select event</label>
+                <select id="event-select"><option value="">Choose an event</option></select>
+            </div>
+            <div class="event-row">
+                <div><p class="event-name" id="event-name">No event selected</p><p class="muted" id="event-details"></p></div>
+                <span id="gate-pill" class="pill"><span class="dot"></span><span id="gate-label">Not selected</span></span>
+            </div>
+            <button id="gate-button" type="button" style="margin-top:14px" hidden>Open entry</button>
+            <p class="message" id="stats-note">Select an event to view attendance.</p>
+        </section>
+        <section class="stats" aria-label="Event attendance">
+            <div class="stat"><p>Confirmed</p><strong id="confirmed">—</strong></div>
+            <div class="stat entered"><p>Checked in</p><strong id="entered">—</strong></div>
+            <div class="stat remaining"><p>Remaining</p><strong id="remaining">—</strong></div>
+        </section>
+        <div class="workgrid">
+            <section class="card" aria-labelledby="camera-title">
+                <div class="card-heading"><h2 id="camera-title">Scan ticket</h2><span id="camera-state" class="pill">Camera off</span></div>
+                <div class="camera">
+                    <video id="camera-video" autoplay muted playsinline hidden aria-label="QR camera preview"></video>
+                    <div id="camera-guide" class="camera-guide" hidden></div>
+                    <div class="camera-placeholder" id="camera-placeholder"><div class="scan-icon" aria-hidden="true"></div><p>Place the attendee’s QR code in front of the camera.</p></div>
+                </div>
+                <div class="cam-controls">
+                    <button id="start-camera" class="primary" type="button" disabled>Start camera</button>
+                    <button id="stop-camera" type="button" hidden>Stop camera</button>
+                    <button id="choose-image" type="button" disabled>Scan QR image</button>
+                    <input id="qr-image" type="file" accept="image/*" hidden>
+                </div>
+                <p id="camera-message" class="message" role="status"></p>
+                <div class="divider"></div>
+                <form id="manual-form" class="manual-form" autocomplete="off">
+                    <div class="field"><label for="qr-payload">Or paste the full Along QR text</label>
+                        <div class="manual-row"><input id="qr-payload" type="password" placeholder="ALONG:TICKET:…" maxlength="80" autocomplete="off" spellcheck="false" autocapitalize="off" disabled><button id="lookup-button" type="submit" disabled>Verify ticket</button></div>
+                    </div>
+                    <p class="muted">Camera and image scans preview the ticket before admitting anyone. QR images are decoded on this device.</p>
+                </form>
+            </section>
+
+            <section class="card" aria-labelledby="result-title">
+                <div class="card-heading"><h2 id="result-title">Ticket details</h2><span id="ticket-badge" class="pill" hidden></span></div>
+                <div id="result-message" class="notice" role="status" aria-live="polite" hidden></div>
+                <div id="empty-result" class="empty"><div><strong>Ready to verify</strong><p>Scan an individual or group ticket to see who can enter.</p></div></div>
+                <div id="ticket-result" hidden>
+                    <div class="result-meta"><strong id="booking-title"></strong><p id="booking-summary" class="muted"></p></div>
+                    <div class="member-toolbar" id="member-toolbar" hidden>
+                        <p class="muted" id="selection-count">0 selected</p>
+                        <div><button id="select-all" class="small" type="button">Select available</button> <button id="clear-selection" class="small" type="button">Clear</button></div>
+                    </div>
+                    <div id="member-list" class="member-list"></div>
+                    <div class="result-actions">
+                        <button id="confirm-checkin" class="primary" type="button" hidden disabled>Confirm check-in</button>
+                        <button id="next-scan" type="button">Scan next ticket</button>
+                    </div>
+                    <p class="message" id="result-note"></p>
+                </div>
+            </section>
+        </div>
+        <p class="footer">Online verification required. Admit attendees only after the server confirms check-in.</p>
+    </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const STAFF = ["super_admin", "admin", "scanner"];
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const QR = /^ALONG:TICKET:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const formatDate = value => {
+    const d = new Date(value);
+    return value && Number.isFinite(d.getTime()) ? d.toLocaleString("en-IN", {
+        timeZone:"Asia/Kolkata", day:"numeric", month:"short", year:"numeric",
+        hour:"numeric", minute:"2-digit"
+    }) : "—";
+};
+const errorText = {
+    entry_closed:"Entry is closed for this event. Ask an admin to open entry.",
+    invalid_qr:"This is not an Along ticket QR.",
+    invalid_ticket:"This ticket could not be found.",
+    wrong_event:"This ticket belongs to another event. Check the selected event.",
+    ticket_inactive:"This ticket or booking is cancelled or not confirmed.",
+    payment_unverified:"Payment has not been verified. Do not admit this attendee.",
+    ticket_data_incomplete:"Ticket records are incomplete. Ask an admin to review the booking.",
+    event_not_found:"This event is no longer available.",
+    event_inactive:"This event is not accepting entry.",
+    invalid_selection:"The selection is no longer valid. Scan the ticket again.",
+    invalid_setting:"The entry setting could not be changed."
+};
+let client, role = "", userId = null, generation = 0, authLoading = false;
+let events = [], eventId = "", stats = null, statsFresh = false, statsSeq = 0;
+let operation = null, preview = null, receipt = null, selected = new Set();
+let pollTimer = null, pollWorking = false;
+let cameraGeneration = 0, stream = null, cameraStarting = false, frameId = 0;
+const canvas = document.createElement("canvas");
+const context = canvas.getContext("2d", {willReadFrequently:true});
+const text = (id, value) => { $(id).textContent = value ?? ""; };
+const visible = (id, on) => { $(id).hidden = !on; };
+function notice(id, value = "", kind = "info") {
+    text(id, value);
+    $(id).dataset.kind = kind;
+    visible(id, Boolean(value));
+}
+function node(tag, className, value) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (value !== undefined) el.textContent = value;
+    return el;
+}
+function currentEvent(){ return events.find(e => e.event_id === eventId); }
+function active(){ return STAFF.includes(role) && !!userId; }
+function canManage(){ return role === "admin" || role === "super_admin"; }
+function canScan(){ return active() && !authLoading && navigator.onLine !== false && statsFresh && stats?.checkin_open === true && !!eventId; }
+function same(g, id){ return g === generation && active() && id === eventId; }
+function begin(type) {
+    if (operation || authLoading || !active()) return null;
+    const token = {type, g:generation, id:eventId};
+    operation = token;
+    // An in-flight background poll must not supersede an action.
+    statsSeq++;
+    updateControls();
+    return token;
+}
+function isCurrent(token){ return operation === token && same(token.g, token.id); }
+function end(token){ if (operation === token) { operation = null; updateControls(); } }
+function updateControls() {
+    const busy = Boolean(operation) || authLoading;
+    const allowed = canScan() && !busy;
+    $("refresh").disabled = !active() || busy;
+    $("event-select").disabled = !active() || busy;
+    $("gate-button").disabled = busy || !statsFresh || !eventId || navigator.onLine === false;
+    $("start-camera").disabled = !allowed || cameraStarting || !!stream || typeof window.jsQR !== "function";
+    $("choose-image").disabled = !allowed || typeof window.jsQR !== "function";
+    $("qr-payload").disabled = !allowed;
+    $("lookup-button").disabled = !allowed;
+    $("confirm-checkin").disabled = !allowed || !preview || !selected.size;
+    $("next-scan").disabled = busy;
+    $("select-all").disabled = !allowed || !preview;
+    $("clear-selection").disabled = !allowed || !preview;
+    $("member-list").querySelectorAll("input").forEach(el => { el.disabled = !allowed; });
+    $("logout").disabled = authLoading || busy;
+}
+function stopCamera() {
+    cameraGeneration++;
+    cameraStarting = false;
+    if (frameId) cancelAnimationFrame(frameId);
+    frameId = 0;
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null;
+    const video = $("camera-video");
+    video.pause();
+    video.srcObject = null;
+    visible("camera-video", false);
+    visible("camera-guide", false);
+    visible("camera-placeholder", true);
+    visible("stop-camera", false);
+    text("camera-state", "Camera off");
+    $("camera-state").className = "pill";
+    canvas.width = canvas.height = 1;
+    updateControls();
+}
+function resetResult() {
+    preview = null; receipt = null; selected.clear();
+    $("member-list").replaceChildren();
+    visible("ticket-result", false);
+    visible("ticket-badge", false);
+    visible("empty-result", true);
+    visible("confirm-checkin", false);
+    visible("member-toolbar", false);
+    notice("result-message");
+    text("result-note", "");
+    text("booking-title", "");
+    text("booking-summary", "");
+    text("ticket-badge", "");
+    $("qr-payload").value = "";
+    $("qr-image").value = "";
+    updateControls();
+}
+function lockPage(message, {login=false, retry=true, logout=false}={}) {
+    generation++;
+    statsSeq++;
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = null;
+    operation = null;
+    role = ""; userId = null; events = []; eventId = "";
+    stats = null; statsFresh = false;
+    stopCamera(); resetResult();
+    $("event-select").replaceChildren(new Option("Choose an event",""));
+    renderStats();
+    notice("app-message");
+    text("role-label",""); visible("role-label",false);
+    visible("dashboard-link",false);
+    visible("scanner-app",false);
+    visible("auth-panel",true);
+    visible("login-form",login);
+    visible("retry-auth",retry);
+    visible("logout",logout);
+    text("auth-message",message);
+    updateControls();
+}
+function handleRpcError(error) {
+    if (error?.code === "42501" || error?.status === 401 || error?.code === "PGRST301") {
+        lockPage("Staff access could not be verified. Retry access or sign out and sign in again.", {logout:true});
+        return true;
+    }
+    return false;
+}
+async function rpc(name, args) {
+    const result = await client.rpc(name, args);
+    if (result.error) throw result.error;
+    if (!result.data || typeof result.data !== "object") throw new Error("Unexpected server response");
+    return result.data;
+}
+function validEvents(data) {
+    if (data.success !== true || !STAFF.includes(data.role) || !Array.isArray(data.events)) return false;
+    return data.events.every(e => e && UUID.test(e.event_id) && typeof e.title === "string" &&
+        ["open","closed"].includes(e.event_status) && typeof e.checkin_open === "boolean");
+}
+function renderEventList(preferred) {
+    const sel = $("event-select");
+    sel.replaceChildren(new Option("Choose an event",""));
+    events.forEach(e => sel.add(new Option(e.title + " — " + formatDate(e.event_date), e.event_id)));
+    eventId = events.some(e => e.event_id === preferred) ? preferred : events.length === 1 ? events[0].event_id : "";
+    sel.value = eventId;
+    text("role-label", role.replaceAll("_"," "));
+    visible("role-label",true); visible("dashboard-link",canManage());
+    renderStats();
+}
+function renderStats() {
+    const event = currentEvent();
+    text("event-name",event?.title || "No event selected");
+    text("event-details",event ? [event.venue,formatDate(event.event_date)].filter(Boolean).join(" · ") : "");
+    const trusted = statsFresh && stats && stats.event_id === eventId;
+    for (const [id,key] of [["confirmed","confirmed_attendees"],["entered","checked_in_attendees"],["remaining","remaining_attendees"]]) {
+        text(id,trusted ? Number(stats[key]).toLocaleString("en-IN") : "—");
+    }
+    const gate = trusted ? stats.checkin_open : null;
+    $("gate-pill").className = "pill" + (gate === true ? " open" : gate === false ? " closed" : "");
+    text("gate-label",gate === true ? "Entry open" : gate === false ? "Entry closed" : event ? "Checking access" : "Not selected");
+    visible("gate-button",canManage() && !!event && trusted);
+    $("gate-button").className = gate ? "danger" : "primary";
+    text("gate-button",gate ? "Close entry" : "Open entry");
+    text("stats-note",trusted ? "Updated " + new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"}) + " IST · refreshes every 15 sec"
+        : event ? "Attendance unavailable until verified by the server." : "Select an event to view attendance.");
+    updateControls();
+}
+function statsInvalid(message) {
+    stats = null; statsFresh = false;
+    stopCamera();
+    if (preview) resetResult();
+    renderStats();
+    if (message) notice("app-message",message,"warn");
+}
+async function loadStats({quiet=false}={}) {
+    const id = eventId, g = generation, seq = ++statsSeq;
+    if (!id || !active()) { renderStats(); return false; }
+    if (navigator.onLine === false) { statsInvalid("Offline. Connect to the internet before checking in."); return false; }
+    try {
+        const data = await rpc("get_event_checkin_stats",{p_event_id:id});
+        if (!same(g,id) || seq !== statsSeq) return false;
+        const countOkay = val => val !== null && val !== "" && Number.isSafeInteger(Number(val)) && Number(val)>=0;
+        if (data.success !== true || data.event_id !== id || typeof data.checkin_open !== "boolean" ||
+            !["confirmed_attendees","checked_in_attendees","remaining_attendees"].every(k=>countOkay(data[k]))) {
+            statsInvalid(errorText[data.status] || "Unable to verify entry status. Refresh before scanning.");
+            return false;
+        }
+        stats = data; statsFresh = true;
+        if (!data.checkin_open) {
+            stopCamera();
+            if (preview) {
+                resetResult();
+                notice("result-message","Entry was closed. No further check-ins can be submitted.","warn");
+            }
+        }
+        if (!quiet) notice("app-message");
+        renderStats();
+        return true;
+    } catch (error) {
+        if (!same(g,id) || seq !== statsSeq) return false;
+        if (!handleRpcError(error)) statsInvalid("Could not refresh attendance. Check your connection and refresh.");
+        return false;
+    }
+}
+function startPoll() {
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(async () => {
+        if (!active() || !eventId || operation || pollWorking || document.hidden) return;
+        pollWorking = true;
+        try { await loadStats({quiet:statsFresh}); } finally { pollWorking = false; }
+    },15000);
+}
+async function authorize() {
+    if (authLoading) return;
+    authLoading = true;
+    lockPage("Verifying staff access…",{retry:false});
+    const g = generation;
+    try {
+        const {data,error} = await client.auth.getUser();
+        if (g !== generation) return;
+        if (error && !data?.user && !(error.name === "AuthSessionMissingError" || error.status === 401 || error.status === 403)) {
+            lockPage("Unable to verify your session. Check your connection and retry.",{logout:true});
+            return;
+        }
+        if (!data?.user || error) {
+            lockPage("Sign in with your existing Along staff account.",{login:true,retry:false});
+            return;
+        }
+        const info = await rpc("get_checkin_events");
+        if (g !== generation) return;
+        if (!validEvents(info)) {
+            lockPage("This account does not have scanner access.",{logout:true});
+            return;
+        }
+        userId = data.user.id; role = info.role; events = info.events;
+        visible("auth-panel",false); visible("scanner-app",true); visible("logout",true);
+        renderEventList("");
+        if (!events.length) notice("app-message","No open or closed events are available for ticket entry.","warn");
+        if (eventId) await loadStats();
+        if (active()) startPoll();
+    } catch(error) {
+        if (g !== generation) return;
+        lockPage(error?.code === "42501" ? "This account does not have scanner access." : "Unable to load staff access. Retry when connected.",{logout:true});
+    } finally {
+        authLoading = false; $("login-button").disabled = false; updateControls();
+    }
+}
+async function refreshEvents() {
+    const token = begin("refresh");
+    if (!token) return;
+    stopCamera(); resetResult(); stats = null; statsFresh = false; renderStats();
+    try {
+        const data = await rpc("get_checkin_events");
+        if (!isCurrent(token)) return;
+        if (!validEvents(data)) { lockPage("Scanner access could not be verified.",{logout:true}); return; }
+        role = data.role; events = data.events;
+        renderEventList(token.id);
+        // The chosen event can disappear; the initial operation still owns the controls.
+        if (eventId) await loadStats();
+        else notice("app-message",events.length ? "Select an event to begin." : "No available events.","warn");
+    } catch(error) {
+        if (operation === token && token.g === generation && !handleRpcError(error)) statsInvalid("Could not refresh events. Please retry.");
+    } finally { end(token); }
+}
+$("event-select").addEventListener("change",async () => {
+    if (operation || !active()) return;
+    stopCamera(); resetResult(); text("camera-message","");
+    eventId = $("event-select").value;
+    stats = null; statsFresh = false; notice("app-message"); renderStats();
+    if (!eventId) { statsSeq++; return; }
+    const token = begin("select-event");
+    try { await loadStats(); } finally { end(token); }
+});
+$("refresh").addEventListener("click",refreshEvents);
+$("gate-button").addEventListener("click",async () => {
+    if (!canManage() || !statsFresh || operation || !currentEvent()) return;
+    const open = !stats.checkin_open;
+    if (!window.confirm((open ? "Open" : "Close") + " entry for " + currentEvent().title + "?")) return;
+    const token = begin("gate");
+    if (!token) return;
+    stopCamera(); resetResult(); statsFresh = false; renderStats();
+    try {
+        const result = await rpc("set_event_checkin_open",{p_event_id:token.id,p_is_open:open});
+        if (!isCurrent(token)) return;
+        if (result.success !== true || result.event_id !== token.id || result.checkin_open !== open) {
+            statsInvalid(errorText[result.status] || "Entry change could not be confirmed. Refresh before scanning.");
+            return;
+        }
+        if (await loadStats()) notice("app-message",stats.checkin_open ? "Entry is now open." : "Entry is now closed.",stats.checkin_open?"success":"warn");
+    } catch (error) {
+        if (isCurrent(token) && !handleRpcError(error)) statsInvalid("Entry change could not be confirmed. Refresh to see the current setting.");
+    } finally { end(token); }
+});
+function recognizedPayload(raw) {
+    const v = String(raw ?? "").trim();
+    return QR.test(v) ? v : null;
+}
+function snapshotOkay(data,id) {
+    if (data?.success !== true || data.event_id !== id || !UUID.test(data.booking_id) ||
+        !UUID.test(data.source_ticket_id) || !["individual","group"].includes(data.ticket_type) ||
+        !Array.isArray(data.members) || data.members.length < 1 || data.members.length > 100 ||
+        !Number.isInteger(data.scope_count) || data.scope_count !== data.members.length ||
+        !Number.isInteger(data.attendee_count) || data.attendee_count < data.scope_count || data.attendee_count > 100) return false;
+    if (data.ticket_type === "individual" && (data.scope_count !== 1 || data.members[0]?.ticket_id !== data.source_ticket_id)) return false;
+    if (data.ticket_type === "group" && data.scope_count !== data.attendee_count) return false;
+    const ids = new Set();
+    return data.members.every(m => {
+        if (!m || !UUID.test(m.ticket_id) || ids.has(m.ticket_id) || typeof m.attendee_name !== "string" ||
+            !["available","checked_in","unavailable"].includes(m.state) || typeof m.can_check_in !== "boolean" ||
+            m.can_check_in !== (m.state === "available")) return false;
+        ids.add(m.ticket_id); return true;
+    });
+}
+function updateSelection() {
+    const n = selected.size;
+    text("selection-count",n + " selected");
+    text("confirm-checkin","Confirm check-in (" + n + ")");
+    $("member-list").querySelectorAll("input").forEach(input => {
+        input.checked = selected.has(input.value);
+        input.closest(".member").classList.toggle("selected",input.checked);
+    });
+    updateControls();
+}
+function renderTicket(data, payload=null) {
+    const canPreview = payload && data.status === "ready";
+    preview = canPreview ? {payload, data} : null;
+    receipt = data;
+    selected.clear();
+    if (preview && data.ticket_type === "individual" && data.members[0].can_check_in) selected.add(data.members[0].ticket_id);
+    visible("empty-result",false); visible("ticket-result",true); visible("ticket-badge",true);
+    $("ticket-badge").className = "pill" + (data.status === "checked_in" ? " open" : data.status === "already_checked_in" ? " warn" : "");
+    text("ticket-badge",data.ticket_type === "group" ? "Group ticket" : "Individual ticket");
+    text("booking-title",data.ticket_type === "group" ? "Group booking · " + data.attendee_count + " people" : data.members[0].attendee_name);
+    const entered = data.members.filter(m => m.state === "checked_in").length;
+    text("booking-summary",data.event_title + " · " + entered + "/" + data.scope_count + " checked in");
+    $("member-list").replaceChildren();
+    data.members.forEach(m => {
+        const selectable = Boolean(preview && m.can_check_in);
+        const row = node(selectable ? "label" : "div","member" + (selectable ? " selectable" : ""));
+        if (selectable) {
+            const check = document.createElement("input"); check.type = "checkbox"; check.value = m.ticket_id;
+            check.setAttribute("aria-label","Select " + m.attendee_name);
+            check.addEventListener("change",() => {
+                if (!preview || !canScan() || operation) return;
+                if (check.checked) selected.add(m.ticket_id); else selected.delete(m.ticket_id);
+                updateSelection();
+            });
+            row.append(check);
+        } else row.append(node("span","member-num",String(m.attendee_number ?? "•")));
+        const details = node("div");
+        details.append(node("strong","member-name",m.attendee_name));
+        details.append(node("span","member-detail",m.state === "checked_in" ? "Entered " + formatDate(m.checked_in_at) : (m.ticket_code || "Ticket")));
+        row.append(details,node("span","pill " + (m.state === "checked_in" ? "open" : m.state === "available" ? "" : "bad"),
+            m.state === "checked_in" ? "Checked in" : m.state === "available" ? "Available" : "Unavailable"));
+        $("member-list").append(row);
+    });
+    visible("member-toolbar",Boolean(preview && data.ticket_type === "group"));
+    visible("confirm-checkin",Boolean(preview));
+    text("result-note",preview ? (data.ticket_type === "group" ? "Select only the people physically present, then confirm." : "Confirm only if this attendee is physically present.") :
+        data.status === "checked_in" ? "Scan again if more group members arrive later." : "");
+    updateSelection();
+}
+function rejectResult(status) {
+    resetResult();
+    notice("result-message",errorText[status] || "Ticket could not be verified. Do not admit this attendee.","error");
+    if (["entry_closed","event_inactive","event_not_found"].includes(status)) statsInvalid();
+}
+async function lookup(raw) {
+    if (!canScan() || operation) return;
+    stopCamera(); resetResult();
+    const payload = recognizedPayload(raw);
+    if (!payload) { rejectResult("invalid_qr"); return; }
+    const token = begin("lookup");
+    if (!token) return;
+    notice("result-message","Verifying ticket with server…");
+    try {
+        const data = await rpc("lookup_checkin_ticket",{p_event_id:token.id,p_qr_payload:payload});
+        if (!isCurrent(token)) return;
+        if (data.success !== true) { rejectResult(data.status); return; }
+        if (!snapshotOkay(data,token.id) || !["ready","already_checked_in","not_available"].includes(data.status)) {
+            rejectResult("ticket_data_incomplete"); return;
+        }
+        renderTicket(data,payload);
+        if (data.status === "ready") notice("result-message","Ticket verified. No entry recorded yet.");
+        else if (data.status === "already_checked_in") notice("result-message","Already checked in. Do not admit again.","warn");
+        else notice("result-message","No eligible attendees are available for entry.","error");
+        await loadStats({quiet:true});
+    } catch (error) {
+        if (isCurrent(token) && !handleRpcError(error)) {
+            resetResult(); notice("result-message","Unable to verify this ticket. Scan again when connected.","error");
+        }
+    } finally { end(token); }
+}
+$("manual-form").addEventListener("submit",event => {
+    event.preventDefault(); const payload = $("qr-payload").value; $("qr-payload").value = ""; lookup(payload);
+});
+$("select-all").addEventListener("click",() => {
+    if (!preview || operation || !canScan()) return;
+    selected = new Set(preview.data.members.filter(m=>m.can_check_in).map(m=>m.ticket_id));
+    updateSelection();
+});
+$("clear-selection").addEventListener("click",() => { if (!operation && preview) { selected.clear(); updateSelection(); } });
+$("confirm-checkin").addEventListener("click",async () => {
+    if (!preview || !selected.size || !canScan() || operation) return;
+    const payload = preview.payload, ids = [...selected];
+    const token = begin("checkin");
+    if (!token) return;
+    // Never retry a write automatically; the next attempt must re-scan and re-check.
+    preview = null; selected.clear(); visible("confirm-checkin",false); visible("member-toolbar",false);
+    $("member-list").replaceChildren(); visible("ticket-result",false); visible("empty-result",true);
+    notice("result-message","Recording entry. Please wait…");
+    try {
+        const data = await rpc("check_in_ticket",{p_event_id:token.id,p_qr_payload:payload,p_selected_ticket_ids:ids});
+        if (!isCurrent(token)) return;
+        if (data.success !== true) { rejectResult(data.status); return; }
+        if (!snapshotOkay(data,token.id) || !["checked_in","already_checked_in"].includes(data.status) ||
+            !Number.isInteger(data.checked_in_now) || !Number.isInteger(data.already_checked_in) ||
+            data.checked_in_now < 0 || data.already_checked_in < 0 || data.checked_in_now + data.already_checked_in !== ids.length ||
+            ids.some(id=>!data.members.some(m=>m.ticket_id===id && m.state==="checked_in")) ||
+            (data.status === "checked_in") !== (data.checked_in_now>0)) {
+            throw new Error("Unexpected check-in result");
+        }
+        renderTicket(data);
+        if (data.checked_in_now > 0) {
+            const duplicate = data.already_checked_in ? " " + data.already_checked_in + " already checked in earlier; don't admit them again." : "";
+            notice("result-message",data.checked_in_now + (data.checked_in_now===1 ? " attendee checked in successfully." : " attendees checked in successfully.") + duplicate,"success");
+        } else notice("result-message","Already checked in. No new entry was recorded.","warn");
+        await loadStats({quiet:true});
+    } catch (error) {
+        if (isCurrent(token) && !handleRpcError(error)) {
+            resetResult();
+            notice("result-message","Entry result not confirmed. Scan the same QR again to verify the server record before admitting anyone.","warn");
+            statsInvalid("Attendance must be refreshed before the next scan.");
+        }
+    } finally { end(token); }
+});
+$("next-scan").addEventListener("click",() => {
+    if (operation) return;
+    stopCamera(); resetResult(); text("camera-message","");
+    if (canScan()) $("start-camera").focus();
+});
+async function startCamera() {
+    if (!canScan() || operation || stream || cameraStarting) return;
+    if (!navigator.mediaDevices?.getUserMedia || !window.isSecureContext) {
+        text("camera-message","Camera needs an HTTPS page and browser permission. You can scan an image instead."); return;
+    }
+    if (typeof window.jsQR !== "function" || !context) {
+        text("camera-message","QR decoder unavailable. Refresh the page or paste the full QR text."); return;
+    }
+    resetResult(); text("camera-message","");
+    const g = ++cameraGeneration, authG = generation, id = eventId;
+    cameraStarting = true; visible("stop-camera",true);
+    text("camera-state","Starting…"); updateControls();
+    const current = () => g===cameraGeneration && same(authG,id) && canScan() && !operation;
+    let media;
+    try {
+        media = await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}});
+        if (!current()) { media.getTracks().forEach(t=>t.stop()); return; }
+        stream = media;
+        const video = $("camera-video");
+        video.srcObject = media; video.muted = true; video.playsInline = true;
+        await video.play();
+        if (!current()) { media.getTracks().forEach(t=>t.stop()); return; }
+        cameraStarting=false;
+        visible("camera-video",true); visible("camera-guide",true); visible("camera-placeholder",false);
+        $("camera-state").className="pill open"; text("camera-state","Camera on"); updateControls();
+        media.getVideoTracks().forEach(track=>track.addEventListener("ended",()=>{
+            if (g===cameraGeneration) { stopCamera(); text("camera-message","Camera disconnected. Start it again or scan an image."); }
+        },{once:true}));
+        let last = 0;
+        const tick = time => {
+            if (!current() || stream!==media) { if(g===cameraGeneration) stopCamera(); return; }
+            if (video.readyState>=2 && video.videoWidth && video.videoHeight && time-last>=150) {
+                last=time;
+                try {
+                    const scale=Math.min(1,800/Math.max(video.videoWidth,video.videoHeight));
+                    canvas.width=Math.max(1,Math.round(video.videoWidth*scale));
+                    canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
+                    context.drawImage(video,0,0,canvas.width,canvas.height);
+                    const image=context.getImageData(0,0,canvas.width,canvas.height);
+                    const decoded=window.jsQR(image.data,image.width,image.height,{inversionAttempts:"dontInvert"});
+                    if(decoded?.data){ stopCamera(); lookup(decoded.data); return; }
+                } catch {
+                    stopCamera(); text("camera-message","Unable to read the camera. Try an image or restart the camera."); return;
+                }
+            }
+            frameId=requestAnimationFrame(tick);
+        };
+        frameId=requestAnimationFrame(tick);
+    } catch(error) {
+        if (media) media.getTracks().forEach(t=>t.stop());
+        if (g===cameraGeneration) {
+            stopCamera();
+            text("camera-message",error?.name==="NotAllowedError" ? "Camera permission was denied. Allow camera access in browser settings or scan an image." : "Could not start the camera. Try another browser or scan an image.");
+        }
+    } finally { if(g===cameraGeneration){cameraStarting=false;updateControls();} }
+}
+$("start-camera").addEventListener("click",startCamera);
+$("stop-camera").addEventListener("click",() => {stopCamera();text("camera-message","Camera stopped.");});
+$("choose-image").addEventListener("click",() => {
+    if (!canScan() || operation) return;
+    stopCamera(); $("qr-image").click();
+});
+function readImage(file) {
+    return new Promise((resolve,reject) => {
+        const url=URL.createObjectURL(file), img=new Image();
+        let timer;
+        const finish=(error)=>{
+            clearTimeout(timer); URL.revokeObjectURL(url);
+            if(error)reject(error);else resolve(img);
+        };
+        img.onload=()=>finish(); img.onerror=()=>finish(new Error("Image cannot be opened"));
+        timer=setTimeout(()=>finish(new Error("Image timed out")),12000);
+        img.src=url;
+    });
+}
+$("qr-image").addEventListener("change",async () => {
+    const file=$("qr-image").files?.[0]; $("qr-image").value="";
+    if(!file || !canScan() || operation)return;
+    stopCamera(); resetResult(); text("camera-message","");
+    if(!file.type.startsWith("image/") || file.size===0 || file.size>12*1024*1024) {
+        text("camera-message","Choose a QR image smaller than 12 MB.");return;
+    }
+    const token=begin("image");
+    if(!token)return;
+    let decoded=null;
+    try{
+        if(typeof window.jsQR!=="function" || !context)throw new Error("QR decoder unavailable");
+        const img=await readImage(file);
+        if(!isCurrent(token))return;
+        const max=Math.max(img.naturalWidth,img.naturalHeight);
+        if(!max || img.naturalWidth*img.naturalHeight>50000000)throw new Error("Image too large");
+        const scale=Math.min(1,1600/max);
+        canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+        canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        context.drawImage(img,0,0,canvas.width,canvas.height);
+        const data=context.getImageData(0,0,canvas.width,canvas.height);
+        decoded=window.jsQR(data.data,data.width,data.height,{inversionAttempts:"attemptBoth"})?.data;
+        if(!decoded)text("camera-message","No QR found. Crop the image around the QR and try again.");
+    }catch{if(isCurrent(token))text("camera-message","Could not decode this image. Try a clear JPG or PNG.");}
+    finally{canvas.width=canvas.height=1;end(token);}
+    if(decoded && same(token.g,token.id))await lookup(decoded);
+});
+$("login-form").addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(authLoading)return;
+    authLoading=true; $("login-button").disabled=true;
+    const email=$("email").value.trim(), password=$("password").value;
+    $("password").value="";
+    text("auth-message","Signing in…");
+    let success=false;
+    try{
+        const {data,error}=await client.auth.signInWithPassword({email,password});
+        if(error || !data?.user){text("auth-message","Sign-in failed. Check your staff email, password and internet connection.");}
+        else success=true;
+    }catch{text("auth-message","Sign-in failed. Check your internet connection.");}
+    finally{authLoading=false;$("login-button").disabled=false;updateControls();}
+    if(success)await authorize();
+});
+$("retry-auth").addEventListener("click",()=>authorize());
+$("logout").addEventListener("click",async ()=>{
+    if(!client || authLoading || operation)return;
+    authLoading=true;stopCamera();resetResult();updateControls();
+    try{
+        const {error}=await client.auth.signOut({scope:"local"});
+        if(error)throw error;
+        lockPage("Signed out. Sign in with your staff account.",{login:true,retry:false});
+    }catch{
+        lockPage("Sign-out could not be confirmed. Retry access and sign out again.",{logout:true});
+    }finally{authLoading=false;updateControls();}
+});
+window.addEventListener("offline",()=>{if(active())statsInvalid("Offline. Entry verification is paused.");});
+window.addEventListener("online",()=>{if(active() && !operation)loadStats();});
+document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){stopCamera();if(preview)resetResult();}
+    else if(active() && !operation && eventId)loadStats();
+});
+window.addEventListener("pagehide",()=>{stopCamera();resetResult();});
+try{
+    if(typeof supabaseClient==="undefined")throw new Error("Missing config");
+    client=supabaseClient;
+    // Do not call an async Supabase method inside the auth callback.
+    client.auth.onAuthStateChange((event,session)=>{
+        if(event==="SIGNED_OUT"){lockPage("Signed out. Sign in with your staff account.",{login:true,retry:false});}
+        else if(event==="SIGNED_IN" && session?.user?.id && userId && session.user.id!==userId){
+            lockPage("Account changed. Verify staff access again.");
+            setTimeout(()=>authorize(),0);
+        }
+    });
+    authorize();
+}catch{
+    lockPage("Unable to start the scanner. Check that supabase-config.js is present and Supabase loaded.",{retry:false});
+}
+})();
+</script>
+</body>
+</html>
