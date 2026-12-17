@@ -493,16 +493,10 @@ function populatePaymentDetails() {
 
     // TICKET INFORMATION
 
-    $("payment-ticket-note").textContent =
-
-        isGroup
-
-            ? `Tickets for all ${attendeeCount} attendees ` +
-              "will be issued after payment verification " +
-              "once ticket delivery is available."
-
-            : "Your ticket will be issued after payment " +
-              "verification once ticket delivery is available.";
+$("payment-ticket-note").textContent =
+    isGroup
+        ? `QR tickets for all ${attendeeCount} attendees will be emailed to your registered email address after payment verification.`
+        : "Your QR ticket will be emailed to your registered email address after payment verification.";
 
 
     // PAYMENT AVAILABILITY
