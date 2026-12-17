@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070914">
+<title>Along | Payment Settings</title>
+<style>
+:root{color-scheme:dark;--bg:#070914;--panel:#101326;--input:#0a0e1d;--line:#282d42;--text:#f4f6fc;--muted:#a6afc8;--cyan:#3bfafe;--green:#4ade80;--yellow:#fbbf24;--red:#ff747c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit}
+button,.button-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 15px;border:1px solid var(--line);border-radius:10px;background:#171b2e;color:var(--text);font-weight:650;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}button:hover:not(:disabled),.button-link:hover{border-color:var(--cyan)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.primary{background:var(--cyan);border-color:var(--cyan);color:#06141b}.danger{color:var(--yellow);border-color:#65512b}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.nav{max-width:1300px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:31px;letter-spacing:-2px;font-weight:850;color:var(--text);line-height:1}.logo span,h1 span{color:var(--cyan)}
+.nav-links,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+main{max-width:1300px;margin:auto;padding:34px 24px 60px}
+.eyebrow{color:var(--cyan);font-weight:750;font-size:12px;letter-spacing:1.5px}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:clamp(36px,5vw,57px);letter-spacing:-2px;line-height:1.13;margin:10px 0}h2{font-size:22px;letter-spacing:-.55px}h3{font-size:16px}.muted,small{color:var(--muted)}small{font-size:12px}
+.notice{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:13px 15px;margin-bottom:17px;overflow-wrap:anywhere;color:var(--muted)}
+.notice.success{color:#b6f7cd;background:#112a24;border-color:#28513d}.notice.warn{color:#ffdc88;background:#2d281c;border-color:#5e4c2e}.notice.error{color:#ffc2c6;background:#2b1925;border-color:#653646}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.stat{padding:18px}.stat p{font-size:12px;color:var(--muted)}.stat strong{font-size:25px;line-height:1.25;display:block;margin:10px 0 5px;letter-spacing:-.6px;overflow-wrap:anywhere}.stat .good{color:var(--green)}.stat .caution{color:var(--yellow)}.stat .accent{color:var(--cyan)}
+.panel{padding:22px;margin-bottom:18px;min-width:0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}.controls h2{margin-bottom:5px}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.count{padding:12px 14px;background:var(--input);border:1px solid var(--line);border-radius:10px}.count p{color:var(--muted);font-size:12px}.count strong{font-size:22px;display:block;margin-top:5px}.count:first-child strong{color:var(--cyan)}
+.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px;align-items:start}
+.account-details{display:grid;gap:12px}.account-details div{padding:12px 0;border-bottom:1px solid var(--line)}.account-details dt{font-size:12px;color:var(--muted)}.account-details dd{font-size:16px;margin:5px 0 0;font-weight:650;overflow-wrap:anywhere}
+.qr-preview{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;background:var(--input);border:1px solid var(--line);border-radius:12px;padding:18px}
+.qr-preview #saved-qr{min-height:168px;min-width:168px;display:grid;place-items:center;padding:13px;background:#fff;border-radius:9px}.qr-preview #saved-qr img,.qr-preview #saved-qr canvas{display:block;max-width:100%}
+.qr-empty{display:grid;min-height:180px;place-items:center;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:22px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:24px;padding:5px 10px;color:var(--muted);background:#252a3d}.badge.good{background:#152c29;color:var(--green)}.badge.caution{background:#30291d;color:var(--yellow)}
+form{display:grid;gap:14px}
+label{display:block;color:var(--muted);font-size:13px}label>span{display:block;margin-bottom:6px}
+input:not([type=checkbox]){font:inherit;min-height:44px;padding:10px 12px;width:100%;border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:9px}
+input[type=file]{padding:10px;font-size:12px}input[type=file]::file-selector-button{background:#242b40;color:var(--text);border:0;border-radius:6px;padding:7px 11px;margin-right:10px;cursor:pointer}
+input:disabled{opacity:.5;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--text);line-height:1.5}.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--cyan);flex:none}
+.form-actions{display:flex;justify-content:flex-end}
+.audit{display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,3fr);gap:16px;padding:15px 0;border-top:1px solid var(--line)}
+.audit:first-child{border:0}.audit h3{margin-bottom:4px}.audit p{overflow-wrap:anywhere}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;text-align:center;color:var(--muted)}
+#access{max-width:550px;margin:10vh auto;text-align:center}#access h2{margin-bottom:10px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding-top:10px}
+@media(max-width:820px){.stats,.counts{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.audit{grid-template-columns:1fr;gap:5px}}
+@media(max-width:480px){main{padding:24px 14px 40px}.nav{padding:13px 14px}.nav-links{gap:8px}.panel{padding:15px}.stat{padding:13px}.stat strong{font-size:21px}.form-actions button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html">along<span>.</span></a>
+<nav class="nav-links" aria-label="Admin navigation">
+<a href="admin.html">Dashboard</a>
+<a href="manage-payments.html">Payments</a>
+<button id="sign-out" type="button">Sign out</button>
+</nav>
+</div>
+</header>
+<main>
+<section id="access" class="panel" aria-live="polite">
+<h2 id="access-title">Checking access…</h2>
+<p id="access-message" class="muted">Verifying your Super Admin permissions.</p>
+<div class="actions" style="justify-content:center;margin-top:18px">
+<a class="button-link" href="admin.html">Back to dashboard</a>
+<a class="button-link" id="sign-in" href="admin-login.html" hidden>Sign in</a>
+<button id="retry" type="button" hidden>Retry</button>
+</div>
+</section>
+<section id="app" hidden>
+<div class="heading">
+<div><p class="eyebrow">PAYMENT MANAGEMENT</p><h1>Payment Settings<span>.</span></h1><p class="muted">Manage the receiving UPI account, QR destination and payment availability.</p></div>
+<button id="refresh" type="button">↻ Refresh</button>
+</div>
+<p id="message" class="notice" role="status" aria-live="polite"></p>
+<div id="report" hidden>
+<section class="stats" aria-label="Payment configuration status">
+<div class="stat"><p>New paid bookings</p><strong id="intake-state">—</strong><small>Accept new paid reservations</small></div>
+<div class="stat"><p>Existing checkout</p><strong id="checkout-state">—</strong><small>Existing eligible payment sessions</small></div>
+<div class="stat"><p>Receiving destination</p><strong id="verified-state">—</strong><small>Super Admin confirmation</small></div>
+<div class="stat"><p>Reservation timeout</p><strong id="timeout">—</strong><small>Unpaid reservation expiry</small></div>
+</section>
+<section class="panel">
+<div class="controls">
+<div><h2>Payment availability</h2><p id="availability-note" class="muted"></p></div>
+<div class="actions"><button id="acceptance-button" disabled type="button">Enable new paid bookings</button><button id="disable-checkout" disabled hidden type="button">Disable remaining checkout access</button></div>
+</div>
+</section>
+<section class="panel">
+<div class="section-head">
+<div><h2>Unresolved paid bookings</h2><p class="muted">All paid bookings awaiting resolution, including expired or incomplete records.</p></div>
+<div class="actions"><a href="manage-registrations.html">Registrations</a><a href="manage-payments.html">Payment review</a></div>
+</div>
+<div class="counts">
+<div class="count"><p>Total unresolved</p><strong id="pending-total">—</strong></div>
+<div class="count"><p>Proof submitted</p><strong id="pending-proof">—</strong></div>
+<div class="count"><p>Active reservations</p><strong id="pending-active">—</strong></div>
+<div class="count"><p>Other unresolved</p><strong id="pending-other">—</strong></div>
+</div>
+<p id="pending-note" class="muted" style="margin-top:12px"></p>
+</section>
+<div class="split">
+<section class="panel">
+<div class="section-head"><h2>Saved receiving account</h2><span id="account-badge" class="badge">—</span></div>
+<div class="qr-preview" id="qr-preview" hidden>
+<div id="saved-qr"></div>
+<small>Receiving QR preview only. Attendee QR codes include their exact booking amount. Do not pay using this admin preview.</small>
+</div>
+<div class="qr-empty" id="qr-empty">No verified receiving QR available.</div>
+<dl class="account-details">
+<div><dt>Configured payee</dt><dd id="saved-payee">—</dd></div>
+<div><dt>Configured UPI ID</dt><dd id="saved-upi">—</dd></div>
+<div><dt>Last updated</dt><dd id="saved-updated">—</dd><small id="saved-by"></small></div>
+</dl>
+</section>
+<section class="panel">
+<div class="section-head"><div><h2>Change receiving account</h2><p class="muted">Import a standard UPI receiving QR or enter the confirmed UPI ID manually.</p></div></div>
+<p id="edit-lock" class="notice warn" hidden></p>
+<form id="destination-form" autocomplete="off">
+<label><span>Import GPay / UPI receiving QR</span><input id="qr-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<small>The image is decoded on this device and is not uploaded. We save only the receiving UPI ID and payee name. Any fixed amount or transaction data in the imported QR is ignored.</small>
+<p id="import-message" class="notice" hidden role="status"></p>
+<label><span>Receiving UPI ID</span><input id="upi-id" type="text" placeholder="name@upi" autocomplete="off" spellcheck="false" maxlength="151" required></label>
+<label><span>Payee name</span><input id="payee-name" type="text" maxlength="100" placeholder="Along Community" autocomplete="off" required></label>
+<label class="check"><input id="confirm-destination" type="checkbox" required><span>I independently verified this UPI ID and the actual beneficiary displayed by my UPI app. I confirm this is Along's intended receiving account.</span></label>
+<p class="notice warn">Saving a receiving account does not enable payments. You must explicitly enable new paid bookings after reviewing the saved details.</p>
+<p class="notice error" id="form-message" hidden role="alert"></p>
+<div class="form-actions"><button type="submit" id="save-destination" disabled class="primary">Save receiving account</button></div>
+</form>
+</section>
+</div>
+<section class="panel">
+<div class="section-head"><div><h2>Settings activity</h2><p class="muted">Latest 30 recorded changes · Times in IST</p></div></div>
+<div id="activity-list"></div>
+</section>
+<footer>Along Community · Core Team Portal</footer>
+</div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const UPI=/^[A-Za-z0-9._+-]{2,100}@[A-Za-z0-9._-]{2,50}$/;
+const PAYEE_CONTROL=/[\u0000-\u001f\u007f-\u009f]/;
+const actionNames={destination_updated:"Receiving account updated",payments_resumed:"New paid bookings enabled",new_bookings_paused:"New paid bookings paused",checkout_disabled:"Existing checkout disabled"};
+let userId=null,settings=null,counts=null,activity=[],ready=false,loading=false,busy=false,importing=false,signingOut=false;
+let generation=0,authEpoch=0,importVersion=0;
+const node=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=String(value);return n};
+const dt=value=>{if(!value)return "—";const d=new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"};
+const validUpi=v=>typeof v==="string"&&UPI.test(v.trim());
+const validPayee=v=>typeof v==="string"&&v.trim().length>=2&&v.trim().length<=100&&!PAYEE_CONTROL.test(v);
+const num=v=>(typeof v==="number"||(typeof v==="string"&&/^\d+$/.test(v)))&&Number.isSafeInteger(Number(v))&&Number(v)>=0;
+function notice(value,type=""){$("message").textContent=value;$("message").className="notice"+(type?" "+type:"");}
+function formNotice(value){$("form-message").textContent=value;$("form-message").hidden=!value;}
+function importNotice(value,type=""){$("import-message").textContent=value;$("import-message").className="notice"+(type?" "+type:"");$("import-message").hidden=!value;}
+function denied(err){return err&&(err.code==="42501"||err.status===401||err.status===403);}
+function editable(){return ready&&settings&&!settings.accept_new_paid_bookings&&Number(counts.total)===0;}
+function validDestination(){return validUpi($("upi-id").value)&&validPayee($("payee-name").value);}
+function canEnable(){return settings&&settings.destination_verified&&validUpi(settings.upi_id)&&validPayee(settings.payee_name);}
+function syncControls(){
+ const locked=loading||busy||importing||signingOut;
+ $("refresh").disabled=locked;
+ $("sign-out").disabled=signingOut;
+ $("acceptance-button").disabled=!ready||locked||(!settings?.accept_new_paid_bookings&&!canEnable());
+ $("disable-checkout").disabled=!ready||locked||!!settings?.accept_new_paid_bookings||!settings?.payment_enabled||Number(counts?.total)!==0;
+ ["qr-file","upi-id","payee-name","confirm-destination"].forEach(id=>$(id).disabled=locked||!editable());
+ $("save-destination").disabled=locked||!editable()||!validDestination()||!$("confirm-destination").checked;
+}
+function clearData(){
+ ready=false;settings=null;counts=null;activity=[];importVersion++;importing=false;
+ $("report").hidden=true;$("saved-qr").replaceChildren();$("qr-preview").hidden=true;$("qr-empty").hidden=false;
+ $("activity-list").replaceChildren();$("qr-file").value="";$("upi-id").value="";$("payee-name").value="";$("confirm-destination").checked=false;
+ formNotice("");importNotice("");
+ ["intake-state","checkout-state","verified-state","timeout","pending-total","pending-proof","pending-active","pending-other","saved-payee","saved-upi","saved-updated","account-badge","saved-by","availability-note","pending-note","edit-lock"].forEach(id=>$(id).textContent="—");
+ $("disable-checkout").hidden=true;
+ syncControls();
+}
+function showAccess(title,detail,signin=false,retry=false){
+ generation++;loading=false;busy=false;userId=null;clearData();
+ $("app").hidden=true;$("access").hidden=false;
+ $("access-title").textContent=title;$("access-message").textContent=detail;
+ $("sign-in").hidden=!signin;$("retry").hidden=!retry;
+}
+function parseUPIQR(raw){
+ if(typeof raw!=="string"||raw.length>4096)throw new Error("Invalid receiving QR.");
+ let url;try{url=new URL(raw.trim());}catch{throw new Error("This image is not a standard UPI payment QR.");}
+ if(url.protocol!=="upi:"||url.hostname.toLowerCase()!=="pay"||!["","/"].includes(url.pathname)||url.username||url.password||url.port||url.hash)
+    throw new Error("This image is not a standard UPI receiving QR. Enter the verified UPI ID manually.");
+ const addresses=url.searchParams.getAll("pa"),names=url.searchParams.getAll("pn"),currencies=url.searchParams.getAll("cu");
+ if(addresses.length!==1||names.length>1||currencies.length>1||(currencies.length===1&&currencies[0]!=="INR")||!validUpi(addresses[0]))
+    throw new Error("The QR has an invalid or ambiguous UPI destination.");
+ const name=names.length?names[0].trim():"";
+ return {upi_id:addresses[0].trim(),payee_name:validPayee(name)?name:""};
+}
+function qrURI(upi,payee){return "upi://pay?pa="+encodeURIComponent(upi)+"&pn="+encodeURIComponent(payee)+"&cu=INR";}
+function renderQR(){
+ const target=$("saved-qr");target.replaceChildren();
+ $("qr-preview").hidden=true;$("qr-empty").hidden=false;
+ $("qr-empty").textContent="No verified receiving QR available.";
+ if(!settings.destination_verified||!validUpi(settings.upi_id)||!validPayee(settings.payee_name))return;
+ if(typeof QRCode==="undefined"){$("qr-empty").textContent="QR preview is temporarily unavailable. The saved UPI details are shown below.";return;}
+ try{
+    new QRCode(target,{text:qrURI(settings.upi_id,settings.payee_name),width:168,height:168,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+    $("qr-preview").hidden=false;$("qr-empty").hidden=true;
+ }catch{$("qr-empty").textContent="QR preview could not be generated. Check the saved UPI details.";}
+}
+function stat(id,value,cls){const el=$(id);el.textContent=value;el.className=cls;}
+function renderActivity(){
+ const list=$("activity-list");list.replaceChildren();
+ for(const a of activity){
+   const row=node("article","audit"),details=node("div"),old=a.old_values||{},next=a.new_values||{},changes=[];
+   details.append(node("h3","",actionNames[a.action]||"Settings changed"),node("p","muted",a.actor_name||"Unknown admin"));
+   if(old.upi_id!==next.upi_id)changes.push("UPI ID: "+String(old.upi_id??"—")+" → "+String(next.upi_id??"—"));
+   if(old.payee_name!==next.payee_name)changes.push("Payee: "+String(old.payee_name??"—")+" → "+String(next.payee_name??"—"));
+   if(old.destination_verified!==next.destination_verified)changes.push("Destination "+(next.destination_verified?"confirmed":"not confirmed"));
+   if(old.accept_new_paid_bookings!==next.accept_new_paid_bookings)changes.push("New paid bookings: "+(next.accept_new_paid_bookings?"Enabled":"Paused"));
+   if(old.payment_enabled!==next.payment_enabled)changes.push("Existing checkout: "+(next.payment_enabled?"Enabled":"Disabled"));
+   if(changes.length)details.append(node("p","muted",changes.join(" · ")));
+   row.append(node("small","",dt(a.created_at)),details);list.append(row);
+ }
+ if(!activity.length)list.append(node("p","empty","No payment settings changes recorded yet."));
+}
+function render(){
+ const s=settings,c=counts,accept=s.accept_new_paid_bookings,checkout=s.payment_enabled,verified=s.destination_verified;
+ stat("intake-state",accept?"Open":"Paused",accept?"good":"caution");
+ stat("checkout-state",checkout?"Enabled":"Disabled",checkout?"good":"caution");
+ stat("verified-state",verified?"Confirmed":"Not confirmed",verified?"good":"caution");
+ stat("timeout",String(s.reservation_minutes)+" min","accent");
+ $("pending-total").textContent=String(c.total);$("pending-proof").textContent=String(c.proof_submitted);
+ $("pending-active").textContent=String(c.active_reservations);$("pending-other").textContent=String(c.other_unresolved);
+ $("pending-note").textContent=Number(c.total)>0?"Resolve these bookings before changing the receiving account. Check the actual bank history before rejecting unpaid or expired bookings.":"No unresolved paid bookings.";
+ $("availability-note").textContent=accept?"New paid bookings can pay using the saved destination. Pause before changing it.":checkout?"New paid bookings are paused. Existing eligible checkout sessions can still submit payment proof.":"New paid bookings and existing checkout access are disabled.";
+ const action=$("acceptance-button");
+ action.textContent=accept?"Pause new paid bookings":"Enable new paid bookings";
+ action.className=accept?"danger":"primary";
+ $("disable-checkout").hidden=accept||!checkout||Number(c.total)!==0;
+ $("saved-payee").textContent=s.payee_name||"Not configured";
+ $("saved-upi").textContent=s.upi_id||"Not configured";
+ $("saved-updated").textContent=dt(s.updated_at);
+ $("saved-by").textContent=s.updated_by_name?"Updated by "+s.updated_by_name:"";
+ $("account-badge").textContent=verified?"Manually confirmed":"Not confirmed";
+ $("account-badge").className="badge "+(verified?"good":"caution");
+ $("upi-id").value=s.upi_id||"";$("payee-name").value=s.payee_name||"";$("confirm-destination").checked=false;
+ $("edit-lock").hidden=editable();
+ $("edit-lock").textContent=accept?"Pause new paid bookings before changing the receiving account.":"Resolve all unresolved paid bookings before changing the receiving account.";
+ renderQR();renderActivity();syncControls();
+}
+function payloadValid(data,id){
+ const s=data?.settings,c=data?.unresolved;
+ return data?.success===true&&data.current_user_id===id&&s&&c&&
+   ["payment_enabled","accept_new_paid_bookings","destination_verified"].every(k=>typeof s[k]==="boolean")&&
+   typeof s.upi_id==="string"&&typeof s.payee_name==="string"&&Number.isSafeInteger(Number(s.revision))&&Number(s.revision)>0&&Number(s.reservation_minutes)===30&&
+   ["total","proof_submitted","active_reservations","other_unresolved"].every(k=>num(c[k]))&&
+   Number(c.total)===Number(c.proof_submitted)+Number(c.active_reservations)+Number(c.other_unresolved)&&
+   Array.isArray(data.recent_activity)&&!(s.accept_new_paid_bookings&&(!s.payment_enabled||!s.destination_verified));
+}
+async function loadSettings(successMessage){
+ if(!userId||loading||busy||signingOut)return;
+ const g=++generation,id=userId;loading=true;clearData();syncControls();notice("Loading payment settings…");
+ try{
+   const {data,error}=await supabaseClient.rpc("get_payment_settings_dashboard");
+   if(g!==generation||id!==userId)return;
+   if(error){if(denied(error)){showAccess("Access restricted","Only active Super Admins can manage payment settings.");return;}throw error;}
+   if(!payloadValid(data,id)){showAccess("Access could not be verified","The payment settings response was incomplete or inconsistent.",false,true);return;}
+   settings=data.settings;counts=data.unresolved;activity=data.recent_activity;ready=true;loading=false;
+   $("access").hidden=true;$("app").hidden=false;$("report").hidden=false;
+   render();notice(successMessage||"Payment settings loaded. Refresh before changing accounts.","success");
+ }catch{
+   if(g!==generation)return;
+   clearData();
+   if($("app").hidden)showAccess("Unable to load payment settings","Check your connection and retry.",false,true);
+   else notice("Unable to load payment settings. Refresh before changing anything.","error");
+ }finally{if(g===generation){loading=false;syncControls();}}
+}
+const failureMessages={invalid_request:"Check the UPI ID, payee name and confirmation.",stale_revision:"Another administrator changed these settings. Refresh before trying again.",pause_first:"Pause new paid bookings before changing the account.",unresolved_bookings:"Resolve all outstanding paid bookings before changing the account.",destination_unverified:"Confirm the receiving account in your UPI app and save it before enabling payments."};
+async function mutate(name,args,successText){
+ if(!ready||!userId||busy||loading||importing||signingOut)return;
+ const g=generation;busy=true;syncControls();formNotice("");
+ try{
+   const {data,error}=await supabaseClient.rpc(name,args);
+   if(g!==generation)return;
+   if(error){if(denied(error)){showAccess("Access restricted","Your active Super Admin access is required.");return;}throw error;}
+   if(data?.success===false){
+      busy=false;
+      if(data.status==="invalid_request"){formNotice(failureMessages.invalid_request);$("confirm-destination").checked=false;syncControls();return;}
+      clearData();notice((failureMessages[data.status]||"The change was not accepted.")+" Refresh to inspect the latest settings.","warn");return;
+   }
+   const expected=name==="save_payment_destination"?["destination_saved","unchanged"]:["acceptance_changed","unchanged"];
+   if(data?.success!==true||!expected.includes(data.status)||!Number.isSafeInteger(Number(data.revision))||Number(data.revision)<1)throw new Error("Unconfirmed change");
+   busy=false;await loadSettings(data.status==="unchanged"?"No changes were needed.":successText);
+ }catch{
+   if(g!==generation)return;
+   busy=false;clearData();notice("The change could not be confirmed. Refresh to verify the saved settings before taking further action.","warn");
+ }finally{if(g===generation){busy=false;syncControls();}}
+}
+$("destination-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!editable()||loading||busy||importing||signingOut||!validDestination()||!$("confirm-destination").checked)return;
+ const upi=$("upi-id").value.trim(),payee=$("payee-name").value.trim();
+ if(!window.confirm("Save this receiving UPI ID: "+upi+"? Only continue if you checked the actual beneficiary in your UPI app. Payments will remain disabled."))return;
+ await mutate("save_payment_destination",{p_upi_id:upi,p_payee_name:payee,p_confirm_destination:true,p_expected_revision:Number(settings.revision)},"Receiving account saved. Payments remain disabled until you enable new paid bookings.");
+});
+$("acceptance-button").addEventListener("click",async()=>{
+ if(!ready||busy||loading||importing||signingOut)return;
+ const accept=!settings.accept_new_paid_bookings;
+ if(accept&&!canEnable())return;
+ if(!window.confirm(accept?"Enable real paid bookings using the saved UPI ID "+settings.upi_id+"? New eligible attendees can make payments.":"Pause new paid bookings? Existing eligible checkout sessions remain available if currently enabled."))return;
+ await mutate("set_payment_acceptance",{p_accept:accept,p_expected_revision:Number(settings.revision)},accept?"New paid bookings enabled.":"New paid bookings paused.");
+});
+$("disable-checkout").addEventListener("click",async()=>{
+ if(!ready||busy||loading||importing||signingOut||settings.accept_new_paid_bookings||!settings.payment_enabled||Number(counts.total)!==0)return;
+ if(!window.confirm("Disable existing checkout access? No unresolved paid bookings are currently shown."))return;
+ await mutate("set_payment_acceptance",{p_accept:false,p_expected_revision:Number(settings.revision)},"Existing checkout access disabled.");
+});
+function resetConfirmation(){ $("confirm-destination").checked=false;formNotice("");syncControls();}
+["upi-id","payee-name"].forEach(id=>$(id).addEventListener("input",resetConfirmation));
+$("confirm-destination").addEventListener("change",syncControls);
+async function decodeImage(file){
+ if(typeof jsQR!=="function")throw new Error("QR reader is unavailable. Enter the verified UPI ID manually.");
+ if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size<=0||file.size>5*1024*1024)
+    throw new Error("Choose a JPG, PNG or WebP image up to 5 MB.");
+ const url=URL.createObjectURL(file);
+ try{
+   const img=new Image();
+   await new Promise((resolve,reject)=>{
+     const timeout=setTimeout(()=>{img.onload=null;img.onerror=null;reject(new Error("Image loading timed out."));},15000);
+     img.onload=()=>{clearTimeout(timeout);resolve();};
+     img.onerror=()=>{clearTimeout(timeout);reject(new Error("The image could not be opened."));};
+     img.src=url;
+   });
+   const w=img.naturalWidth,h=img.naturalHeight;
+   if(!w||!h||w*h>40000000||w>12000||h>12000)throw new Error("Image is too large. Crop to the QR code and try again.");
+   const scale=Math.min(1,2000/Math.max(w,h));
+   const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+   const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   if(!ctx)throw new Error("QR reader is unavailable on this device.");
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+   const decoded=jsQR(pixels.data,canvas.width,canvas.height,{inversionAttempts:"attemptBoth"});
+   canvas.width=0;canvas.height=0;
+   if(!decoded?.data)throw new Error("No readable QR was found. Crop around the QR or enter the verified UPI ID manually.");
+   return parseUPIQR(decoded.data);
+ }finally{URL.revokeObjectURL(url);}
+}
+$("qr-file").addEventListener("change",async()=>{
+ if(!editable()||busy||loading||importing||signingOut)return;
+ const file=$("qr-file").files[0];
+ if(!file)return;
+ const g=generation,v=++importVersion;importing=true;resetConfirmation();importNotice("Reading the QR on this device…");syncControls();
+ try{
+    const decoded=await decodeImage(file);
+    if(g!==generation||v!==importVersion)return;
+    $("upi-id").value=decoded.upi_id;
+    $("payee-name").value=decoded.payee_name;
+    importNotice("Receiving UPI ID imported. Verify the actual beneficiary in your UPI app before saving. Payment amount and other QR parameters were not imported.","success");
+ }catch(e){if(g===generation&&v===importVersion)importNotice(e.message||"Unable to import this QR.","error");}
+ finally{if(g===generation&&v===importVersion){importing=false;$("qr-file").value="";resetConfirmation();syncControls();}}
+});
+async function initialize(){
+ const a=++authEpoch;
+ try{
+    if(typeof supabaseClient==="undefined")throw new Error("Missing configuration");
+    const {data,error}=await supabaseClient.auth.getUser();
+    if(a!==authEpoch||signingOut)return;
+    if(error||!data?.user){showAccess("Sign in required","Sign in with your Super Admin account.",true);return;}
+    userId=data.user.id;await loadSettings();
+ }catch{if(a===authEpoch)showAccess("Unable to verify access","Check your connection and Supabase configuration.",false,true);}
+}
+$("refresh").addEventListener("click",()=>loadSettings());
+$("retry").addEventListener("click",initialize);
+$("sign-out").addEventListener("click",async()=>{
+ if(signingOut||typeof supabaseClient==="undefined")return;
+ authEpoch++;signingOut=true;showAccess("Signing out…","Clearing payment settings from this page.");syncControls();
+ try{
+    const {error}=await supabaseClient.auth.signOut();if(error)throw error;
+    showAccess("Signed out","Sign in with your Super Admin account.",true);
+ }catch{showAccess("Sign-out could not be confirmed","Retry signing out or return to the dashboard.",false,true);}
+ finally{signingOut=false;syncControls();}
+});
+if(typeof supabaseClient!=="undefined"){
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+   if(event==="SIGNED_OUT"){authEpoch++;showAccess("Signed out","Sign in with your Super Admin account.",true);}
+   else if(userId&&session?.user?.id&&session.user.id!==userId){authEpoch++;showAccess("Account changed","Verify your new account before loading settings.",false,true);}
+ });
+}
+initialize();
+</script>
+</body>
+</html>
