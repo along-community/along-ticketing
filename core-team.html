@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070914">
+<title>Along | Core Team</title>
+<style>
+:root {color-scheme:dark;--bg:#070914;--panel:#101326;--input:#0c1020;--line:#282d42;--text:#f4f6fc;--muted:#a6afc8;--cyan:#3bfafe;--green:#4ade80;--red:#ff747c;--yellow:#fbbf24}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select{font:inherit}
+button,.button-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#171b2e;color:var(--text);font-weight:650;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:hover:not(:disabled){border-color:var(--cyan)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.primary{background:var(--cyan);border-color:var(--cyan);color:#06141b}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.nav{max-width:1300px;padding:13px 24px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-size:31px;letter-spacing:-2px;font-weight:850;color:var(--text);line-height:1}
+.logo span,h1 span{color:var(--cyan)}
+.nav-links,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+main{max-width:1300px;margin:auto;padding:34px 24px 60px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:750;letter-spacing:1.5px}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:clamp(36px,5vw,59px);line-height:1.14;letter-spacing:-2px;margin:10px 0}
+h2{font-size:22px;letter-spacing:-.5px}
+h3{font-size:16px}
+.muted,small{color:var(--muted)}small{font-size:12px}
+.notice{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:13px 16px;margin-bottom:18px;overflow-wrap:anywhere;color:var(--muted)}
+.notice.success{color:#b6f7cd;background:#112a24;border-color:#28513d}
+.notice.error{color:#ffc2c6;background:#2b1925;border-color:#653646}
+.notice.warn{color:#ffdb88;background:#2d281c;border-color:#5e4c2e}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.stat{padding:20px}.stat p{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:37px;line-height:1.3;margin:10px 0 5px;letter-spacing:-1px}
+.stat:nth-child(2) strong{color:var(--cyan)}
+.panel{padding:22px;margin-bottom:18px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:0 0 18px}
+label{display:block;color:var(--muted);font-size:13px}label span{display:block;margin-bottom:6px}
+input:not([type=checkbox]),select{border:1px solid var(--line);background:var(--input);color:var(--text);border-radius:9px;min-height:44px;width:100%;padding:10px 12px}
+input:disabled,select:disabled{opacity:.65}
+.staff-list{display:grid;gap:10px}
+.staff{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(100px,.8fr) minmax(90px,.7fr) minmax(110px,.8fr);align-items:center;gap:14px;padding:17px;background:var(--input);border:1px solid var(--line);border-radius:12px}
+.identity{min-width:0;overflow-wrap:anywhere}.identity h3{margin-bottom:4px}.identity .uid{font:11px/1.5 ui-monospace,monospace;color:var(--muted);margin-top:5px}
+.pill{display:inline-block;padding:5px 10px;border-radius:30px;font-size:12px;font-weight:700;color:var(--muted);background:#24283b}
+.pill.active{color:var(--green);background:#142c28}.pill.inactive{color:var(--red);background:#33202d}.pill.super-admin{color:var(--cyan);background:#14303a}
+.staff-action{text-align:right}.protected{color:var(--muted);font-size:12px}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.audit-list{display:grid;gap:0}
+.audit{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:20px;padding:15px 0;border-top:1px solid var(--line)}
+.audit:first-child{border-top:0}.audit p{overflow-wrap:anywhere}.audit h3{margin-bottom:4px}.changes{color:var(--muted);font-size:13px;margin-top:6px}
+#access{max-width:550px;margin:10vh auto 0;text-align:center}#access h2{margin-bottom:10px}
+dialog{width:min(540px,calc(100% - 24px));max-height:calc(100% - 30px);overflow:auto;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 16px 80px #0008}
+dialog::backdrop{background:#03050cd9}
+.form-grid{display:grid;gap:15px;margin:18px 0}
+.form-grid p{font-size:13px;overflow-wrap:anywhere}
+.check{display:flex;gap:11px;align-items:flex-start;line-height:1.5}
+.check input{margin-top:3px;accent-color:var(--cyan);width:17px;height:17px;flex:none}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+footer{color:var(--muted);text-align:center;font-size:12px;padding-top:10px}
+@media(max-width:780px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.staff{grid-template-columns:1fr 1fr}.identity{grid-column:1/-1}.staff-action{text-align:left}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.audit{grid-template-columns:1fr;gap:6px}}
+@media(max-width:480px){main{padding:24px 14px 40px}.nav{padding:12px 14px}.nav-links{gap:9px}.panel{padding:15px}.stat{padding:15px}.stat strong{font-size:30px}.heading .actions{width:100%}.heading .actions button{flex:1}.filters{grid-template-columns:1fr}.filters label:first-child{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="index.html">along<span>.</span></a>
+<nav class="nav-links" aria-label="Admin navigation">
+<a href="admin.html">Dashboard</a>
+<button id="sign-out" type="button">Sign out</button>
+</nav>
+</div>
+</header>
+<main>
+<section id="access" class="panel" aria-live="polite">
+<h2 id="access-title">Checking access…</h2>
+<p id="access-message" class="muted">Verifying your Core Team permissions.</p>
+<div class="actions" style="justify-content:center;margin-top:18px">
+<a class="button-link" href="admin.html">Back to dashboard</a>
+<a class="button-link" id="sign-in" href="admin-login.html" hidden>Sign in</a>
+<button id="retry" type="button" hidden>Retry</button>
+</div>
+</section>
+<section id="app" hidden>
+<div class="heading">
+<div><p class="eyebrow">TEAM MANAGEMENT</p><h1>Core Team<span>.</span></h1><p class="muted">Manage staff access, roles and account activity.</p></div>
+<div class="actions"><button id="refresh" type="button">↻ Refresh</button><button class="primary" id="add-member" type="button" disabled>+ Add member</button></div>
+</div>
+<p class="notice" id="message" role="status" aria-live="polite"></p>
+<div id="report" hidden>
+<section class="stats" aria-label="Team summary">
+<div class="stat"><p>Total staff</p><strong id="total">—</strong><small id="active-count">—</small></div>
+<div class="stat"><p>Active Super Admins</p><strong id="super-count">—</strong><small>Protected accounts</small></div>
+<div class="stat"><p>Active Admins</p><strong id="admin-count">—</strong><small>Event management</small></div>
+<div class="stat"><p>Active Scanners</p><strong id="scanner-count">—</strong><small>Ticket verification and entry</small></div>
+</section>
+<section class="panel">
+<div class="section-head"><div><h2>Team members</h2><p class="muted">Super Admin accounts cannot be edited here.</p></div><small id="staff-count"></small></div>
+<div class="filters">
+<label><span>Search</span><input type="search" id="search" placeholder="Name, email or user ID" autocomplete="off"></label>
+<label><span>Role</span><select id="role-filter"><option value="all">All roles</option><option value="super_admin">Super Admin</option><option value="admin">Admin</option><option value="scanner">Scanner</option></select></label>
+<label><span>Status</span><select id="status-filter"><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+</div>
+<div class="staff-list" id="staff-list"></div>
+</section>
+<section class="panel">
+<div class="section-head"><div><h2>Recent activity</h2><p class="muted">Latest 100 recorded staff changes · Times in IST</p></div><small id="audit-count"></small></div>
+<div class="audit-list" id="audit-list"></div>
+<button id="more-activity" type="button" hidden>Show older activity</button>
+</section>
+<footer>Along Community · Core Team Portal</footer>
+</div>
+</section>
+</main>
+<dialog id="member-dialog" aria-labelledby="dialog-title">
+<h2 id="dialog-title">Add team member</h2>
+<p class="muted" id="dialog-description"></p>
+<form id="member-form">
+<div class="form-grid">
+<p id="account-details" class="muted" hidden></p>
+<div id="uid-field"><label><span>Supabase Auth user ID (UID)</span><input id="member-uid" type="text" autocomplete="off" spellcheck="false" maxlength="36" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label></div>
+<label><span>Full name</span><input id="member-name" type="text" maxlength="120" required autocomplete="off"></label>
+<label><span>Role</span><select id="member-role"><option value="scanner">Scanner</option><option value="admin">Admin</option></select></label>
+<p id="role-description" class="muted"></p>
+<label id="status-field"><span>Access status</span><select id="member-status"><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+<p id="change-preview" class="notice warn" hidden></p>
+<label class="check"><input type="checkbox" id="confirm-change"><span id="confirmation-label"></span></label>
+</div>
+<p id="form-message" class="notice error" role="alert" hidden></p>
+<div class="dialog-actions"><button id="cancel-edit" type="button">Cancel</button><button id="save-member" class="primary" type="submit" disabled>Save</button></div>
+</form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const roles={super_admin:"Super Admin",admin:"Admin",scanner:"Scanner"};
+const actions={added:"Member added",deactivated:"Access deactivated",reactivated:"Access restored",role_changed:"Role changed",profile_updated:"Profile updated"};
+const resultMessages={invalid_request:"Check the name, UID, and selected role.",already_member:"This account is already a team member. Refresh the list.",auth_account_unavailable:"No confirmed email account is available for this user ID. Check Authentication in Supabase.",protected_account:"Super Admin accounts are protected.",member_not_found:"This member no longer exists. Refresh the list.",stale_revision:"Another change was made to this member. Refresh and review the latest record."};
+let userId=null, members=[], activity=[], visibleActivity=10, selected=null, mode="add", loading=false,busy=false, ready=false,generation=0, authEpoch=0, signingOut=false;
+const node=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=String(value);return n};
+const roleName=r=>roles[r]||"Unknown role";
+const statusName=s=>s===true?"Active":s===false?"Inactive":"Unknown";
+const date=value=>{if(!value)return "—";const d=new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"};
+function notice(value,type=""){ $("message").textContent=value;$("message").className="notice"+(type?" "+type:"");}
+function formNotice(value){$("form-message").textContent=value;$("form-message").hidden=!value}
+function denied(err){return err && (err.code==="42501"||err.status===401||err.status===403);}
+function canEdit(m){return m&&m.user_id!==userId&&(m.role==="admin"||m.role==="scanner")&&Number.isSafeInteger(Number(m.revision))&&Number(m.revision)>0;}
+function closeEditor(){
+    selected=null;$("member-form").reset();$("member-uid").value="";$("member-name").value="";$("account-details").textContent="";$("change-preview").textContent="";$("confirm-change").checked=false;formNotice("");
+    if($("member-dialog").open)$("member-dialog").close();
+}
+function clearReport(){
+    ready=false;members=[];activity=[];visibleActivity=10;closeEditor();
+    $("report").hidden=true;$("staff-list").replaceChildren();$("audit-list").replaceChildren();
+    $("search").value="";$("role-filter").value="all";$("status-filter").value="all";
+    ["total","active-count","super-count","admin-count","scanner-count","staff-count","audit-count"].forEach(id=>$(id).textContent="—");
+    $("more-activity").hidden=true;syncControls();
+}
+function showAccess(title,detail,signin=false,retry=false){
+    generation++;loading=false;busy=false;userId=null;clearReport();
+    $("app").hidden=true;$("access").hidden=false;$("access-title").textContent=title;$("access-message").textContent=detail;
+    $("sign-in").hidden=!signin;$("retry").hidden=!retry;
+}
+function syncControls(){
+    $("refresh").disabled=loading||busy||signingOut;
+    $("add-member").disabled=!ready||loading||busy||signingOut;
+    $("sign-out").disabled=signingOut;
+    ["member-uid","member-name","member-role","member-status","confirm-change","cancel-edit"].forEach(id=>$(id).disabled=busy);
+    $("save-member").disabled=busy||!ready||!$("confirm-change").checked;
+}
+function renderStats(){
+    const active=members.filter(m=>m.is_active===true);
+    $("total").textContent=String(members.length);
+    $("active-count").textContent=active.length+" active · "+(members.length-active.length)+" inactive";
+    $("super-count").textContent=String(active.filter(m=>m.role==="super_admin").length);
+    $("admin-count").textContent=String(active.filter(m=>m.role==="admin").length);
+    $("scanner-count").textContent=String(active.filter(m=>m.role==="scanner").length);
+}
+function renderStaff(){
+    const list=$("staff-list");list.replaceChildren();
+    if(!ready)return;
+    const q=$("search").value.trim().toLowerCase(),role=$("role-filter").value,status=$("status-filter").value;
+    const rows=members.filter(m=>[m.full_name,m.email,m.user_id].some(v=>String(v??"").toLowerCase().includes(q))&&(role==="all"||m.role===role)&&(status==="all"||statusName(m.is_active).toLowerCase()===status));
+    $("staff-count").textContent=rows.length+" of "+members.length+" members";
+    for(const m of rows){
+        const row=node("article","staff"),identity=node("div","identity");
+        identity.append(node("h3","",m.full_name+(m.user_id===userId?" (you)":"")),node("p","muted",m.email||"Email unavailable"),node("p","uid",m.user_id));
+        const roleNode=node("div");roleNode.append(node("span","pill"+(m.role==="super_admin"?" super-admin":""),roleName(m.role)));
+        const statusNode=node("div");statusNode.append(node("span","pill "+statusName(m.is_active).toLowerCase(),statusName(m.is_active)));
+        const action=node("div","staff-action");
+        if(canEdit(m)){
+            const b=node("button","","Edit access");b.type="button";b.disabled=busy||loading;b.addEventListener("click",()=>openEditor(m));action.append(b);
+        }else action.append(node("span","protected","Protected account"));
+        row.append(identity,roleNode,statusNode,action);list.append(row);
+    }
+    if(!rows.length)list.append(node("p","empty","No members match your filters."));
+}
+function renderActivity(){
+    const list=$("audit-list");list.replaceChildren();
+    if(!ready)return;
+    const rows=activity.slice(0,visibleActivity);
+    $("audit-count").textContent=rows.length+" of "+activity.length+" loaded";
+    for(const a of rows){
+        const row=node("article","audit"),when=node("small","",date(a.created_at)),detail=node("div");
+        detail.append(node("h3","",actions[a.action]||"Staff change"),node("p","",String(a.actor_name||"Unknown staff")+" → "+String(a.target_name||"Unknown member")));
+        const old=a.old_values,newer=a.new_values,changes=[];
+        if(newer){
+            if(!old){changes.push(roleName(newer.role)+" · "+statusName(newer.is_active));}
+            else{
+                if(old.full_name!==newer.full_name)changes.push("Name: "+old.full_name+" → "+newer.full_name);
+                if(old.role!==newer.role)changes.push("Role: "+roleName(old.role)+" → "+roleName(newer.role));
+                if(old.is_active!==newer.is_active)changes.push("Access: "+statusName(old.is_active)+" → "+statusName(newer.is_active));
+            }
+        }
+        if(changes.length)detail.append(node("p","changes",changes.join(" | ")));
+        row.append(when,detail);list.append(row);
+    }
+    if(!rows.length)list.append(node("p","empty","No staff changes recorded yet."));
+    $("more-activity").hidden=visibleActivity>=activity.length;
+}
+async function loadTeam(successMessage){
+    if(!userId||loading||busy||signingOut)return;
+    const g=++generation, id=userId;
+    loading=true;clearReport();syncControls();notice("Loading Core Team records…");
+    try{
+        const {data,error}=await supabaseClient.rpc("get_core_team_dashboard");
+        if(g!==generation||id!==userId)return;
+        if(error){if(denied(error)){showAccess("Access restricted","Only active Super Admins can manage the Core Team.");return;}throw error;}
+        if(!data||data.success!==true||data.current_user_id!==id||!Array.isArray(data.members)||!Array.isArray(data.recent_activity)||!data.members.some(m=>m.user_id===id&&m.role==="super_admin"&&m.is_active===true)){
+            showAccess("Access could not be verified","Your active Super Admin access could not be verified.",false,true);return;
+        }
+        members=data.members;activity=data.recent_activity;ready=true;loading=false;
+        $("access").hidden=true;$("app").hidden=false;$("report").hidden=false;
+        renderStats();renderStaff();renderActivity();
+        notice(successMessage||"Core Team loaded. Refresh to see the latest access changes.","success");
+    }catch{
+        if(g!==generation)return;
+        clearReport();
+        if($("app").hidden)showAccess("Unable to load Core Team","Check your connection and retry.",false,true);
+        else notice("Unable to load Core Team records. Refresh before making any changes.","error");
+    }finally{
+        if(g===generation){loading=false;syncControls();}
+    }
+}
+function updateEditor(resetConfirmation=true){
+    if(resetConfirmation)$("confirm-change").checked=false;
+    const role=$("member-role").value;
+    $("role-description").textContent=role==="admin"?"Admin: manages events, bookings, payments, and attendance.":"Scanner: verifies tickets and records entry.";
+    const preview=$("change-preview");preview.hidden=true;preview.textContent="";
+    if(mode==="edit"&&selected){
+        const changes=[];
+        if(selected.full_name!==$("member-name").value.trim())changes.push("Name: "+selected.full_name+" → "+$("member-name").value.trim());
+        if(selected.role!==role)changes.push("Role: "+roleName(selected.role)+" → "+roleName(role));
+        const active=$("member-status").value==="active";
+        if(selected.is_active!==active)changes.push(active?"Restore this member’s Along staff access.":"Remove this member’s Along staff access. Past records will be kept.");
+        if(changes.length){preview.hidden=false;preview.textContent=changes.join(" · ");}
+    }
+    formNotice("");syncControls();
+}
+function openEditor(m=null){
+    if(!ready||loading||busy||signingOut||!userId)return;
+    if(m&&!canEdit(m))return;
+    closeEditor();selected=m;mode=m?"edit":"add";
+    $("dialog-title").textContent=m?"Edit team member":"Add team member";
+    $("dialog-description").textContent=m?"Review the account and choose the required access. Changes are logged.":"First create and confirm the staff email account in Supabase Authentication → Users. Then copy that account’s exact User UID.";
+    $("uid-field").hidden=!!m;$("member-uid").required=!m;
+    $("status-field").hidden=!m;
+    $("account-details").hidden=!m;
+    $("account-details").textContent=m?(m.email||"Email unavailable")+" · "+m.user_id:"";
+    $("member-uid").value=m?m.user_id:"";
+    $("member-name").value=m?m.full_name:"";
+    $("member-role").value=m?m.role:"scanner";
+    $("member-status").value=m&&m.is_active===false?"inactive":"active";
+    $("confirmation-label").textContent=m?"I have reviewed this account and the selected access changes.":"I checked this UID in Supabase Authentication and confirm it is the intended staff account.";
+    $("save-member").textContent=m?"Save changes":"Add member";
+    updateEditor();$("member-dialog").showModal();
+}
+async function saveMember(e){
+    e.preventDefault();
+    if(!ready||busy||loading||signingOut||!userId||!$("member-dialog").open||!$("confirm-change").checked)return;
+    const id=(mode==="edit"&&selected?selected.user_id:$("member-uid").value.trim()).toLowerCase();
+    const name=$("member-name").value.trim(),role=$("member-role").value;
+    if(!uuidPattern.test(id)||!name||name.length>120||/[\u0000-\u001f\u007f-\u009f]/.test(name)||!["admin","scanner"].includes(role)){
+        formNotice("Enter a valid user ID, name and role.");return;
+    }
+    if(mode==="add"&&members.some(m=>m.user_id===id)){formNotice(resultMessages.already_member);return;}
+    if(mode==="edit"&&!canEdit(selected)){formNotice(resultMessages.protected_account);return;}
+    if(mode==="edit"&&!["active","inactive"].includes($("member-status").value)){formNotice("Choose a valid access status.");return;}
+    const editing=mode==="edit";
+    const args={p_user_id:id,p_full_name:name,p_role:role};
+    if(editing){args.p_is_active=$("member-status").value==="active";args.p_expected_revision=Number(selected.revision);}
+    const g=generation;
+    busy=true;syncControls();formNotice("");
+    try{
+        const {data,error}=await supabaseClient.rpc(editing?"update_core_team_member":"add_core_team_member",args);
+        if(g!==generation)return;
+        if(error){if(denied(error)){showAccess("Access restricted","Your active Super Admin access is required.");return;}throw error;}
+        if(data?.success===false){
+            busy=false;syncControls();
+            if(["stale_revision","member_not_found","already_member","protected_account"].includes(data.status)){
+                const msg=resultMessages[data.status];clearReport();notice(msg+" Use Refresh to continue.","warn");
+            }else{formNotice(resultMessages[data.status]||"The staff change was not accepted. Check the details.");$("confirm-change").checked=false;syncControls();}
+            return;
+        }
+        if(data?.success!==true||data.user_id!==id||!["added","unchanged","deactivated","reactivated","role_changed","profile_updated"].includes(data.status))throw new Error("Unconfirmed change");
+        busy=false;closeEditor();await loadTeam(data.status==="unchanged"?"No changes were required.":"Staff change saved and recorded.");
+    }catch{
+        if(g!==generation)return;
+        busy=false;clearReport();notice("The staff change could not be confirmed. Refresh to check the current record before trying again.","warn");
+    }finally{
+        if(g===generation){busy=false;syncControls();}
+    }
+}
+async function initialize(){
+    const authRun=++authEpoch;
+    try{
+        if(typeof supabaseClient==="undefined")throw new Error("Missing configuration");
+        const {data,error}=await supabaseClient.auth.getUser();
+        if(authRun!==authEpoch||signingOut)return;
+        if(error||!data?.user){showAccess("Sign in required","Sign in with your Super Admin account.",true);return;}
+        userId=data.user.id;
+        await loadTeam();
+    }catch{
+        if(authRun===authEpoch)showAccess("Unable to verify access","Check your connection and Supabase configuration.",false,true);
+    }
+}
+$("refresh").addEventListener("click",()=>loadTeam());
+$("retry").addEventListener("click",initialize);
+$("add-member").addEventListener("click",()=>openEditor());
+$("cancel-edit").addEventListener("click",()=>{if(!busy)closeEditor();});
+$("member-dialog").addEventListener("cancel",e=>{e.preventDefault();if(!busy)closeEditor();});
+$("member-form").addEventListener("submit",saveMember);
+$("confirm-change").addEventListener("change",syncControls);
+["member-uid","member-name"].forEach(id=>$(id).addEventListener("input",()=>updateEditor()));
+["member-role","member-status"].forEach(id=>$(id).addEventListener("change",()=>updateEditor()));
+$("search").addEventListener("input",renderStaff);
+["role-filter","status-filter"].forEach(id=>$(id).addEventListener("change",renderStaff));
+$("more-activity").addEventListener("click",()=>{visibleActivity+=10;renderActivity();});
+$("sign-out").addEventListener("click",async()=>{
+    if(signingOut||typeof supabaseClient==="undefined")return;
+    signingOut=true;authEpoch++;showAccess("Signing out…","Clearing staff information.");syncControls();
+    try{
+        const {error}=await supabaseClient.auth.signOut();
+        if(error)throw error;
+        showAccess("Signed out","Your Core Team information has been cleared.",true);
+    }catch{showAccess("Sign-out could not be confirmed","Retry signing out or return to the dashboard.",false,true);}
+    finally{signingOut=false;syncControls();}
+});
+if(typeof supabaseClient!=="undefined"){
+    supabaseClient.auth.onAuthStateChange((event,session)=>{
+        if(event==="SIGNED_OUT"){
+            authEpoch++;showAccess("Signed out","Sign in with your Super Admin account.",true);
+        }else if(userId&&session?.user?.id&&session.user.id!==userId){
+            authEpoch++;showAccess("Account changed","Verify your new account before loading staff records.",false,true);
+        }
+    });
+}
+initialize();
+</script>
+</body>
+</html>
