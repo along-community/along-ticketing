@@ -416,6 +416,17 @@ function renderCard(item) {
                 "Approval unavailable: review attendee records and event status."));
         }
     }
+
+    // TICKET MANAGEMENT — for confirmed bookings only.
+    if (item.status === "confirmed") {
+        const actions = el("div", "booking-actions");
+        actions.append(button("approve-button", "View Tickets", () => {
+            if (busy || loading || requiresRefresh || verificationItem !== null) return;
+            location.assign("ticket-preview.html?id=" + encodeURIComponent(item.id));
+        }));
+        card.append(actions);
+    }
+
     return card;
 }
 function renderRegistrations() {
