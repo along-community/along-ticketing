@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Along | Email Delivery</title>
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#090b16;--panel:#111526;--field:#0d0f1c;--line:#282c3b;--text:#f4f6ff;--muted:#aab6d2;--cyan:#3bfafe;--green:#51dc85;--amber:#ffc660;--red:#ff8491}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
+a{color:var(--cyan);text-decoration:none}
+button,input,select{font:inherit}
+button,.link-button{border:1px solid var(--line);border-radius:10px;background:#191d2e;color:var(--text);cursor:pointer;padding:12px 15px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+button:hover:not(:disabled),.link-button:hover{border-color:var(--cyan)}
+button.primary{background:var(--cyan);color:#07131c;border-color:var(--cyan)}
+button:disabled{opacity:.42;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.nav{max-width:1290px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:32px;font-weight:900;letter-spacing:-1.7px;color:var(--text);line-height:1}
+.brand span{color:var(--cyan)}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:13px}
+main{max-width:1290px;margin:0 auto;padding:32px 24px 46px}
+.header{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:1.7px;font-weight:800;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(36px,5vw,60px);font-weight:850;letter-spacing:-2px;line-height:1.1;margin:0 0 10px}
+h1 span{color:var(--cyan)}
+h2{font-size:20px;line-height:1.25;margin:0 0 4px;letter-spacing:-.3px}
+p{margin:0}
+.muted,.subtitle{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}
+.notice{padding:13px 15px;border:1px solid var(--line);background:var(--panel);border-radius:11px;font-size:13px;overflow-wrap:anywhere}
+.notice.success{background:#112c23;color:#abffd0;border-color:#285440}
+.notice.warn{background:#30271b;color:#ffdc8f;border-color:#62512f}
+.notice.error{background:#351e27;color:#ffb2bb;border-color:#63303d}
+.mode-card{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.mode-label{display:flex;align-items:center;gap:10px;margin:0 0 5px;font-size:17px;font-weight:800}
+.pill{display:inline-flex;align-items:center;justify-content:center;max-width:100%;border-radius:999px;background:#272b3e;color:#d1d8eb;font-size:11px;font-weight:750;padding:5px 9px;white-space:normal}
+.good{background:#173b2b;color:var(--green)}
+.progress{background:#10383f;color:var(--cyan)}
+.warn{color:var(--amber)}
+.pill.warn{background:#3f311b;color:var(--amber)}
+.bad{background:#432532;color:var(--red)}
+.filters{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.7fr auto;align-items:end;gap:12px}
+.field{min-width:0;display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--muted)}
+.field input,.field select{min-width:0;width:100%;padding:12px;border-radius:10px;background:var(--field);color:var(--text);border:1px solid var(--line);height:44px;font-size:13px}
+.field input::placeholder{color:#76819c}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
+.stat p{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:32px;letter-spacing:-1px;line-height:1.3;margin:8px 0 4px;overflow-wrap:anywhere}
+.stat small{font-size:11px;color:var(--muted);display:block}
+.cyan{color:var(--cyan)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}
+.head-row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.table-panel{padding:0;overflow:hidden}
+.table-header{padding:22px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:950px;font-size:13px}
+th{font-size:10px;letter-spacing:.5px;text-transform:uppercase;text-align:left;color:var(--muted);background:#0f1221;padding:13px 15px;border-top:1px solid var(--line);white-space:nowrap}
+td{padding:16px 15px;border-top:1px solid var(--line);vertical-align:top;max-width:245px;overflow-wrap:anywhere}
+td strong{font-size:13px;display:block;font-weight:700;line-height:1.35;margin-bottom:5px}
+.detail{font-size:11px;display:block;line-height:1.55;color:var(--muted);margin-top:3px}
+td .link-button{margin-top:6px;font-size:11px;padding:8px 10px}
+.footer-row{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);gap:12px}
+.pager{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.empty{text-align:center;color:var(--muted);padding:45px 20px}
+.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+@media(max-width:1020px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters button{grid-column:span 2}}
+@media(max-width:600px){main{padding:22px 14px 35px}.nav{padding:13px 14px;align-items:flex-start}.nav-links{gap:10px;justify-content:flex-end}.brand{font-size:28px}.header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.panel{padding:16px;border-radius:14px}.table-panel{padding:0}.filters{grid-template-columns:1fr}.filters button{grid-column:auto}.mode-card{align-items:flex-start;flex-direction:column}.footer-row{flex-wrap:wrap}.table-header{padding:16px}.stat strong{font-size:27px}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav"><a class="brand" href="index.html">along<span>.</span></a><div class="nav-links"><a href="admin.html">Dashboard</a><a href="manage-registrations.html">Registrations</a><button type="button" id="logout" hidden>Sign out</button></div></nav></header>
+<main>
+<section id="access-panel" class="panel" aria-live="polite"><h2 id="access-title">Verifying access…</h2><p class="muted" id="access-message">Checking your admin account.</p><div class="pager" style="margin-top:14px"><a href="admin-login.html" class="link-button" id="login" hidden>Sign in</a><button type="button" id="retry-access" hidden>Retry</button></div></section>
+<div id="app" hidden>
+ <header class="header"><div><p class="eyebrow">Ticket Management</p><h1>Email Delivery<span>.</span></h1><p class="subtitle">Monitor ticket email jobs and identify bookings that need attention.</p></div><button type="button" id="refresh">↻ Refresh</button></header>
+ <div class="notice" id="message" role="status" aria-live="polite">Loading…</div>
+ <section class="panel">
+   <form id="filters" class="filters">
+    <div class="field"><label for="event-select">Event</label><select id="event-select"><option value="">All events</option></select></div>
+    <div class="field"><label for="kind-filter">Delivery type</label><select id="kind-filter"><option value="live">Live delivery</option><option value="all">All records</option><option value="initial">Initial emails</option><option value="resend">Resends</option><option value="test">Test emails</option><option value="not_queued">No live job</option><option value="other">Other</option></select></div>
+    <div class="field"><label for="status-filter">Status</label><select id="status-filter"><option value="all">All statuses</option><option value="sent">Sent</option><option value="queued">Queued</option><option value="preparing">Preparing</option><option value="sending">Sending</option><option value="failed">Failed</option><option value="needs_review">Needs review</option><option value="not_queued">Not queued</option><option value="other">Other</option></select></div>
+    <div class="field"><label for="search">Search</label><input id="search" type="search" maxlength="100" autocomplete="off" placeholder="Name, email or booking ID"></div>
+    <button id="apply" class="primary" type="submit">Apply filters</button>
+   </form>
+ </section>
+ <div id="report" hidden>
+ <section class="panel mode-card"><div><div class="mode-label">Delivery mode <span id="mode" class="pill">—</span></div><p class="muted" id="mode-note"></p></div><div><p class="muted">Last loaded</p><strong id="updated">—</strong></div></section>
+ <section class="stats" aria-label="Email delivery summary">
+  <div class="stat"><p>Sent</p><strong id="sent" class="green">—</strong><small>Send recorded</small></div>
+  <div class="stat"><p>Queued</p><strong id="queued" class="cyan">—</strong><small>Waiting for worker</small></div>
+  <div class="stat"><p>Processing</p><strong id="processing" class="cyan">—</strong><small>Preparing or sending</small></div>
+  <div class="stat"><p>Failed</p><strong id="failed" class="red">—</strong><small>Investigate</small></div>
+  <div class="stat"><p>Needs review</p><strong id="needs-review" class="amber">—</strong><small>Uncertain send outcome</small></div>
+  <div class="stat"><p>Not queued</p><strong id="not-queued" class="amber">—</strong><small>No live delivery job</small></div>
+ </section>
+ <div id="review-warning" class="notice warn" hidden></div>
+ <section class="panel table-panel">
+  <div class="table-header"><div class="head-row"><div><h2>Delivery records</h2><p id="scope-summary" class="muted">—</p></div><p id="results-count" class="muted">—</p></div></div>
+  <div class="table-wrap" id="table-wrap"><table>
+   <thead><tr><th>Booking / recipient</th><th>Event</th><th>Delivery status</th><th>Attempts</th><th>Timing</th><th>Notes</th><th>Booking</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table></div>
+  <div id="empty" class="empty" hidden>No records match the selected filters.</div>
+  <div class="footer-row"><p class="muted">Recorded sent status does not guarantee inbox receipt.</p><div class="pager"><button type="button" id="previous">Previous</button><span class="muted" id="page">Page 1</span><button type="button" id="next">Next</button></div></div>
+ </section>
+ <p class="footer">Along Community · Core Team Portal</p>
+ </div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const LABELS={queued:"Queued",preparing:"Preparing",sending:"Sending",sent:"Sent",failed:"Failed",needs_review:"Needs review",not_queued:"Not queued",other:"Other"};
+const KINDS={initial:"Initial email",resend:"Resend",test:"Test email",not_queued:"No live job",other:"Other"};
+const STATUSES=Object.keys(LABELS);
+const PAGE_SIZE=50;
+let userId=null,authorized=false,busy=false,generation=0,report=null;
+let filters={event:"",kind:"live",status:"all",search:"",offset:0};
+const stateText=v=>String(v??"—").replaceAll("_"," ");
+const n=v=>Number(v).toLocaleString("en-IN");
+const integer=v=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0;
+const strOrNull=v=>v===null||typeof v==="string";
+const dt=v=>{if(!v)return "—";const d=new Date(v);return Number.isNaN(d.getTime())?"—":d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"})+" IST";};
+function el(tag,cls,value){const a=document.createElement(tag);if(cls)a.className=cls;if(value!==undefined)a.textContent=String(value??"—");return a;}
+function notice(s,type=""){$("message").textContent=s;$("message").className="notice"+(type?" "+type:"");}
+function sync(){
+ const disabled=busy||!authorized;
+ ["event-select","kind-filter","status-filter","search","apply","refresh"].forEach(id=>$(id).disabled=disabled);
+ $("previous").disabled=disabled||!report||filters.offset===0;
+ $("next").disabled=disabled||!report||filters.offset+PAGE_SIZE>=report.filtered_count;
+ $("logout").disabled=busy;
+}
+function clearReport(){
+ report=null;$("report").hidden=true;$("rows").replaceChildren();$("review-warning").hidden=true;$("review-warning").textContent="";
+ ["sent","queued","processing","failed","needs-review","not-queued","mode","updated","mode-note","scope-summary","results-count","page"].forEach(id=>$(id).textContent="—");
+ sync();
+}
+function lock(title,detail,{login=false,retry=false,logout=false}={}){
+ generation++;userId=null;authorized=false;busy=false;clearReport();
+ $("app").hidden=true;$("access-panel").hidden=false;$("access-title").textContent=title;$("access-message").textContent=detail;
+ $("login").hidden=!login;$("retry-access").hidden=!retry;$("logout").hidden=!logout;
+ $("search").value="";$("event-select").replaceChildren(new Option("All events",""));
+ filters={event:"",kind:"live",status:"all",search:"",offset:0};$("kind-filter").value="live";$("status-filter").value="all";
+ sync();
+}
+const denied=e=>e&&(e.code==="42501"||e.code==="PGRST301"||e.status===401||e.status===403);
+function rowOkay(r){
+ return !!r&&UUID.test(r.booking_id)&&UUID.test(r.event_id)&&
+   (r.job_id===null||UUID.test(r.job_id))&&
+   typeof r.event_title==="string"&&strOrNull(r.booking_contact)&&strOrNull(r.recipient_email)&&
+   integer(r.attendee_count)&&r.attendee_count>=1&&r.attendee_count<=100&&typeof r.booking_status==="string"&&
+   Object.hasOwn(KINDS,r.job_kind)&&Object.hasOwn(LABELS,r.delivery_status)&&
+   (r.attempt_count===null||integer(r.attempt_count))&&typeof r.delivery_note==="string"&&
+   ["created_at","updated_at","sent_at","next_attempt_at"].every(k=>strOrNull(r[k]))&&
+   (r.job_kind==="not_queued" ? r.job_id===null&&r.delivery_status==="not_queued"&&r.attempt_count===null : r.job_id!==null&&integer(r.attempt_count));
+}
+function okay(d,f){
+ const s=d?.summary;
+ return d?.success===true&&d.current_user_id===userId&&typeof d.delivery_mode==="string"&&
+   d.event_id===(f.event||null)&&d.kind===f.kind&&d.status_filter===f.status&&d.offset===f.offset&&d.limit===PAGE_SIZE&&
+   typeof d.loaded_at==="string"&&s&&integer(s.records)&&STATUSES.every(k=>integer(s[k]))&&STATUSES.reduce((a,k)=>a+s[k],0)===s.records&&
+   integer(d.filtered_count)&&d.filtered_count<=s.records&&Array.isArray(d.events)&&
+   d.events.every(e=>e&&UUID.test(e.id)&&typeof e.title==="string"&&strOrNull(e.event_date))&&
+   Array.isArray(d.rows)&&d.rows.length===Math.min(PAGE_SIZE,Math.max(0,d.filtered_count-f.offset))&&
+   d.rows.every(r=>rowOkay(r)&&(!f.event||r.event_id===f.event)&&(f.status==="all"||r.delivery_status===f.status)&&
+     (f.kind==="all"||(f.kind==="live"?["initial","resend","not_queued"].includes(r.job_kind):r.job_kind===f.kind)))&&
+   new Set(d.rows.map(r=>r.job_id||"missing:"+r.booking_id)).size===d.rows.length;
+}
+function statusColor(status){return status==="sent"?"good":status==="failed"?"bad":["needs_review","not_queued","other"].includes(status)?"warn":"progress";}
+function cell(tr,label,...children){const td=el("td");td.dataset.label=label;td.append(...children);tr.append(td);}
+function renderRows(d){
+ const body=$("rows");body.replaceChildren();
+ for(const r of d.rows){
+  const tr=el("tr");
+  cell(tr,"Booking / recipient",el("strong","",r.booking_contact||"Unknown contact"),el("span","detail",r.recipient_email||"No email recorded"),el("span","detail",r.booking_id));
+  cell(tr,"Event",el("strong","",r.event_title),el("span","detail",r.attendee_count+" "+(r.attendee_count===1?"attendee":"attendees")),el("span","detail","Booking: "+stateText(r.booking_status)));
+  cell(tr,"Delivery status",el("span","pill "+statusColor(r.delivery_status),LABELS[r.delivery_status]),el("span","detail",KINDS[r.job_kind]));
+  cell(tr,"Attempts",el("strong","",r.attempt_count===null?"—":n(r.attempt_count)),el("span","detail",r.attempt_count===null?"No job":"Worker attempts"));
+  const timing=[el("span","detail","Created: "+dt(r.created_at))];
+  if(r.sent_at)timing.push(el("span","detail","Sent: "+dt(r.sent_at)));
+  else if(r.delivery_status==="queued"&&r.next_attempt_at)timing.push(el("span","detail","Next eligible: "+dt(r.next_attempt_at)));
+  else if(r.updated_at)timing.push(el("span","detail","Updated: "+dt(r.updated_at)));
+  cell(tr,"Timing",...timing);
+  cell(tr,"Notes",el("span","detail",r.delivery_note),...(r.job_id?[el("span","detail","Job: "+r.job_id)]:[]));
+  const link=el("a","link-button","Manage booking");link.href="manage-registrations.html?id="+encodeURIComponent(r.event_id);
+  cell(tr,"Booking",link);body.append(tr);
+ }
+ $("empty").hidden=d.rows.length>0;$("table-wrap").hidden=d.rows.length===0;
+ $("results-count").textContent=d.filtered_count?n(d.offset+1)+"–"+n(d.offset+d.rows.length)+" of "+n(d.filtered_count):"No matches";
+ $("page").textContent="Page "+n(Math.floor(d.offset/PAGE_SIZE)+1)+" of "+n(Math.max(1,Math.ceil(d.filtered_count/PAGE_SIZE)));
+}
+function render(d){
+ $("kind-filter").value=filters.kind;$("status-filter").value=filters.status;$("search").value=filters.search;
+ $("event-select").replaceChildren(new Option("All events",""));
+ d.events.forEach(e=>$("event-select").add(new Option(e.title+" · "+dt(e.event_date),e.id)));
+ $("event-select").value=filters.event;
+ const s=d.summary;
+ for(const [id,value] of [["sent",s.sent],["queued",s.queued],["processing",s.preparing+s.sending],["failed",s.failed],["needs-review",s.needs_review],["not-queued",s.not_queued]])$(id).textContent=n(value);
+ $("mode").textContent=d.delivery_mode==="live"?"Live":d.delivery_mode==="test"?"Test":"Paused / other";
+ $("mode").className="pill "+(d.delivery_mode==="live"?"good":"warn");
+ $("mode-note").textContent=d.delivery_mode==="live"?"Eligible real ticket jobs may be processed by the automatic worker.":d.delivery_mode==="test"?"Only eligible test messages may be processed. Live jobs wait.":"Automatic live delivery is not indicated as enabled.";
+ $("updated").textContent=dt(d.loaded_at);
+ $("scope-summary").textContent=n(s.records)+" records in selected event and delivery type"+(s.other?" · "+n(s.other)+" other":"");
+ const notes=[];
+ if(s.needs_review)notes.push(n(s.needs_review)+" uncertain send(s): check the official sent mailbox before resending.");
+ if(s.not_queued)notes.push(n(s.not_queued)+" confirmed booking(s) without a live delivery job. Older and test-mode bookings can appear here.");
+ if(s.other)notes.push(n(s.other)+" record(s) have an unrecognized status.");
+ $("review-warning").hidden=!notes.length;$("review-warning").textContent=notes.join(" ");
+ renderRows(d);$("report").hidden=false;sync();
+}
+async function fetchPage(f,{adjusted=false}={}){
+ if(!authorized||busy||!userId)return;
+ const g=++generation;filters={...f};busy=true;clearReport();sync();notice("Loading delivery records…");
+ try{
+  const {data,error}=await supabaseClient.rpc("get_email_delivery_dashboard",{
+    p_event_id:f.event||null,p_kind:f.kind,p_status:f.status,p_search:f.search,p_offset:f.offset,p_limit:PAGE_SIZE
+  });
+  if(g!==generation)return;
+  if(error){if(denied(error)){lock("Access restricted","Only active event admins and Super Admins can view delivery records.",{logout:true});return;}throw error;}
+  if(!okay(data,f))throw Error("Incomplete report");
+  if(f.offset>0&&f.offset>=data.filtered_count&&!adjusted){
+    busy=false;await fetchPage({...f,offset:Math.max(0,Math.floor(Math.max(0,data.filtered_count-1)/PAGE_SIZE)*PAGE_SIZE)},{adjusted:true});return;
+  }
+  filters={...f};report=data;render(data);
+  notice("Delivery records loaded. Refresh for newer email activity.","success");
+ }catch{
+  if(g!==generation)return;
+  clearReport();notice("Unable to load a complete delivery report. Check access and refresh.","error");
+ }finally{if(g===generation){busy=false;sync();}}
+}
+async function authorize(){
+ lock("Verifying access…","Checking your admin account.");
+ const g=generation;busy=true;sync();
+ try{
+  if(typeof supabaseClient==="undefined")throw Error("Missing configuration");
+  const {data,error}=await supabaseClient.auth.getUser();
+  if(g!==generation)return;
+  if(error||!data?.user){lock("Sign in required","Sign in with an authorized Along admin account.",{login:true,retry:true});return;}
+  userId=data.user.id;authorized=true;busy=false;
+  $("access-panel").hidden=true;$("app").hidden=false;$("logout").hidden=false;
+  await fetchPage(filters);
+ }catch{if(g===generation)lock("Unable to verify access","Check your connection and try again.",{retry:true});}
+ finally{if(g===generation){busy=false;sync();}}
+}
+$("filters").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!authorized||busy)return;
+ const kind=$("kind-filter").value,status=$("status-filter").value;
+ if(!["all","live",...Object.keys(KINDS)].includes(kind)||!["all",...STATUSES].includes(status))return;
+ fetchPage({event:$("event-select").value,kind,status,search:$("search").value.trim().slice(0,100),offset:0});
+});
+$("refresh").addEventListener("click",()=>fetchPage(filters));
+$("previous").addEventListener("click",()=>{if(report&&filters.offset>0)fetchPage({...filters,offset:Math.max(0,filters.offset-PAGE_SIZE)});});
+$("next").addEventListener("click",()=>{if(report&&filters.offset+PAGE_SIZE<report.filtered_count)fetchPage({...filters,offset:filters.offset+PAGE_SIZE});});
+$("retry-access").addEventListener("click",authorize);
+$("logout").addEventListener("click",async()=>{
+ if(busy||typeof supabaseClient==="undefined")return;
+ lock("Signing out…","Clearing delivery records from this page.");busy=true;sync();
+ try{const {error}=await supabaseClient.auth.signOut();if(error)throw error;lock("Signed out","Sign in again to view delivery records.",{login:true});}
+ catch{lock("Sign-out could not be confirmed","Try signing out again from this page or return to the dashboard.",{retry:true,logout:true});}
+});
+if(typeof supabaseClient!=="undefined"){
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT")lock("Signed out","Sign in again to view delivery records.",{login:true});
+  else if(userId&&session?.user?.id&&session.user.id!==userId)lock("Account changed","Verify the new account to view delivery records.",{retry:true});
+ });
+}
+authorize();
+</script>
+</body>
+</html>
