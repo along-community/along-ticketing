@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070914">
+<title>Along | Attendance Reports</title>
+<style>
+:root{color-scheme:dark;--bg:#070914;--surface:#101326;--surface2:#15192c;--line:#252a40;--accent:#3bfafe;--text:#f4f6fc;--muted:#a6afc8;--green:#4ade80;--yellow:#fbbf24;--red:#ff747c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,p{margin:0}
+a{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:11px 15px;font-weight:650;min-height:44px}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:disabled{cursor:not-allowed;opacity:.45}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.primary{color:#071218;background:var(--accent);border-color:var(--accent)}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.nav{max-width:1280px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{font-size:34px;color:var(--text);font-weight:800;letter-spacing:-2px;line-height:1}
+.logo span,h1 span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px}
+.nav-links button{font-size:12px;min-height:38px}
+main{max-width:1280px;margin:auto;padding:34px 24px 48px}
+h1{font-size:clamp(35px,5vw,62px);letter-spacing:-2px;line-height:1.08}
+h2{font-size:20px;letter-spacing:-.3px}
+.eyebrow{color:var(--accent);font-weight:750;letter-spacing:1.7px;font-size:11px;margin-bottom:9px}
+.subtitle,.muted{color:var(--muted);font-size:13px}
+.subtitle{margin-top:10px}
+.title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.auth{max-width:480px;margin:40px auto}
+.auth .button-link{display:inline-block;border:1px solid var(--line);border-radius:10px;margin-top:18px;padding:12px 15px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{color:var(--muted);font-size:12px;font-weight:600}
+input,select{min-width:0;width:100%;background:#090c1a;color:var(--text);padding:11px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line)}
+.event-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.event-title{font-size:17px;font-weight:750;overflow-wrap:anywhere}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;background:#262c40;color:#c0c8df;white-space:nowrap}
+.pill.green{background:#14372b;color:var(--green)}
+.pill.yellow{background:#3a3020;color:var(--yellow)}
+.pill.red{background:#40252e;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}
+.stat p{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:clamp(25px,4vw,39px);font-weight:750;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin-top:6px;overflow-wrap:anywhere}
+.stat.entered strong{color:var(--green)}
+.stat.remaining strong,.stat.rate strong{color:var(--accent)}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.bar{height:12px;border-radius:30px;background:#2b3045;overflow:hidden;margin-top:20px}
+.bar>div{height:100%;background:var(--green);width:0%;transition:width .3s}
+.progress-label{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--muted);font-size:12px}
+.source-list{display:grid;gap:13px;margin-top:12px}
+.source-item{display:grid;grid-template-columns:105px minmax(0,1fr) auto;align-items:center;gap:12px;color:var(--muted);font-size:12px}
+.source-item strong{color:var(--text);font-size:15px;font-variant-numeric:tabular-nums}
+.source-bar{height:8px;background:#2b3045;border-radius:30px;overflow:hidden}
+.source-bar div{background:var(--accent);height:100%;width:0%}
+.source-item.individual .source-bar div{background:#9b9de9}
+.source-item.unknown .source-bar div{background:var(--yellow)}
+.notice{border:1px solid #34405c;border-radius:11px;background:#192239;color:#d6e3f6;font-size:13px;line-height:1.5;padding:12px 14px;margin:0 0 16px;overflow-wrap:anywhere}
+.notice[data-kind=error]{background:#2e1e29;color:#ffc1c5;border-color:#63343e}
+.notice[data-kind=warn]{background:#2b241d;color:#ffdd90;border-color:#654a26}
+.notice[data-kind=success]{background:#112c24;color:#a5f3c4;border-color:#23583f}
+.filters{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:10px;margin:15px 0}
+.table-card{padding:22px 0 0}
+.table-head{padding:0 22px}
+.table-wrap{overflow-x:auto;max-width:100%;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;text-align:left;min-width:890px}
+th,td{padding:14px 16px;vertical-align:top}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.35px;font-weight:650;background:#0b0e1c;white-space:nowrap}
+td{border-top:1px solid var(--line);font-size:13px;overflow-wrap:anywhere;max-width:235px}
+td:first-child,th:first-child{padding-left:22px}
+td:last-child,th:last-child{padding-right:22px}
+.person-name{font-weight:750;font-size:14px;display:block}
+.detail{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.table-footer{padding:15px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pager{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pager button{min-height:38px;padding:8px 13px;font-size:12px}
+.empty{text-align:center;padding:36px 20px;color:var(--muted)}
+.empty strong{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.footnote{margin-top:16px;line-height:1.6;color:var(--muted);font-size:12px}
+@media(max-width:850px){.filters{grid-template-columns:1fr 1fr}.overview{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:16px}}
+@media(max-width:620px){main{padding:24px 14px}.nav{padding:12px 14px}.card{padding:17px}.stats{gap:9px}.stat p{font-size:11px}.stat strong{font-size:29px}.filters{grid-template-columns:1fr}.table-card{padding:18px 0 0}.table-head{padding:0 16px}.table-wrap{overflow:visible;border-top:0;padding:0 12px}table{min-width:0;display:block}thead{display:none}tbody{display:grid;gap:10px}tr{display:grid;gap:8px;background:#0b0e1c;border:1px solid var(--line);border-radius:11px;padding:14px}td{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:start;max-width:none;border:0;padding:0!important;gap:10px}td:before{content:attr(data-label);color:var(--muted);font-size:11px;line-height:1.6}td:first-child{padding-bottom:9px!important;border-bottom:1px solid var(--line)}.table-footer{padding:16px}.title-row{align-items:flex-start}.nav-links{gap:12px}.source-item{grid-template-columns:95px minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Admin navigation">
+<a href="index.html" class="logo">along<span>.</span></a>
+<div class="nav-links"><a href="admin.html">Dashboard</a><a href="scanner.html">QR Scanner</a><button id="logout" hidden type="button">Sign out</button></div>
+</nav></header>
+<main>
+<section id="access-panel" class="card auth" aria-labelledby="access-title">
+<div class="eyebrow">ALONG CORE TEAM</div>
+<h2 id="access-title">Attendance reports</h2>
+<p id="access-message" class="subtitle" role="status" aria-live="polite">Verifying admin access…</p>
+<a id="login" href="admin-login.html" class="button-link" hidden>Admin sign in</a>
+<button id="retry-access" type="button" hidden>Retry</button>
+</section>
+<section id="app" hidden aria-labelledby="title">
+<div class="title-row"><div><div class="eyebrow">EVENT ATTENDANCE</div><h1 id="title">Attendance Reports<span>.</span></h1><p class="subtitle">Confirmed attendees, entry records and scan sources by event.</p></div><button id="refresh" type="button">↻ Refresh</button></div>
+<div id="message" role="status" aria-live="polite" class="notice" hidden></div>
+<section class="card" aria-label="Select event">
+<div class="field"><label for="event-select">Event</label><select id="event-select"><option value="">Select an event</option></select></div>
+<div class="event-row"><div><p id="event-title" class="event-title">No event selected</p><p id="event-detail" class="muted"></p></div><span id="entry-status" class="pill" hidden>Entry closed</span></div>
+</section>
+<section id="report" hidden>
+<div class="stats" aria-label="Attendance statistics">
+<div class="stat"><p>Confirmed attendees</p><strong id="confirmed">—</strong></div>
+<div class="stat entered"><p>Checked in</p><strong id="entered">—</strong></div>
+<div class="stat remaining"><p>Not checked in</p><strong id="remaining">—</strong></div>
+<div class="stat rate"><p>Attendance rate</p><strong id="rate">—</strong></div>
+</div>
+<div class="overview">
+<section class="card">
+<div class="section-head"><h2>Attendance progress</h2><span id="booking-count" class="muted"></span></div>
+<p id="progress-text" class="muted"></p>
+<div id="progress-track" class="bar" role="progressbar" aria-label="Confirmed attendee check-in rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+<div class="progress-label"><span id="progress-entered"></span><span id="progress-remaining"></span></div>
+</section>
+<section class="card">
+<div class="section-head"><h2>QR scan sources</h2><span class="muted">People checked in</span></div>
+<div class="source-list">
+<div class="source-item"><span>Group QR</span><div class="source-bar"><div id="group-bar"></div></div><strong id="group-count">0</strong></div>
+<div class="source-item individual"><span>Individual QR</span><div class="source-bar"><div id="individual-bar"></div></div><strong id="individual-count">0</strong></div>
+<div id="unknown-source" class="source-item unknown" hidden><span>Unknown source</span><div class="source-bar"><div id="unknown-bar"></div></div><strong id="unknown-count">0</strong></div>
+</div>
+</section>
+</div>
+<p id="data-warning" class="notice" data-kind="warn" role="status" hidden></p>
+<section class="card table-card" aria-labelledby="records-title">
+<div class="table-head">
+<div class="section-head"><div><h2 id="records-title">Attendee records</h2><p id="snapshot-time" class="muted"></p></div><button id="export" class="primary" type="button" disabled>↓ Export CSV</button></div>
+<div class="filters">
+<div class="field"><label for="search">Search</label><input id="search" type="search" placeholder="Name, booking ID, ticket or staff…" autocomplete="off"></div>
+<div class="field"><label for="attendance-filter">Attendance</label><select id="attendance-filter"><option value="all">All attendees</option><option value="checked_in">Checked in</option><option value="not_checked_in">Not checked in</option></select></div>
+<div class="field"><label for="booking-filter">Booking type</label><select id="booking-filter"><option value="all">All bookings</option><option value="individual">Individual</option><option value="group">Group</option></select></div>
+<div class="field"><label for="source-filter">Scan source</label><select id="source-filter"><option value="all">All sources</option><option value="individual">Individual QR</option><option value="group">Group QR</option><option value="unknown">Unknown</option><option value="none">Not scanned</option></select></div>
+</div>
+</div>
+<div class="table-wrap" id="table-wrap">
+<table aria-label="Confirmed attendee attendance records">
+<thead><tr><th>Attendee</th><th>Booking</th><th>Individual ticket</th><th>Attendance</th><th>Check-in (IST)</th><th>Scanned by</th><th>QR source</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div id="empty" class="empty" hidden><strong>No matching attendees</strong><p>Change the filters or select another event.</p></div>
+<div class="table-footer"><p id="results-count" class="muted"></p><div class="pager"><button id="previous" type="button">‹ Previous</button><span id="page" class="muted"></span><button id="next" type="button">Next ›</button></div></div>
+</section>
+<p class="footnote">The report covers confirmed bookings only. “Not checked in” does not necessarily mean absent before an event has ended. CSV exports include the filtered records from the loaded report snapshot, not QR secrets.</p>
+</section>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const PAGE_SIZE=25, REQUEST_SIZE=250;
+const n=value=>Number(value).toLocaleString("en-IN");
+const validCount=value=>typeof value==="number"&&Number.isSafeInteger(value)&&value>=0;
+const statusLabel=value=>value==="checked_in"?"Checked in":"Not checked in";
+const bookingLabel=value=>value==="group"?"Group":"Individual";
+const sourceLabel=value=>value==="group"?"Group QR":value==="individual"?"Individual QR":value==="unknown"?"Unknown":"—";
+function time(value){
+    if(!value)return "—";
+    const d=new Date(value);
+    return Number.isFinite(d.getTime())?d.toLocaleString("en-IN",{
+        timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",
+        hour:"numeric",minute:"2-digit",second:"2-digit"
+    }):"—";
+}
+function text(id,value){$(id).textContent=value??"";}
+function show(id,on){$(id).hidden=!on;}
+function message(value="",kind="info"){
+    text("message",value);$("message").dataset.kind=kind;show("message",Boolean(value));
+}
+function el(tag,cls,value){
+    const x=document.createElement(tag);
+    if(cls)x.className=cls;
+    if(value!==undefined)x.textContent=value;
+    return x;
+}
+let client, userId=null, events=[], eventId="", rows=[], report=null, loadedAt=null;
+let busy=false, authorized=false, generation=0, page=1;
+const keys=["confirmed_bookings","confirmed_attendees","checked_in_attendees","remaining_attendees",
+"group_qr_entries","individual_qr_entries","unknown_qr_entries","missing_attendee_records",
+"extra_attendee_records","missing_tickets","unmatched_checkins"];
+function disableControls(){
+    $("refresh").disabled=busy||!authorized;
+    $("event-select").disabled=busy||!authorized;
+    $("logout").disabled=busy;
+    ["search","attendance-filter","booking-filter","source-filter"].forEach(id=>{$(id).disabled=busy||!report;});
+    $("export").disabled=busy||!report||!filtered().length;
+    $("previous").disabled=busy||page<=1||!report;
+    $("next").disabled=busy||!report||page*PAGE_SIZE>=filtered().length;
+}
+function clearReport(){
+    rows=[];report=null;loadedAt=null;page=1;
+    $("rows").replaceChildren();text("snapshot-time","");text("results-count","");
+    text("data-warning","");show("data-warning",false);
+    text("confirmed","—");text("entered","—");text("remaining","—");text("rate","—");
+    text("progress-text","");text("progress-entered","");text("progress-remaining","");text("booking-count","");
+    $("progress-fill").style.width="0%";$("progress-track").setAttribute("aria-valuenow","0");
+    ["group","individual","unknown"].forEach(k=>{text(k+"-count","0");$(k+"-bar").style.width="0%";});
+    show("report",false);show("entry-status",false);disableControls();
+}
+function lock(value,{login=true,retry=false,logout=false}={}){
+    generation++;authorized=false;busy=false;userId=null;events=[];eventId="";
+    clearReport();
+    $("event-select").replaceChildren(new Option("Select an event",""));
+    text("event-title","No event selected");text("event-detail","");message();
+    show("app",false);show("access-panel",true);
+    text("access-message",value);show("login",login);show("retry-access",retry);show("logout",logout);
+    disableControls();
+}
+function denied(error){
+    if(error?.code==="42501"||error?.code==="PGRST301"||error?.status===401){
+        lock("Attendance reports are restricted to admins. Sign in with an admin account.",{logout:true});
+        return true;
+    }
+    return false;
+}
+async function rpc(name,args){
+    const result=await client.rpc(name,args);
+    if(result.error)throw result.error;
+    if(!result.data||typeof result.data!=="object")throw Error("Invalid response");
+    return result.data;
+}
+function eventListOkay(data){
+    return data.success===true&&Array.isArray(data.events)&&data.events.every(e=>e&&UUID.test(e.event_id)&&
+        typeof e.title==="string"&&typeof e.event_status==="string");
+}
+function showEvent(){
+    const e=events.find(x=>x.event_id===eventId);
+    text("event-title",e?.title||"No event selected");
+    text("event-detail",e?[e.venue,time(e.event_date),e.event_status].filter(Boolean).join(" · "):"");
+}
+function populateEvents(preferred=""){
+    const select=$("event-select");
+    select.replaceChildren(new Option("Select an event",""));
+    events.forEach(e=>select.add(new Option(e.title+" — "+time(e.event_date),e.event_id)));
+    eventId=events.some(e=>e.event_id===preferred)?preferred:events.length===1?events[0].event_id:"";
+    select.value=eventId;showEvent();
+}
+async function authorize(){
+    if(busy)return;
+    lock("Verifying admin access…",{login:false});
+    const g=generation;busy=true;disableControls();
+    try{
+        const {data,error}=await client.auth.getUser();
+        if(g!==generation)return;
+        if(error||!data?.user){
+            lock("Sign in with your Along admin account.",{retry:true});return;
+        }
+        const info=await rpc("get_attendance_report_events");
+        if(g!==generation)return;
+        if(!eventListOkay(info))throw Error("Invalid event list");
+        userId=data.user.id;authorized=true;events=info.events;
+        show("access-panel",false);show("app",true);show("logout",true);
+        populateEvents(new URLSearchParams(location.search).get("id")||"");
+        if(eventId)await fetchReport(g,eventId);
+        else message(events.length?"Select an event to view attendance.":"No events found.");
+    }catch(error){
+        if(g===generation&&!denied(error))lock("Unable to load attendance reports. Check your connection and retry.",{retry:true,logout:true});
+    }finally{if(g===generation){busy=false;disableControls();}}
+}
+function rowOkay(r){
+    if(!r||!UUID.test(r.booking_id)||!UUID.test(r.attendee_id)||
+        typeof r.attendee_name!=="string"||!Number.isInteger(r.attendee_number)||
+        !["group","individual"].includes(r.booking_type)||
+        !["checked_in","not_checked_in"].includes(r.attendance_status))return false;
+    const optionalText=v=>v===null||typeof v==="string";
+    if(![r.ticket_code,r.ticket_status,r.checked_in_at,r.scanned_by_name].every(optionalText))return false;
+    return r.attendance_status==="checked_in"?
+        ["group","individual","unknown"].includes(r.scan_source)&&r.checked_in_at!==null:
+        r.scan_source===null&&r.checked_in_at===null&&r.scanned_by_name===null;
+}
+function pageOkay(d,id,offset){
+    const s=d.summary;
+    return d.success===true&&d.event?.event_id===id&&typeof d.event.title==="string"&&
+        typeof d.event.event_status==="string"&&typeof d.event.checkin_open==="boolean"&&
+        !!s&&keys.every(k=>validCount(s[k]))&&
+        s.remaining_attendees===Math.max(0,s.confirmed_attendees-s.checked_in_attendees)&&
+        s.group_qr_entries+s.individual_qr_entries+s.unknown_qr_entries===s.checked_in_attendees&&
+        d.offset===offset&&d.limit===REQUEST_SIZE&&validCount(d.total_rows)&&
+        typeof d.snapshot_key==="string"&&/^[0-9a-f]{32}$/i.test(d.snapshot_key)&&
+        typeof d.has_more==="boolean"&&d.has_more===(offset+REQUEST_SIZE<d.total_rows)&&
+        Array.isArray(d.rows)&&d.rows.length===Math.max(0,Math.min(REQUEST_SIZE,d.total_rows-offset))&&
+        d.rows.every(rowOkay);
+}
+function current(g,id){return generation===g&&authorized&&eventId===id;}
+async function fetchReport(g,id){
+    clearReport();message("Loading attendance records…");
+    try{
+        let offset=0, snapshot=null, collected=[], seen=new Set();
+        while(true){
+            if(!current(g,id))return;
+            const data=await rpc("get_event_attendance_report",{p_event_id:id,p_offset:offset,p_limit:REQUEST_SIZE});
+            if(!current(g,id))return;
+            if(!pageOkay(data,id,offset))throw Error("Report response incomplete");
+            if(snapshot===null)snapshot=data;
+            else if(snapshot.snapshot_key!==data.snapshot_key||snapshot.total_rows!==data.total_rows)
+                throw Object.assign(Error("Report changed"),{changed:true});
+            for(const r of data.rows){
+                if(seen.has(r.attendee_id))throw Error("Duplicate attendee records");
+                seen.add(r.attendee_id);collected.push(r);
+            }
+            if(!data.has_more)break;
+            offset+=REQUEST_SIZE;
+            message("Loading attendance… "+n(collected.length)+" of "+n(snapshot.total_rows)+" records");
+        }
+        if(collected.length!==snapshot.total_rows)throw Error("Incomplete attendee records");
+        if(!current(g,id))return;
+        rows=collected;report=snapshot;loadedAt=new Date();page=1;
+        renderReport();
+        message("Report loaded. Refresh to include any newer check-ins.","success");
+    }catch(error){
+        if(!current(g,id))return;
+        clearReport();
+        if(!denied(error))message(error?.changed?
+            "Attendance changed while loading. Refresh to get a consistent report.":
+            "Unable to load a complete report. Refresh before exporting.","error");
+    }
+}
+function renderReport(){
+    const s=report.summary,e=report.event;
+    text("event-title",e.title);
+    text("event-detail",[e.venue,time(e.event_date),e.event_status].filter(Boolean).join(" · "));
+    text("entry-status",e.checkin_open?"Entry open":"Entry closed");$("entry-status").className="pill "+(e.checkin_open?"green":"yellow");show("entry-status",true);
+    text("confirmed",n(s.confirmed_attendees));text("entered",n(s.checked_in_attendees));text("remaining",n(s.remaining_attendees));
+    const pct=s.confirmed_attendees?100*s.checked_in_attendees/s.confirmed_attendees:0;
+    text("rate",s.confirmed_attendees?new Intl.NumberFormat("en-IN",{maximumFractionDigits:1}).format(pct)+"%":"—");
+    const bar=Math.min(100,Math.max(0,pct));
+    $("progress-fill").style.width=bar+"%";$("progress-track").setAttribute("aria-valuenow",String(Math.round(bar)));
+    text("booking-count",n(s.confirmed_bookings)+" confirmed bookings");
+    text("progress-text",n(s.checked_in_attendees)+" of "+n(s.confirmed_attendees)+" confirmed attendees entered");
+    text("progress-entered",n(s.checked_in_attendees)+" checked in");text("progress-remaining",n(s.remaining_attendees)+" not checked in");
+    for(const [k,value] of [["group",s.group_qr_entries],["individual",s.individual_qr_entries],["unknown",s.unknown_qr_entries]]){
+        text(k+"-count",n(value));$(k+"-bar").style.width=(s.checked_in_attendees?100*value/s.checked_in_attendees:0)+"%";
+    }
+    show("unknown-source",s.unknown_qr_entries>0);
+    const warnings=[];
+    if(s.missing_attendee_records)warnings.push(n(s.missing_attendee_records)+" attendee records missing");
+    if(s.extra_attendee_records)warnings.push(n(s.extra_attendee_records)+" extra attendee records");
+    if(s.missing_tickets)warnings.push(n(s.missing_tickets)+" individual tickets missing");
+    if(s.unmatched_checkins)warnings.push(n(s.unmatched_checkins)+" check-ins could not be linked to an attendee record");
+    if(s.checked_in_attendees>s.confirmed_attendees)warnings.push("Check-ins exceed the confirmed attendee count");
+    if(rows.length!==s.confirmed_attendees&&!warnings.length)warnings.push("Attendee records do not match confirmed headcount");
+    text("data-warning",warnings.length?"Data needs review: "+warnings.join("; ")+". Totals are from confirmed bookings and recorded entries; exports contain only stored attendee records.":"");
+    show("data-warning",warnings.length>0);
+    text("snapshot-time","Loaded "+time(loadedAt.toISOString())+" IST");
+    show("report",true);renderRows();
+}
+function filtered(){
+    if(!report)return [];
+    const q=$("search").value.trim().toLowerCase(),a=$("attendance-filter").value,b=$("booking-filter").value,c=$("source-filter").value;
+    return rows.filter(r=>[r.attendee_name,r.booking_id,r.ticket_code,r.scanned_by_name].some(v=>String(v??"").toLowerCase().includes(q))
+        &&(a==="all"||a===r.attendance_status)&&(b==="all"||b===r.booking_type)
+        &&(c==="all"||c===(r.scan_source||"none")));
+}
+function cell(row,label,content){
+    const td=el("td");td.dataset.label=label;
+    if(content instanceof HTMLElement)td.append(content);else td.textContent=String(content??"—");
+    row.append(td);
+}
+function renderRows(){
+    const list=filtered(),pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));page=Math.max(1,Math.min(page,pages));
+    $("rows").replaceChildren();
+    for(const r of list.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE)){
+        const tr=el("tr"),name=el("div"),ticket=el("div");
+        name.append(el("strong","person-name",r.attendee_name),el("span","detail","Attendee "+r.attendee_number+" · "+r.booking_id));
+        ticket.append(el("span","",r.ticket_code||"No ticket"));
+        if(r.ticket_status)ticket.append(el("span","detail",r.ticket_status));
+        cell(tr,"Attendee",name);cell(tr,"Booking",bookingLabel(r.booking_type));cell(tr,"Ticket",ticket);
+        cell(tr,"Attendance",el("span","pill "+(r.attendance_status==="checked_in"?"green":"yellow"),statusLabel(r.attendance_status)));
+        cell(tr,"Check-in (IST)",time(r.checked_in_at));cell(tr,"Scanned by",r.scanned_by_name||"—");cell(tr,"QR source",sourceLabel(r.scan_source));
+        $("rows").append(tr);
+    }
+    show("empty",!list.length);show("table-wrap",list.length>0);
+    text("results-count",list.length?"Showing "+n((page-1)*PAGE_SIZE+1)+"–"+n(Math.min(page*PAGE_SIZE,list.length))+" of "+n(list.length)+" matching attendees":"0 matching attendees");
+    text("page","Page "+page+" of "+pages);
+    disableControls();
+}
+async function reload(keepEvent=true){
+    if(busy||!authorized)return;
+    const g=++generation,preferred=keepEvent?eventId:"";
+    busy=true;clearReport();disableControls();message("Refreshing events…");
+    try{
+        const info=await rpc("get_attendance_report_events");
+        if(g!==generation||!authorized)return;
+        if(!eventListOkay(info))throw Error("Invalid event list");
+        events=info.events;populateEvents(preferred);
+        if(eventId)await fetchReport(g,eventId);else message(events.length?"Select an event to view attendance.":"No events found.");
+    }catch(error){if(g===generation&&!denied(error))message("Unable to refresh events. Try again.","error");}
+    finally{if(g===generation){busy=false;disableControls();}}
+}
+$("event-select").addEventListener("change",async()=>{
+    if(busy||!authorized)return;
+    const g=++generation;eventId=$("event-select").value;clearReport();showEvent();
+    if(!eventId){message("Select an event to view attendance.");return;}
+    busy=true;disableControls();
+    try{await fetchReport(g,eventId);}finally{if(g===generation){busy=false;disableControls();}}
+});
+$("refresh").addEventListener("click",()=>reload());
+["search","attendance-filter","booking-filter","source-filter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{if(report&&!busy){page=1;renderRows();}}));
+$("previous").addEventListener("click",()=>{if(page>1&&!busy){page--;renderRows();}});
+$("next").addEventListener("click",()=>{if(!busy&&page*PAGE_SIZE<filtered().length){page++;renderRows();}});
+function csvCell(value){
+    let s=String(value??"");
+    if(/^[\s\uFEFF]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+}
+$("export").addEventListener("click",async()=>{
+    if(!authorized||busy||!report||!filtered().length)return;
+    const g=generation, snapshot=report, list=filtered();
+    busy=true;disableControls();
+    try{
+        // Recheck the current account's admin role before exporting cached data.
+        const {data,error}=await client.rpc("is_event_admin");
+        if(g!==generation||snapshot!==report)return;
+        if(error){if(!denied(error))message("Unable to verify export permission. Try again.","error");return;}
+        if(data!==true){lock("Admin access was removed. Sign in with an authorized account.",{logout:true});return;}
+        const headers=["Event","Event date (IST)","Booking ID","Attendee ID","Attendee number","Attendee name","Booking type","Ticket code","Ticket status","Attendance","Checked in at (IST)","Scanned by","Scan source","Report loaded at (IST)"];
+        const records=list.map(r=>[snapshot.event.title,time(snapshot.event.event_date),r.booking_id,r.attendee_id,r.attendee_number,r.attendee_name,bookingLabel(r.booking_type),r.ticket_code,r.ticket_status,statusLabel(r.attendance_status),r.checked_in_at?time(r.checked_in_at):"",r.scanned_by_name,r.scan_source?sourceLabel(r.scan_source):"",time(loadedAt.toISOString())]);
+        const csv=[headers,...records].map(row=>row.map(csvCell).join(",")).join("\r\n");
+        const url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8;"}));
+        const link=el("a");link.href=url;link.download="along-attendance-"+snapshot.event.event_id+".csv";
+        document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        message("CSV export prepared for "+n(list.length)+" matching attendee records.","success");
+    }catch(error){if(g===generation&&!denied(error))message("CSV export failed. Please retry.","error");}
+    finally{if(g===generation){busy=false;disableControls();}}
+});
+$("retry-access").addEventListener("click",authorize);
+$("logout").addEventListener("click",async()=>{
+    if(busy||!client)return;
+    lock("Signing out…",{login:false});
+    busy=true;disableControls();
+    try{const {error}=await client.auth.signOut({scope:"local"});if(error)throw error;lock("Signed out. Sign in again to view reports.");}
+    catch{lock("Sign-out could not be confirmed. Retry access and sign out again.",{retry:true,logout:true});}
+    finally{busy=false;disableControls();}
+});
+try{
+    if(typeof supabaseClient==="undefined")throw Error("Missing Supabase config");
+    client=supabaseClient;
+    client.auth.onAuthStateChange((event,session)=>{
+        if(event==="SIGNED_OUT")lock("Signed out. Sign in again to view reports.");
+        else if(event==="SIGNED_IN"&&userId&&session?.user?.id!==userId)lock("Account changed. Verify admin access again.",{retry:true});
+    });
+    authorize();
+}catch{lock("Unable to start the reports page. Check Supabase configuration and reload.",{login:false,retry:false});}
+})();
+</script>
+</body>
+</html>
