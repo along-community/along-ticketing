@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070914">
+<title>Along | Manage Payments</title>
+<style>
+:root{color-scheme:dark;--bg:#070914;--surface:#101326;--surface2:#15192c;--line:#262b40;--accent:#3bfafe;--text:#f4f6fc;--muted:#a6afc8;--green:#4ade80;--yellow:#fbbf24;--red:#ff747c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0}a{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit}
+button,.button-link{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:11px 15px;color:var(--text);font-weight:650;background:var(--surface2);border:1px solid var(--line);border-radius:10px}
+button:disabled{cursor:not-allowed;opacity:.4}
+button:hover:not(:disabled),.button-link:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.primary{background:var(--accent);color:#071218;border-color:var(--accent)}
+.small{font-size:12px;min-height:38px;padding:8px 12px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.nav{max-width:1300px;margin:auto;padding:15px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:34px;font-weight:800;letter-spacing:-2px;color:var(--text);line-height:1}
+.logo span,h1 span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px}
+main{max-width:1300px;margin:auto;padding:34px 24px 48px}
+h1{font-size:clamp(36px,5vw,62px);letter-spacing:-2px;line-height:1.08}
+h2{font-size:21px;letter-spacing:-.4px}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:750;letter-spacing:1.6px;margin-bottom:9px}
+.muted,.subtitle{color:var(--muted);font-size:13px}
+.subtitle{margin-top:10px}
+.title-row,.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.title-row{margin-bottom:24px;align-items:flex-end}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.auth{max-width:480px;margin:40px auto}
+.auth .button-link,.auth button{margin-top:16px}
+.notice{border:1px solid #34405c;border-radius:11px;background:#192239;color:#d6e3f6;font-size:13px;line-height:1.55;padding:12px 14px;margin-bottom:16px;overflow-wrap:anywhere}
+.notice[data-kind=error]{background:#2e1e29;color:#ffc1c5;border-color:#63343e}
+.notice[data-kind=warn]{background:#2e251b;color:#ffdd90;border-color:#654a26}
+.notice[data-kind=success]{background:#112c24;color:#a5f3c4;border-color:#23583f}
+.field{display:grid;gap:7px;min-width:0}
+.field label{color:var(--muted);font-size:12px;font-weight:600}
+input:not([type=checkbox]),select{min-width:0;width:100%;background:#090c1a;color:var(--text);padding:12px;min-height:44px;border-radius:10px;border:1px solid var(--line)}
+input::placeholder{color:#7d879e}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:15px;padding:18px;background:var(--surface);min-width:0}
+.stat p{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:clamp(23px,3.4vw,36px);font-weight:750;letter-spacing:-.6px;line-height:1.2;margin:11px 0 8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat small{font-size:11px;color:var(--muted)}
+.stat.verified strong{color:var(--green)}
+.stat.pending strong{color:var(--yellow)}
+.stat.review strong{color:var(--accent)}
+.status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:24px}
+.status-card{min-width:0;display:flex;justify-content:space-between;gap:9px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:13px;min-height:50px;font-size:12px;font-weight:600;border-radius:12px}
+.status-card strong{color:var(--text);font-size:20px;font-variant-numeric:tabular-nums}
+.status-card[aria-pressed=true]{border-color:var(--accent);background:#10232f;color:var(--accent)}
+.status-card[data-filter=verified] strong{color:var(--green)}
+.status-card[data-filter=review_required] strong{color:var(--red)}
+.status-card[data-filter=proof_submitted] strong{color:var(--accent)}
+.section-head{margin-bottom:15px}
+.filters{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px;margin:18px 0}
+.table-card{padding:22px 0 0}
+.table-head{padding:0 22px}
+.table-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+table{width:100%;min-width:1120px;border-collapse:collapse;text-align:left}
+th,td{padding:14px 13px;vertical-align:top}
+th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:650;background:#0a0d1b;white-space:nowrap}
+td{border-top:1px solid var(--line);font-size:13px;max-width:230px;overflow-wrap:anywhere}
+th:first-child,td:first-child{padding-left:22px}
+th:last-child,td:last-child{padding-right:22px}
+.strong{font-weight:750;display:block}
+.detail{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+.amount{color:var(--accent);font-size:16px;font-variant-numeric:tabular-nums;font-weight:750}
+.pill{display:inline-flex;align-items:center;font-size:11px;font-weight:750;line-height:1.4;padding:6px 10px;border-radius:999px;background:#272c40;color:#c0c9df;max-width:100%;white-space:normal}
+.pill.green{background:#14372b;color:var(--green)}
+.pill.yellow{background:#3a3020;color:var(--yellow)}
+.pill.red{background:#40252e;color:var(--red)}
+.pill.cyan{background:#133640;color:var(--accent)}
+.actions{display:grid;gap:8px;min-width:130px}
+.actions a,.actions button{font-size:11px;min-height:36px;padding:8px 10px}
+.table-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 22px}
+.pager{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.empty{text-align:center;padding:36px 20px;color:var(--muted)}
+.empty strong{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.footnote{margin-top:17px;font-size:12px;color:var(--muted);line-height:1.6}
+dialog{background:var(--surface);color:var(--text);width:min(900px,calc(100% - 30px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #303850;border-radius:18px;padding:0}
+dialog::backdrop{background:#03050ed9}
+.dialog-inner{padding:22px}
+.dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:15px}
+.dialog-header h2{font-size:24px}
+.dialog-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.detail-card{padding:12px;border:1px solid var(--line);background:#0b0e1b;border-radius:10px;min-width:0}
+.detail-card span{display:block;color:var(--muted);font-size:11px}
+.detail-card strong{display:block;overflow-wrap:anywhere;margin-top:5px}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.proof-panel,.verify-panel{border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0;align-self:start}
+.proof-panel h3,.verify-panel h3{font-size:16px;margin-bottom:10px}
+.proof-panel img{width:100%;max-height:340px;object-fit:contain;display:block;border:1px solid var(--line);border-radius:10px;background:#070914;margin-top:12px}
+.proof-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.proof-panel .muted{margin-top:9px}
+.verify-panel form{display:grid;gap:12px}
+.confirm-row{display:flex;align-items:flex-start;gap:10px;color:var(--text);font-size:13px;line-height:1.5}
+.confirm-row input{accent-color:var(--accent);width:19px;height:19px;flex-shrink:0;margin:2px 0 0}
+.verify-panel .notice{margin:0}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){main{padding:24px 14px}.nav{padding:12px 14px}.card{padding:16px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:26px}.status-card{font-size:11px;padding:10px}.filters{grid-template-columns:1fr}.table-card{padding:16px 0 0}.table-head{padding:0 16px}.table-wrap{overflow:visible;padding:0 12px;border:0}table{display:block;min-width:0}thead{display:none}tbody{display:grid;gap:10px}tr{display:grid;gap:9px;border:1px solid var(--line);background:#0b0e1b;border-radius:11px;padding:14px}td{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:0!important;border:0;max-width:none}td:before{content:attr(data-label);font-size:11px;color:var(--muted)}td:first-child{padding-bottom:10px!important;border-bottom:1px solid var(--line)}.table-footer{padding:15px}.review-grid{grid-template-columns:1fr}.dialog-summary{grid-template-columns:1fr 1fr}.dialog-summary .detail-card:last-child{grid-column:1/-1}.dialog-inner{padding:17px}.nav-links{gap:10px}}
+@media(max-width:370px){.stat strong{font-size:22px}.status-card strong{font-size:16px}td{grid-template-columns:82px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Admin navigation">
+<a href="index.html" class="logo">along<span>.</span></a>
+<div class="nav-links"><a href="admin.html">Dashboard</a><a href="manage-registrations.html">Registrations</a><button id="logout" class="small" type="button" hidden>Sign out</button></div>
+</nav></header>
+<main>
+<section id="access-panel" class="card auth" aria-labelledby="access-title">
+<div class="eyebrow">ALONG CORE TEAM</div><h2 id="access-title">Payment management</h2>
+<p id="access-message" class="subtitle" role="status">Verifying admin access…</p>
+<a id="login" class="button-link" href="admin-login.html" hidden>Admin sign in</a>
+<button id="retry-access" type="button" hidden>Retry</button>
+</section>
+<section id="app" hidden>
+<div class="title-row"><div><div class="eyebrow">PAYMENT MANAGEMENT</div><h1>Manage Payments<span>.</span></h1><p class="subtitle">Review submitted proofs, reconcile payment records and confirm bookings.</p></div><button id="refresh" type="button">↻ Refresh</button></div>
+<div id="message" class="notice" role="status" aria-live="polite" hidden></div>
+<section class="card">
+<div class="field"><label for="event-select">Paid event</label><select id="event-select"><option value="">All paid events</option></select></div>
+</section>
+<section id="report" hidden>
+<div class="stats" aria-label="Payment overview">
+<div class="stat verified"><p>Recorded verified amount</p><strong id="verified-amount">—</strong><small id="reconciled-amount"></small></div>
+<div class="stat review"><p>Proof awaiting verification</p><strong id="proof-amount">—</strong><small id="proof-count-note"></small></div>
+<div class="stat pending"><p>Awaiting payment</p><strong id="awaiting-amount">—</strong><small id="awaiting-count-note"></small></div>
+<div class="stat"><p>Paid-event bookings</p><strong id="total-bookings">—</strong><small id="verified-count-note"></small></div>
+</div>
+<div class="status-grid" aria-label="Filter payment state">
+<button type="button" class="status-card" data-filter="all" aria-pressed="true"><span>All bookings</span><strong id="all-count">0</strong></button>
+<button type="button" class="status-card" data-filter="proof_submitted" aria-pressed="false"><span>Proof submitted</span><strong id="proof-count">0</strong></button>
+<button type="button" class="status-card" data-filter="verified" aria-pressed="false"><span>Verified</span><strong id="verified-count">0</strong></button>
+<button type="button" class="status-card" data-filter="review_required" aria-pressed="false"><span>Needs review</span><strong id="review-count">0</strong></button>
+<button type="button" class="status-card" data-filter="awaiting_payment" aria-pressed="false"><span>Awaiting payment</span><strong id="awaiting-count">0</strong></button>
+<button type="button" class="status-card" data-filter="deadline_passed" aria-pressed="false"><span>Deadline passed</span><strong id="deadline-count">0</strong></button>
+<button type="button" class="status-card" data-filter="expired" aria-pressed="false"><span>Expired</span><strong id="expired-count">0</strong></button>
+<button type="button" class="status-card" data-filter="rejected" aria-pressed="false"><span>Rejected</span><strong id="rejected-count">0</strong></button>
+</div>
+<div id="data-warning" class="notice" data-kind="warn" hidden></div>
+<section class="card table-card">
+<div class="table-head">
+<div class="section-head"><div><h2>Payment records</h2><p id="snapshot-time" class="muted"></p></div><button id="export" class="primary" type="button" disabled>↓ Export CSV</button></div>
+<div class="filters">
+<div class="field"><label for="search">Search</label><input id="search" type="search" placeholder="Name, event, booking ID or reference…" autocomplete="off"></div>
+<div class="field"><label for="status-filter">Payment state</label><select id="status-filter">
+<option value="all">All states</option><option value="proof_submitted">Proof submitted</option><option value="verified">Verified</option><option value="review_required">Needs review</option><option value="awaiting_payment">Awaiting payment</option><option value="deadline_passed">Deadline passed</option><option value="expired">Expired</option><option value="rejected">Rejected</option>
+</select></div>
+<div class="field"><label for="booking-filter">Booking type</label><select id="booking-filter"><option value="all">All bookings</option><option value="individual">Individual</option><option value="group">Group</option></select></div>
+</div>
+</div>
+<div class="table-wrap" id="table-wrap"><table aria-label="Payment records">
+<thead><tr><th>Booking contact</th><th>Event</th><th>Expected total</th><th>Payment state</th><th>Ledger record</th><th>Proof / deadline (IST)</th><th>Actions</th></tr></thead><tbody id="rows"></tbody>
+</table></div>
+<div id="empty" class="empty" hidden><strong>No matching payments</strong><p>Change your filters or select another paid event.</p></div>
+<div class="table-footer"><p id="results-count" class="muted"></p><div class="pager"><button id="previous" class="small" type="button">‹ Previous</button><span id="page" class="muted"></span><button id="next" class="small" type="button">Next ›</button></div></div>
+</section>
+<p class="footnote">Recorded balances reflect stored payment records, not a live bank balance. Submitted screenshots are not proof of received funds without manual verification. Refunds and reservation rejection remain in your existing booking-management workflow.</p>
+</section>
+</section>
+</main>
+<dialog id="review-dialog" aria-labelledby="review-title">
+<div class="dialog-inner">
+<div class="dialog-header"><div><h2 id="review-title">Payment review</h2><p id="review-event" class="muted"></p></div><button id="close-dialog" class="small" type="button" aria-label="Close payment review">✕ Close</button></div>
+<p id="review-booking" class="muted"></p>
+<div class="dialog-summary">
+<div class="detail-card"><span>Booking contact</span><strong id="review-name">—</strong></div>
+<div class="detail-card"><span>Attendees</span><strong id="review-quantity">—</strong></div>
+<div class="detail-card"><span>Expected booking total</span><strong id="review-expected" class="amount">—</strong></div>
+</div>
+<div class="review-grid">
+<section class="proof-panel">
+<h3>Private payment screenshot</h3>
+<p id="proof-submitted" class="muted"></p>
+<div class="proof-actions" style="margin-top:12px"><button id="load-proof" class="small" type="button">Load screenshot</button><a id="proof-link" target="_blank" rel="noopener noreferrer" class="button-link small" hidden>Open full size</a></div>
+<img id="proof-image" alt="Submitted payment screenshot" referrerpolicy="no-referrer" hidden>
+<p id="proof-message" class="muted" role="status"></p>
+</section>
+<section class="verify-panel">
+<h3>Record verified payment</h3>
+<div class="notice" data-kind="warn">Check the actual Along bank or UPI account. A screenshot alone does not establish that payment was received.</div>
+<p id="review-unavailable" class="muted" hidden></p>
+<form id="review-form" autocomplete="off">
+<div class="field"><label for="received">Actual amount received (₹)</label><input id="received" inputmode="decimal" type="text" maxlength="24" placeholder="Enter exact received amount" required></div>
+<div class="field"><label for="reference">Verified UPI / transaction reference</label><input id="reference" type="text" maxlength="100" minlength="6" placeholder="Reference from your account" spellcheck="false" autocomplete="off" required></div>
+<label class="confirm-row"><input id="confirm-received" type="checkbox" required><span>I checked the actual account and confirm that the full booking amount was received for this booking.</span></label>
+<button id="approve" class="primary" type="submit" disabled>Verify payment &amp; approve booking</button>
+<div id="review-message" class="notice" role="status" aria-live="polite" hidden></div>
+</form>
+</section>
+</div>
+</div>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const dialog=$("review-dialog"), proofImage=$("proof-image"), proofLink=$("proof-link");
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const PATH=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|jpeg|png|webp)$/i;
+const STATES={verified:"Verified",proof_submitted:"Proof submitted",awaiting_payment:"Awaiting payment",deadline_passed:"Deadline passed",expired:"Expired",rejected:"Rejected",review_required:"Needs review"};
+const STATUS_KEYS={verified:"verified_bookings",proof_submitted:"proof_submitted_bookings",awaiting_payment:"awaiting_payment_bookings",deadline_passed:"deadline_passed_bookings",expired:"expired_bookings",rejected:"rejected_bookings",review_required:"review_required_bookings"};
+const COUNTS=["paid_bookings",...Object.values(STATUS_KEYS)];
+const AMOUNTS=["recorded_verified_amount","reconciled_verified_amount","proof_expected_amount","awaiting_expected_amount"];
+const REQUEST_SIZE=250,PAGE_SIZE=25;
+let client,userId=null,authorized=false,busy=false,generation=0;
+let events=[],eventId="",rows=[],report=null,loadedAt=null,page=1;
+let review=null,proofVersion=0,proofReady=false,proofLoading=false,proofTimer=null,submitting=false;
+const countOkay=v=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0;
+const moneyTextOkay=v=>typeof v==="string"&&/^\d+(?:\.\d+)?$/.test(v);
+const n=v=>Number(v).toLocaleString("en-IN");
+const title=v=>String(v??"—").replaceAll("_"," ").replace(/\b\w/g,x=>x.toUpperCase());
+const time=v=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit"}):"—";
+function money(v){
+ if(!moneyTextOkay(v))return "—";
+ const [w,f=""]=v.split(".");
+ const whole=new Intl.NumberFormat("en-IN").format(BigInt(w));
+ const fraction=f.replace(/0+$/,"");
+ return "₹"+whole+(fraction?"."+fraction.padEnd(2,"0"):"");
+}
+function paise(v){
+ const s=String(v??"").trim();
+ if(!/^\d+(?:\.\d{1,2}0*)?$/.test(s))return null;
+ const [w,f=""]=s.split(".");
+ const b=BigInt(w)*100n+BigInt((f+"00").slice(0,2));
+ if(b>BigInt(Number.MAX_SAFE_INTEGER))return null;
+ return Number(b);
+}
+function expected(r){
+ const unit=paise(r.unit_price),total=paise(r.total_amount);
+ return unit!==null&&total!==null&&unit>0&&total>0&&Number.isSafeInteger(r.attendee_count)&&r.attendee_count>=1&&r.attendee_count<=100&&
+ Number.isSafeInteger(unit*r.attendee_count)&&unit*r.attendee_count===total?total:null;
+}
+function validRef(v){return v.length>=6&&v.length<=100&&!/[\s\u0000-\u001f\u007f-\u009f]/.test(v);}
+function validProof(r){return !!r&&typeof r.proof_path==="string"&&PATH.test(r.proof_path)&&r.proof_path.split("/")[0]===r.booking_id;}
+function canApprove(r){
+ return !!r&&r.review_ready===true&&r.dashboard_status==="proof_submitted"&&r.booking_status==="pending"&&r.payment_status==="pending"&&
+ !r.payment_expired_at&&validProof(r)&&r.amount_valid===true&&r.members_complete===true&&expected(r)!==null&&
+ ["open","closed"].includes(r.event_status)&&Date.parse(r.event_date)>Date.now()&&
+ Number.isFinite(Date.parse(r.payment_submitted_at))&&Number.isFinite(Date.parse(r.payment_expires_at))&&Date.parse(r.payment_submitted_at)<Date.parse(r.payment_expires_at);
+}
+function text(id,value){$(id).textContent=value??"";}
+function show(id,on){$(id).hidden=!on;}
+function notice(id,value="",kind="info"){text(id,value);$(id).dataset.kind=kind;show(id,Boolean(value));}
+function el(tag,cls,value){const x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x;}
+function color(s){return s==="verified"?"green":s==="proof_submitted"?"cyan":["awaiting_payment","deadline_passed"].includes(s)?"yellow":["expired","rejected","review_required"].includes(s)?"red":"";}
+function manageLink(r){return "manage-registrations.html?id="+encodeURIComponent(r.event_id);}
+function filtered(){
+ if(!report)return [];
+ const q=$("search").value.trim().toLowerCase(),status=$("status-filter").value,kind=$("booking-filter").value;
+ return rows.filter(r=>[r.attendee_name,r.event_title,r.booking_id,r.transaction_reference,r.booking_reference].some(v=>String(v??"").toLowerCase().includes(q))
+  &&(status==="all"||status===r.dashboard_status)&&(kind==="all"||kind===(r.attendee_count>1?"group":"individual")));
+}
+function updateControls(){
+ const locked=busy||!authorized||!!review;
+ $("refresh").disabled=locked;$("event-select").disabled=locked;$("logout").disabled=busy||!!review;
+ ["search","status-filter","booking-filter"].forEach(id=>{$(id).disabled=locked||!report;});
+ const list=filtered();
+ $("export").disabled=locked||!report||!list.length;
+ $("previous").disabled=locked||!report||page<=1;
+ $("next").disabled=locked||!report||page*PAGE_SIZE>=list.length;
+ document.querySelectorAll(".status-card").forEach(b=>{
+  b.disabled=locked||!report;b.setAttribute("aria-pressed",String(b.dataset.filter===$("status-filter").value));
+ });
+ $("rows").querySelectorAll("button").forEach(b=>{b.disabled=locked;});
+ updateReviewControls();
+}
+function clearProof(){
+ proofVersion++;proofReady=false;proofLoading=false;
+ if(proofTimer)clearTimeout(proofTimer);proofTimer=null;
+ proofImage.onload=null;proofImage.onerror=null;
+ proofImage.removeAttribute("src");proofLink.removeAttribute("href");
+ show("proof-image",false);show("proof-link",false);text("proof-message","");
+}
+function clearReview(force=false){
+ if(submitting&&!force)return;
+ clearProof();review=null;submitting=false;
+ $("review-form").reset();notice("review-message");text("review-booking","");text("review-event","");text("review-name","");text("review-quantity","");text("review-expected","");text("proof-submitted","");
+ if(dialog.open)dialog.close();
+ updateControls();
+}
+function clearReport(){
+ rows=[];report=null;loadedAt=null;page=1;
+ $("rows").replaceChildren();show("report",false);text("data-warning","");show("data-warning",false);
+ ["verified-amount","proof-amount","awaiting-amount","total-bookings"].forEach(id=>text(id,"—"));
+ ["reconciled-amount","proof-count-note","awaiting-count-note","verified-count-note","snapshot-time","results-count"].forEach(id=>text(id,""));
+ updateControls();
+}
+function lock(message,options={}){
+ generation++;authorized=false;busy=false;userId=null;events=[];eventId="";
+ clearReview(true);clearReport();$("event-select").replaceChildren(new Option("All paid events",""));
+ notice("message");show("app",false);show("access-panel",true);text("access-message",message);
+ show("login",options.login!==false);show("retry-access",!!options.retry);show("logout",!!options.logout);
+ updateControls();
+}
+function denied(e){
+ if(e?.code==="42501"||e?.code==="PGRST301"||e?.status===401){lock("Payment management is restricted to admins. Sign in with an authorized account.",{logout:true});return true;}return false;
+}
+async function rpc(name,args){const {data,error}=await client.rpc(name,args);if(error)throw error;if(!data||typeof data!=="object")throw Error("Invalid response");return data;}
+function eventListOkay(data){return data.success===true&&Array.isArray(data.events)&&data.events.every(e=>e&&UUID.test(e.event_id)&&typeof e.title==="string"&&typeof e.event_status==="string");}
+function populateEvents(id=""){
+ const select=$("event-select");select.replaceChildren(new Option("All paid events",""));
+ events.forEach(e=>select.add(new Option(e.title+" — "+title(e.event_status),e.event_id)));
+ eventId=events.some(e=>e.event_id===id)?id:"";select.value=eventId;
+}
+async function authorize(){
+ if(busy)return;
+ lock("Verifying admin access…",{login:false});const g=generation;busy=true;updateControls();
+ try{
+  const {data,error}=await client.auth.getUser();if(g!==generation)return;
+  if(error||!data?.user){lock("Sign in with your Along admin account.",{retry:true});return;}
+  const info=await rpc("get_payment_dashboard_events");if(g!==generation)return;
+  if(!eventListOkay(info))throw Error("Invalid event list");
+  userId=data.user.id;authorized=true;events=info.events;
+  show("access-panel",false);show("app",true);show("logout",true);
+  populateEvents(new URLSearchParams(location.search).get("id")||"");
+  await fetchReport(g,eventId);
+ }catch(e){if(g===generation&&!denied(e))lock("Unable to load payment management. Retry when connected.",{retry:true,logout:true});}
+ finally{if(g===generation){busy=false;updateControls();}}
+}
+function rowOkay(r){
+ if(!r||!UUID.test(r.booking_id)||!UUID.test(r.event_id)||typeof r.event_title!=="string"||typeof r.attendee_name!=="string"||
+  !countOkay(r.attendee_count)||r.attendee_count<1||r.attendee_count>100||!Object.hasOwn(STATES,r.dashboard_status)||
+  !["pending","confirmed","rejected","cancelled"].includes(r.booking_status)||
+  !["pending","verified","rejected","not_required"].includes(r.payment_status)||
+  ![null,"pending","verified","rejected"].includes(r.ledger_status)||
+  typeof r.review_ready!=="boolean"||typeof r.amount_valid!=="boolean"||typeof r.members_complete!=="boolean")return false;
+ return [r.unit_price,r.total_amount,r.ledger_amount].every(v=>v===null||moneyTextOkay(v))&&
+  [r.created_at,r.payment_submitted_at,r.payment_expires_at,r.payment_expired_at,r.verified_at,r.verified_by_name,r.booking_reference,r.transaction_reference].every(v=>v===null||typeof v==="string")&&
+  (r.proof_path===null||validProof(r));
+}
+function pageOkay(d,id,offset){
+ const s=d.summary;
+ return d.success===true&&d.event_id===(id||null)&&!!s&&COUNTS.every(k=>countOkay(s[k]))&&AMOUNTS.every(k=>moneyTextOkay(s[k]))&&
+ Object.values(STATUS_KEYS).reduce((sum,k)=>sum+s[k],0)===s.paid_bookings&&d.total_rows===s.paid_bookings&&
+ d.offset===offset&&d.limit===REQUEST_SIZE&&countOkay(d.total_rows)&&
+ typeof d.snapshot_key==="string"&&/^[0-9a-f]{32}$/i.test(d.snapshot_key)&&
+ typeof d.has_more==="boolean"&&d.has_more===(offset+REQUEST_SIZE<d.total_rows)&&
+ Array.isArray(d.rows)&&d.rows.length===Math.max(0,Math.min(REQUEST_SIZE,d.total_rows-offset))&&
+ d.rows.every(r=>rowOkay(r)&&(!id||r.event_id===id));
+}
+function current(g,id){return generation===g&&authorized&&eventId===id;}
+async function fetchReport(g,id){
+ clearReport();notice("message","Loading payment records…");
+ try{
+  let offset=0,snapshot=null,collected=[],seen=new Set();
+  while(true){
+   if(!current(g,id))return false;
+   const d=await rpc("get_payment_dashboard",{p_event_id:id||null,p_offset:offset,p_limit:REQUEST_SIZE});
+   if(!current(g,id))return false;
+   if(!pageOkay(d,id,offset))throw Error("Incomplete payment records");
+   if(snapshot===null)snapshot=d;
+   else if(snapshot.snapshot_key!==d.snapshot_key||snapshot.total_rows!==d.total_rows)throw Object.assign(Error("Report changed"),{changed:true});
+   for(const r of d.rows){if(seen.has(r.booking_id))throw Error("Duplicate booking");seen.add(r.booking_id);collected.push(r);}
+   if(!d.has_more)break;
+   offset+=REQUEST_SIZE;notice("message","Loading "+n(collected.length)+" of "+n(d.total_rows)+" bookings…");
+  }
+  if(collected.length!==snapshot.total_rows)throw Error("Incomplete report");
+  rows=collected;report=snapshot;loadedAt=new Date();page=1;renderReport();
+  notice("message","Payment records loaded. Refresh before reviewing new submissions.","success");
+  return true;
+ }catch(e){
+  if(!current(g,id))return false;
+  clearReport();if(!denied(e))notice("message",e?.changed?"Payment records changed while loading. Refresh for a consistent snapshot.":"Unable to load a complete payment report. Refresh before taking any action.","error");
+  return false;
+ }
+}
+function renderReport(){
+ const s=report.summary;
+ text("verified-amount",money(s.recorded_verified_amount));text("reconciled-amount",money(s.reconciled_verified_amount)+" across matched verified bookings");
+ text("proof-amount",money(s.proof_expected_amount));text("proof-count-note",n(s.proof_submitted_bookings)+" bookings · expected total, not received funds");
+ text("awaiting-amount",money(s.awaiting_expected_amount));text("awaiting-count-note",n(s.awaiting_payment_bookings)+" bookings · expected total");
+ text("total-bookings",n(s.paid_bookings));text("verified-count-note",n(s.verified_bookings)+" matched verified bookings");
+ for(const [id,k] of [["all-count","paid_bookings"],["proof-count","proof_submitted_bookings"],["verified-count","verified_bookings"],["review-count","review_required_bookings"],["awaiting-count","awaiting_payment_bookings"],["deadline-count","deadline_passed_bookings"],["expired-count","expired_bookings"],["rejected-count","rejected_bookings"]])text(id,n(s[k]));
+ show("data-warning",s.review_required_bookings>0);
+ text("data-warning",s.review_required_bookings?n(s.review_required_bookings)+" booking(s) have incomplete or inconsistent records. Review in Manage Registrations; these cannot be approved from this queue.":"");
+ text("snapshot-time","Loaded "+time(loadedAt.toISOString())+" IST");show("report",true);renderRows();
+}
+function cell(tr,label,content){const td=el("td");td.dataset.label=label;if(content instanceof HTMLElement)td.append(content);else td.textContent=String(content??"—");tr.append(td);}
+function renderRows(){
+ const list=filtered(),pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));page=Math.max(1,Math.min(page,pages));$("rows").replaceChildren();
+ for(const r of list.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE)){
+  const tr=el("tr"),contact=el("div"),event=el("div"),amount=el("div"),state=el("div"),ledger=el("div"),proof=el("div"),actions=el("div","actions");
+  contact.append(el("strong","strong",r.attendee_name),el("span","detail",r.attendee_count+" "+(r.attendee_count===1?"person":"people")+" · "+(r.attendee_count>1?"Group":"Individual")),el("span","detail",r.booking_id));
+  event.append(el("strong","strong",r.event_title),el("span","detail",time(r.event_date)));
+  amount.append(el("span","amount",money(r.total_amount)),el("span","detail",money(r.unit_price)+" per person"));
+  state.append(el("span","pill "+color(r.dashboard_status),STATES[r.dashboard_status]),el("span","detail","Booking: "+title(r.booking_status)));
+  ledger.append(el("span","strong",r.ledger_status?title(r.ledger_status):"No payment record"));
+  if(r.ledger_amount!==null)ledger.append(el("span","detail",money(r.ledger_amount)));
+  if(r.transaction_reference)ledger.append(el("span","detail","Ref: "+r.transaction_reference));
+  if(r.verified_at)ledger.append(el("span","detail","Verified "+time(r.verified_at)));
+  if(r.verified_by_name)ledger.append(el("span","detail","By "+r.verified_by_name));
+  proof.append(el("span","strong",r.payment_submitted_at?"Proof: "+time(r.payment_submitted_at):"No proof"));
+  if(r.payment_expires_at)proof.append(el("span","detail","Deadline: "+time(r.payment_expires_at)));
+  if(validProof(r)){
+   const b=el("button",canApprove(r)?"primary small":"small",canApprove(r)?"Review payment":"View proof");b.type="button";b.addEventListener("click",()=>openReview(r));actions.append(b);
+  }
+  const link=el("a","button-link small","Manage booking");link.href=manageLink(r);actions.append(link);
+  cell(tr,"Booking contact",contact);cell(tr,"Event",event);cell(tr,"Expected total",amount);cell(tr,"Payment state",state);cell(tr,"Ledger",ledger);cell(tr,"Proof / deadline",proof);cell(tr,"Actions",actions);$("rows").append(tr);
+ }
+ show("empty",!list.length);show("table-wrap",!!list.length);
+ text("results-count",list.length?"Showing "+n((page-1)*PAGE_SIZE+1)+"–"+n(Math.min(page*PAGE_SIZE,list.length))+" of "+n(list.length)+" matching bookings":"0 matching bookings");text("page","Page "+page+" of "+pages);updateControls();
+}
+async function reload(){
+ if(busy||!authorized||review)return;
+ const g=++generation,id=eventId;busy=true;clearReport();notice("message","Refreshing paid events…");updateControls();
+ try{
+  const info=await rpc("get_payment_dashboard_events");if(g!==generation||!authorized)return;
+  if(!eventListOkay(info))throw Error("Invalid event list");
+  events=info.events;populateEvents(id);await fetchReport(g,eventId);
+ }catch(e){if(g===generation&&!denied(e))notice("message","Unable to refresh payment events.","error");}
+ finally{if(g===generation){busy=false;updateControls();}}
+}
+$("event-select").addEventListener("change",async()=>{
+ if(busy||!authorized||review)return;
+ const g=++generation;eventId=$("event-select").value;busy=true;clearReport();updateControls();
+ try{await fetchReport(g,eventId);}finally{if(g===generation){busy=false;updateControls();}}
+});
+$("refresh").addEventListener("click",reload);
+["search","status-filter","booking-filter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{if(report&&!busy&&!review){page=1;renderRows();}}));
+document.querySelectorAll(".status-card").forEach(b=>b.addEventListener("click",()=>{if(report&&!busy&&!review){$("status-filter").value=b.dataset.filter;page=1;renderRows();}}));
+$("previous").addEventListener("click",()=>{if(page>1&&!busy&&!review){page--;renderRows();}});
+$("next").addEventListener("click",()=>{if(!busy&&!review&&page*PAGE_SIZE<filtered().length){page++;renderRows();}});
+function updateReviewControls(){
+ const eligible=!!review&&canApprove(review.item),sum=review?expected(review.item):null,received=paise($("received").value);
+ const ready=eligible&&dialog.open&&!submitting&&!busy&&proofReady&&!proofLoading&&
+  sum!==null&&received===sum&&Math.round((received/100)*100)===received&&validRef($("reference").value.trim())&&$("confirm-received").checked;
+ $("approve").disabled=!ready;
+ text("approve",submitting?"Verifying payment…":"Verify payment & approve booking");
+ $("load-proof").disabled=!review||submitting||proofLoading||busy;
+ text("load-proof",proofLoading?"Loading screenshot…":proofReady?"Reload screenshot":"Load screenshot");
+ ["received","reference","confirm-received"].forEach(id=>{$(id).disabled=!eligible||busy||submitting;});
+ $("close-dialog").disabled=submitting;
+}
+function openReview(item){
+ if(!authorized||busy||review||!report||!validProof(item))return;
+ clearReview();review={item,g:generation,id:eventId};text("review-event",item.event_title);
+ text("review-booking","Booking ID: "+item.booking_id+" · "+STATES[item.dashboard_status]);
+ text("review-name",item.attendee_name);text("review-quantity",String(item.attendee_count));text("review-expected",money(item.total_amount));
+ text("proof-submitted","Submitted "+time(item.payment_submitted_at)+" IST");
+ show("review-unavailable",!canApprove(item));text("review-unavailable",canApprove(item)?"":"Approval is unavailable for this booking. View the screenshot for review only; use Manage Registrations to investigate.");
+ show("review-form",canApprove(item));
+ try{dialog.showModal();updateControls();}
+ catch{clearReview();notice("message","Unable to open payment review. Use Manage Registrations in an up-to-date browser.","error");}
+}
+$("close-dialog").addEventListener("click",()=>clearReview());
+dialog.addEventListener("cancel",e=>{e.preventDefault();if(!submitting)clearReview();});
+dialog.addEventListener("close",()=>{if(review&&!submitting)clearReview();});
+function currentReview(r,v){return review===r&&generation===r.g&&dialog.open&&(!v||proofVersion===v);}
+function signedUrlOkay(value,path){
+ const url=new URL(value),origin=new URL(SUPABASE_URL).origin;
+ const prefix="/storage/v1/object/sign/payment-proofs/";
+ return url.protocol==="https:"&&url.origin===origin&&!url.username&&!url.password&&url.pathname.startsWith(prefix)&&
+  decodeURIComponent(url.pathname.slice(prefix.length))===path&&Boolean(url.searchParams.get("token"));
+}
+$("load-proof").addEventListener("click",async()=>{
+ if(!review||busy||proofLoading||submitting||!validProof(review.item))return;
+ const r=review;
+ clearProof();const v=proofVersion;proofLoading=true;text("proof-message","Loading private screenshot…");updateReviewControls();
+ function fail(){
+  if(!currentReview(r,v))return;
+  clearProof();text("proof-message","Screenshot could not be loaded. Retry or check private storage access.");updateReviewControls();
+ }
+ try{
+  const {data,error}=await client.storage.from("payment-proofs").createSignedUrl(r.item.proof_path,60);
+  if(!currentReview(r,v))return;
+  if(error||!data?.signedUrl||!signedUrlOkay(data.signedUrl,r.item.proof_path))throw Error("Invalid signed URL");
+  proofTimer=setTimeout(fail,20000);
+  proofImage.onload=()=>{
+   if(!currentReview(r,v))return;
+   if(!proofImage.naturalWidth){fail();return;}
+   if(proofTimer)clearTimeout(proofTimer);proofTimer=null;proofImage.onload=null;proofImage.onerror=null;
+   proofReady=true;proofLoading=false;show("proof-image",true);
+   proofLink.href=data.signedUrl;show("proof-link",true);
+   text("proof-message","Screenshot loaded. Check your actual bank/UPI account. Reload to renew the temporary full-size link.");
+   updateReviewControls();
+  };
+  proofImage.onerror=fail;proofImage.src=data.signedUrl;
+ }catch(e){fail();}
+});
+["received","reference","confirm-received"].forEach(id=>$(id).addEventListener(id==="confirm-received"?"change":"input",updateReviewControls));
+$("review-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!review||busy||submitting||!dialog.open)return;
+ const r=review,item=r.item,g=generation,id=eventId,received=paise($("received").value),reference=$("reference").value.trim(),sum=expected(item);
+ if(!canApprove(item)||!proofReady||proofLoading||sum===null||received!==sum||Math.round((received/100)*100)!==received||!validRef(reference)||!$("confirm-received").checked||!$("review-form").checkValidity()){
+  notice("review-message","Load the proof, enter the exact stored booking amount and verified reference, then confirm actual receipt.","error");return;
+ }
+ submitting=true;busy=true;updateControls();
+ notice("review-message","Verifying payment and confirming all "+item.attendee_count+" attendee(s)…");
+ try{
+  const data=await rpc("approve_group_registration",{p_registration_id:item.booking_id,p_payment_reference:reference,p_verified_amount:received/100});
+  if(!currentReview(r)||!current(g,id))return;
+  if(data.success!==true)throw Error("Approval not confirmed");
+  submitting=false;clearReview(true);
+  const ok=await fetchReport(g,id);
+  if(current(g,id))notice("message",ok?"Payment verification confirmed. Booking approved for "+item.attendee_count+" attendee(s).":"Approval was confirmed, but the report could not refresh. Refresh before reviewing more payments.",ok?"success":"warn");
+ }catch(err){
+  if(current(g,id)&&review===r&&!denied(err)){
+   submitting=false;clearReview(true);clearReport();
+   notice("message","Approval could not be confirmed. Refresh and check the booking before retrying. Do not request another payment.","warn");
+  }
+ }finally{if(g===generation){submitting=false;busy=false;updateControls();}}
+});
+function csvCell(v){let t=String(v??"");if(/^[\s\uFEFF]*[=+\-@]/.test(t)||/^[\t\r\n]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}
+$("export").addEventListener("click",async()=>{
+ if(!authorized||busy||review||!report||!filtered().length)return;
+ const g=generation,snapshot=report,list=filtered();busy=true;updateControls();
+ try{
+  const {data,error}=await client.rpc("is_event_admin");if(g!==generation||snapshot!==report)return;
+  if(error){if(!denied(error))notice("message","Unable to verify export permission.","error");return;}
+  if(data!==true){lock("Admin access was removed.",{logout:true});return;}
+  const headers=["Event","Booking ID","Booking contact","Attendees","Unit price (INR)","Expected total (INR)","Payment review state","Booking status","Registration payment status","Ledger status","Ledger amount (INR)","Transaction reference","Booking reference","Proof submitted at (IST)","Payment deadline (IST)","Expired at (IST)","Verified at (IST)","Verified by","Report loaded (IST)"];
+  const records=list.map(r=>[r.event_title,r.booking_id,r.attendee_name,r.attendee_count,r.unit_price,r.total_amount,STATES[r.dashboard_status],r.booking_status,r.payment_status,r.ledger_status,r.ledger_amount,r.transaction_reference,r.booking_reference,r.payment_submitted_at?time(r.payment_submitted_at):"",r.payment_expires_at?time(r.payment_expires_at):"",r.payment_expired_at?time(r.payment_expired_at):"",r.verified_at?time(r.verified_at):"",r.verified_by_name,time(loadedAt.toISOString())]);
+  const csv=[headers,...records].map(x=>x.map(csvCell).join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8;"}));
+  const link=el("a");link.href=url;link.download="along-payments-"+(eventId||"all-paid-events")+".csv";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  notice("message","CSV prepared for "+n(list.length)+" matching bookings.","success");
+ }catch(e){if(g===generation&&!denied(e))notice("message","CSV export failed. Try again.","error");}
+ finally{if(g===generation){busy=false;updateControls();}}
+});
+$("retry-access").addEventListener("click",authorize);
+$("logout").addEventListener("click",async()=>{
+ if(busy||review||!client)return;
+ lock("Signing out…",{login:false});busy=true;updateControls();
+ try{const {error}=await client.auth.signOut({scope:"local"});if(error)throw error;lock("Signed out. Sign in again to view payments.");}
+ catch{lock("Sign-out could not be confirmed. Retry access.",{retry:true,logout:true});}
+ finally{busy=false;updateControls();}
+});
+window.addEventListener("pagehide",()=>{clearProof();$("review-form").reset();});
+try{
+ if(typeof supabaseClient==="undefined")throw Error("Missing config");
+ client=supabaseClient;
+ client.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT")lock("Signed out. Sign in again to view payments.");
+  else if(event==="SIGNED_IN"&&userId&&session?.user?.id!==userId)lock("Account changed. Verify admin access again.",{retry:true});
+ });
+ authorize();
+}catch{lock("Unable to start payment management. Check Supabase configuration and reload.",{login:false});}
+})();
+</script>
+</body>
+</html>
