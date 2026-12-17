@@ -1,4 +1,3 @@
-
 // ALONG - MANAGE EVENTS
 
 const container = document.getElementById("manage-container");
@@ -322,6 +321,22 @@ function renderEvents() {
                         style: "currency",
                         currency: "INR"
                     })
+            )
+        );
+
+        const approvalLabel = event.event_type === "paid"
+            ? "Payment verification required" +
+                (event.approval_mode === "automatic" ? " (legacy approval setting: automatic)" : "")
+            : event.approval_mode === "automatic"
+                ? "Automatic approval"
+                : event.approval_mode === "manual"
+                    ? "Manual approval"
+                    : "Unknown approval setting";
+
+        body.appendChild(
+            createElement(
+                "p", "event-detail",
+                "Approval: " + approvalLabel
             )
         );
 
