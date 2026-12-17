@@ -189,8 +189,8 @@ dialog::backdrop{background:#03050ed9}
 <p id="review-unavailable" class="muted" hidden></p>
 <form id="review-form" autocomplete="off">
 <div class="field"><label for="received">Actual amount received (₹)</label><input id="received" inputmode="decimal" type="text" maxlength="24" placeholder="Enter exact received amount" required></div>
-<div class="field"><label for="reference">Verified UPI / transaction reference</label><input id="reference" type="text" maxlength="100" minlength="6" placeholder="Reference from your account" spellcheck="false" autocomplete="off" required></div>
-<label class="confirm-row"><input id="confirm-received" type="checkbox" required><span>I checked the actual account and confirm that the full booking amount was received for this booking.</span></label>
+<p class="muted">An internal verification ID is generated automatically. It does not identify the bank transfer or prevent a credit from being reused for another booking.</p>
+<label class="confirm-row"><input id="confirm-received" type="checkbox" required><span>I checked the actual bank or UPI account and confirm the full booking amount was received and this bank credit has not been used for another booking.</span></label>
 <button id="approve" class="primary" type="submit" disabled>Verify payment &amp; approve booking</button>
 <div id="review-message" class="notice" role="status" aria-live="polite" hidden></div>
 </form>
@@ -240,7 +240,10 @@ function expected(r){
  return unit!==null&&total!==null&&unit>0&&total>0&&Number.isSafeInteger(r.attendee_count)&&r.attendee_count>=1&&r.attendee_count<=100&&
  Number.isSafeInteger(unit*r.attendee_count)&&unit*r.attendee_count===total?total:null;
 }
-function validRef(v){return v.length>=6&&v.length<=100&&!/[\s\u0000-\u001f\u007f-\u009f]/.test(v);}
+function referenceType(value,bookingId){
+ if(!value)return "";
+ return value==="ALONG-MANUAL-"+bookingId?"Internal verification ID":"Recorded transaction reference";
+}
 function validProof(r){return !!r&&typeof r.proof_path==="string"&&PATH.test(r.proof_path)&&r.proof_path.split("/")[0]===r.booking_id;}
 function canApprove(r){
  return !!r&&r.review_ready===true&&r.dashboard_status==="proof_submitted"&&r.booking_status==="pending"&&r.payment_status==="pending"&&
@@ -297,7 +300,7 @@ function clearReport(){
 }
 function lock(message,options={}){
  generation++;authorized=false;busy=false;userId=null;events=[];eventId="";
- clearReview(true);clearReport();$("event-select").replaceChildren(new Option("All paid events",""));
+ clearReview(true);clearReport();$("search").value="";$("event-select").replaceChildren(new Option("All paid events",""));
  notice("message");show("app",false);show("access-panel",true);text("access-message",message);
  show("login",options.login!==false);show("retry-access",!!options.retry);show("logout",!!options.logout);
  updateControls();
@@ -322,7 +325,12 @@ async function authorize(){
   if(!eventListOkay(info))throw Error("Invalid event list");
   userId=data.user.id;authorized=true;events=info.events;
   show("access-panel",false);show("app",true);show("logout",true);
-  populateEvents(new URLSearchParams(location.search).get("id")||"");
+  const params=new URLSearchParams(location.search);
+  populateEvents(params.get("id")||"");
+  const booking=params.get("booking")||"";
+  $("search").value=UUID.test(booking)?booking:"";
+  $("status-filter").value="all";
+  $("booking-filter").value="all";
   await fetchReport(g,eventId);
  }catch(e){if(g===generation&&!denied(e))lock("Unable to load payment management. Retry when connected.",{retry:true,logout:true});}
  finally{if(g===generation){busy=false;updateControls();}}
@@ -396,7 +404,7 @@ function renderRows(){
   state.append(el("span","pill "+color(r.dashboard_status),STATES[r.dashboard_status]),el("span","detail","Booking: "+title(r.booking_status)));
   ledger.append(el("span","strong",r.ledger_status?title(r.ledger_status):"No payment record"));
   if(r.ledger_amount!==null)ledger.append(el("span","detail",money(r.ledger_amount)));
-  if(r.transaction_reference)ledger.append(el("span","detail","Ref: "+r.transaction_reference));
+  if(r.transaction_reference)ledger.append(el("span","detail",referenceType(r.transaction_reference,r.booking_id)+": "+r.transaction_reference));
   if(r.verified_at)ledger.append(el("span","detail","Verified "+time(r.verified_at)));
   if(r.verified_by_name)ledger.append(el("span","detail","By "+r.verified_by_name));
   proof.append(el("span","strong",r.payment_submitted_at?"Proof: "+time(r.payment_submitted_at):"No proof"));
@@ -433,12 +441,12 @@ $("next").addEventListener("click",()=>{if(!busy&&!review&&page*PAGE_SIZE<filter
 function updateReviewControls(){
  const eligible=!!review&&canApprove(review.item),sum=review?expected(review.item):null,received=paise($("received").value);
  const ready=eligible&&dialog.open&&!submitting&&!busy&&proofReady&&!proofLoading&&
-  sum!==null&&received===sum&&Math.round((received/100)*100)===received&&validRef($("reference").value.trim())&&$("confirm-received").checked;
+  sum!==null&&received===sum&&Math.round((received/100)*100)===received&&$("confirm-received").checked;
  $("approve").disabled=!ready;
  text("approve",submitting?"Verifying payment…":"Verify payment & approve booking");
  $("load-proof").disabled=!review||submitting||proofLoading||busy;
  text("load-proof",proofLoading?"Loading screenshot…":proofReady?"Reload screenshot":"Load screenshot");
- ["received","reference","confirm-received"].forEach(id=>{$(id).disabled=!eligible||busy||submitting;});
+ ["received","confirm-received"].forEach(id=>{$(id).disabled=!eligible||busy||submitting;});
  $("close-dialog").disabled=submitting;
 }
 function openReview(item){
@@ -487,20 +495,20 @@ $("load-proof").addEventListener("click",async()=>{
   proofImage.onerror=fail;proofImage.src=data.signedUrl;
  }catch(e){fail();}
 });
-["received","reference","confirm-received"].forEach(id=>$(id).addEventListener(id==="confirm-received"?"change":"input",updateReviewControls));
+["received","confirm-received"].forEach(id=>$(id).addEventListener(id==="confirm-received"?"change":"input",updateReviewControls));
 $("review-form").addEventListener("submit",async e=>{
  e.preventDefault();
  if(!review||busy||submitting||!dialog.open)return;
- const r=review,item=r.item,g=generation,id=eventId,received=paise($("received").value),reference=$("reference").value.trim(),sum=expected(item);
- if(!canApprove(item)||!proofReady||proofLoading||sum===null||received!==sum||Math.round((received/100)*100)!==received||!validRef(reference)||!$("confirm-received").checked||!$("review-form").checkValidity()){
-  notice("review-message","Load the proof, enter the exact stored booking amount and verified reference, then confirm actual receipt.","error");return;
+ const r=review,item=r.item,g=generation,id=eventId,received=paise($("received").value),sum=expected(item);
+ if(!canApprove(item)||!proofReady||proofLoading||sum===null||received!==sum||Math.round((received/100)*100)!==received||!$("confirm-received").checked||!$("review-form").checkValidity()){
+  notice("review-message","Load the proof, enter the exact amount received, then confirm actual receipt and that the credit was not used for another booking.","error");return;
  }
  submitting=true;busy=true;updateControls();
  notice("review-message","Verifying payment and confirming all "+item.attendee_count+" attendee(s)…");
  try{
-  const data=await rpc("approve_group_registration",{p_registration_id:item.booking_id,p_payment_reference:reference,p_verified_amount:received/100});
+  const data=await rpc("approve_group_registration_manual",{p_registration_id:item.booking_id,p_verified_amount:received/100,p_confirm_received:true});
   if(!currentReview(r)||!current(g,id))return;
-  if(data.success!==true)throw Error("Approval not confirmed");
+  if(data.success!==true||data.registration_id!==item.booking_id||data.verification_method!=="manual_internal"||data.verification_reference!=="ALONG-MANUAL-"+item.booking_id)throw Error("Approval not confirmed");
   submitting=false;clearReview(true);
   const ok=await fetchReport(g,id);
   if(current(g,id))notice("message",ok?"Payment verification confirmed. Booking approved for "+item.attendee_count+" attendee(s).":"Approval was confirmed, but the report could not refresh. Refresh before reviewing more payments.",ok?"success":"warn");
@@ -519,8 +527,8 @@ $("export").addEventListener("click",async()=>{
   const {data,error}=await client.rpc("is_event_admin");if(g!==generation||snapshot!==report)return;
   if(error){if(!denied(error))notice("message","Unable to verify export permission.","error");return;}
   if(data!==true){lock("Admin access was removed.",{logout:true});return;}
-  const headers=["Event","Booking ID","Booking contact","Attendees","Unit price (INR)","Expected total (INR)","Payment review state","Booking status","Registration payment status","Ledger status","Ledger amount (INR)","Transaction reference","Booking reference","Proof submitted at (IST)","Payment deadline (IST)","Expired at (IST)","Verified at (IST)","Verified by","Report loaded (IST)"];
-  const records=list.map(r=>[r.event_title,r.booking_id,r.attendee_name,r.attendee_count,r.unit_price,r.total_amount,STATES[r.dashboard_status],r.booking_status,r.payment_status,r.ledger_status,r.ledger_amount,r.transaction_reference,r.booking_reference,r.payment_submitted_at?time(r.payment_submitted_at):"",r.payment_expires_at?time(r.payment_expires_at):"",r.payment_expired_at?time(r.payment_expired_at):"",r.verified_at?time(r.verified_at):"",r.verified_by_name,time(loadedAt.toISOString())]);
+  const headers=["Event","Booking ID","Booking contact","Attendees","Unit price (INR)","Expected total (INR)","Payment review state","Booking status","Registration payment status","Ledger status","Ledger amount (INR)","Ledger reference","Ledger reference type","Booking reference","Proof submitted at (IST)","Payment deadline (IST)","Expired at (IST)","Verified at (IST)","Verified by","Report loaded (IST)"];
+  const records=list.map(r=>[r.event_title,r.booking_id,r.attendee_name,r.attendee_count,r.unit_price,r.total_amount,STATES[r.dashboard_status],r.booking_status,r.payment_status,r.ledger_status,r.ledger_amount,r.transaction_reference,referenceType(r.transaction_reference,r.booking_id),r.booking_reference,r.payment_submitted_at?time(r.payment_submitted_at):"",r.payment_expires_at?time(r.payment_expires_at):"",r.payment_expired_at?time(r.payment_expired_at):"",r.verified_at?time(r.verified_at):"",r.verified_by_name,time(loadedAt.toISOString())]);
   const csv=[headers,...records].map(x=>x.map(csvCell).join(",")).join("\r\n");
   const url=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8;"}));
   const link=el("a");link.href=url;link.download="along-payments-"+(eventId||"all-paid-events")+".csv";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
